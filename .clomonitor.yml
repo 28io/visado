@@ -6,4 +6,4 @@ exemptions:
 
 # cargo-deny checks every dependency's license against deny.toml on each push and pull request.
 licenseScanning:
-  url: https://github.com/28io/visado/actions/workflows/ci.yml
+  url: https://github.com/dyokto/visado/actions/workflows/ci.yml

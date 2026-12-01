@@ -1,4 +1,4 @@
-module github.com/28io/visado/interop/txn-token/kontxt-driver
+module github.com/dyokto/visado/interop/txn-token/kontxt-driver
 
 go 1.26.1
 
