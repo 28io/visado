@@ -3,8 +3,8 @@
   <img alt="visado" src="docs/assets/lockup-light.svg" height="56">
 </picture>
 
-[![ci](https://github.com/kanywst/visado/actions/workflows/ci.yml/badge.svg)](https://github.com/kanywst/visado/actions/workflows/ci.yml)
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/kanywst/visado/badge)](https://scorecard.dev/viewer/?uri=github.com/kanywst/visado)
+[![ci](https://github.com/dyokto/visado/actions/workflows/ci.yml/badge.svg)](https://github.com/dyokto/visado/actions/workflows/ci.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/dyokto/visado/badge)](https://scorecard.dev/viewer/?uri=github.com/dyokto/visado)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/16930/badge)](https://www.bestpractices.dev/projects/16930)
 [![crates.io](https://img.shields.io/crates/v/visado.svg)](https://crates.io/crates/visado)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
@@ -44,12 +44,12 @@ It follows the composition in [draft-ietf-wimse-aims](https://datatracker.ietf.o
 cargo install visado
 ```
 
-Signed binaries for Linux and macOS (x86-64 and arm64), with an SPDX SBOM and SLSA provenance, are on the [releases page](https://github.com/kanywst/visado/releases). The library crates are on [crates.io](https://crates.io/search?q=visado).
+Signed binaries for Linux and macOS (x86-64 and arm64), with an SPDX SBOM and SLSA provenance, are on the [releases page](https://github.com/dyokto/visado/releases). The library crates are on [crates.io](https://crates.io/search?q=visado).
 
 ## Try it
 
 ```bash
-git clone https://github.com/kanywst/visado
+git clone https://github.com/dyokto/visado
 cd visado
 cargo test --workspace
 cargo run -p visado -- deploy/local/visado.toml

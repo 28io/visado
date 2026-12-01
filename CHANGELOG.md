@@ -178,8 +178,8 @@ First release. Pre-alpha: delegation-chain verification is not implemented yet.
 - OAuth issuers can carry a `subject_prefix`; with more than one issuer, every issuer needs one.
 - Sender-constrained access tokens (`cnf`) are rejected until DPoP and mTLS binding exist. `scp` is read when `scope` is absent, and `nbf` is checked.
 
-[Unreleased]: https://github.com/kanywst/visado/compare/v0.4.0...HEAD
-[0.4.0]: https://github.com/kanywst/visado/compare/v0.3.0...v0.4.0
-[0.3.0]: https://github.com/kanywst/visado/compare/v0.2.0...v0.3.0
-[0.2.0]: https://github.com/kanywst/visado/compare/v0.1.0...v0.2.0
-[0.1.0]: https://github.com/kanywst/visado/releases/tag/v0.1.0
+[Unreleased]: https://github.com/dyokto/visado/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/dyokto/visado/compare/v0.3.0...v0.4.0
+[0.3.0]: https://github.com/dyokto/visado/compare/v0.2.0...v0.3.0
+[0.2.0]: https://github.com/dyokto/visado/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/dyokto/visado/releases/tag/v0.1.0

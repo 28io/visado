@@ -1,4 +1,4 @@
-module github.com/kanywst/visado/interop/txn-token/atlas-verify
+module github.com/dyokto/visado/interop/txn-token/atlas-verify
 
 go 1.26.0
 

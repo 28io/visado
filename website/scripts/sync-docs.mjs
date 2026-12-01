@@ -17,7 +17,7 @@ import { existsSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const REPO = 'https://github.com/kanywst/visado';
+const REPO = 'https://github.com/dyokto/visado';
 const BRANCH = 'main';
 const BASE = '/visado';
 
@@ -25,7 +25,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '../..');
 const out = path.resolve(here, '../src/content/docs');
 const pub = path.resolve(here, '../public');
-const SITE = 'https://kanywst.github.io';
+const SITE = 'https://dyokto.github.io';
 const SUMMARY =
   'An ext_authz service for Envoy, Istio and agentgateway that verifies WIMSE workload credentials and AI agent delegation chains, asks an AuthZEN 1.0 PDP and mints OAuth Transaction Tokens.';
 

@@ -15,10 +15,10 @@ let authorized = verifier.verify(
 ```
 
 - Runs the §8 algorithm in order. An error reports the §8 step (`4p4`, `7g`, ...) and a stable code (`aat.not_attenuated`, ...).
-- Passes all 229 published JWS vectors; see [conformance/aat](https://github.com/kanywst/visado/tree/main/conformance/aat).
+- Passes all 229 published JWS vectors; see [conformance/aat](https://github.com/dyokto/visado/tree/main/conformance/aat).
 - Signatures: `Ed25519` and `ES256`, through [`wimsey-jose`](https://crates.io/crates/wimsey-jose). `EdDSA` is rejected.
 - Numbers in claims and arguments are read as written, so admissibility (§3.4) is exact.
 - Pass a `ReplayCache` for tools whose PoP `jti` values must be tracked (§7.3).
-- The `ChainDecoder` implementation runs steps 1 to 5 only and returns a `NormalizedChain` from [`visado-chain`](https://github.com/kanywst/visado/tree/main/crates/chain).
+- The `ChainDecoder` implementation runs steps 1 to 5 only and returns a `NormalizedChain` from [`visado-chain`](https://github.com/dyokto/visado/tree/main/crates/chain).
 
 Pre-alpha. Licensed under Apache-2.0.

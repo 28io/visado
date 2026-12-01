@@ -7,7 +7,7 @@ import { existsSync } from 'node:fs';
 const hasBindings = existsSync(new URL('../docs/bindings.md', import.meta.url));
 
 export default defineConfig({
-  site: 'https://kanywst.github.io',
+  site: 'https://dyokto.github.io',
   base: '/visado',
   trailingSlash: 'always',
   // Keep the whitespace between inline elements and text that ends a line.
@@ -24,7 +24,7 @@ export default defineConfig({
         replacesTitle: true,
       },
       favicon: '/favicon.svg',
-      social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/kanywst/visado' }],
+      social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/dyokto/visado' }],
       customCss: [
         '@fontsource-variable/instrument-sans/index.css',
         '@fontsource/ibm-plex-mono/400.css',

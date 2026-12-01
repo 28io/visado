@@ -286,7 +286,7 @@ jobs:
             pending=0
             while read -r name version; do
               code=$(curl -sS -o /dev/null -w '%{http_code}' \
-                -H 'User-Agent: visado-release (https://github.com/kanywst/visado)' \
+                -H 'User-Agent: visado-release (https://github.com/dyokto/visado)' \
                 "https://crates.io/api/v1/crates/$name/$version")
               case "$code" in
                 200) echo "already published: $name $version"

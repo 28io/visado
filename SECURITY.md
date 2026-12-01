@@ -16,7 +16,7 @@ Only the latest release gets security fixes. Before 1.0 a fix ships in a new pat
 
 ## Reporting a vulnerability
 
-Report privately through [GitHub private vulnerability reporting](https://github.com/kanywst/visado/security/advisories/new). Do not open a public issue or pull request.
+Report privately through [GitHub private vulnerability reporting](https://github.com/dyokto/visado/security/advisories/new). Do not open a public issue or pull request.
 
 Include the affected crate and version or commit, the impact, and steps to reproduce. If a pinned draft revision is involved, name it.
 

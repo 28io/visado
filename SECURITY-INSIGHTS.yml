@@ -2,44 +2,44 @@ header:
   schema-version: 2.0.0
   last-updated: "2026-11-23"
   last-reviewed: "2026-11-19"
-  url: https://raw.githubusercontent.com/kanywst/visado/main/SECURITY-INSIGHTS.yml
+  url: https://raw.githubusercontent.com/dyokto/visado/main/SECURITY-INSIGHTS.yml
 project:
   name: visado
-  homepage: https://github.com/kanywst/visado
-  roadmap: https://github.com/kanywst/visado/blob/main/ROADMAP.md
+  homepage: https://github.com/dyokto/visado
+  roadmap: https://github.com/dyokto/visado/blob/main/ROADMAP.md
   administrators:
     - name: kanywst
       primary: true
   repositories:
     - name: visado
-      url: https://github.com/kanywst/visado
+      url: https://github.com/dyokto/visado
       comment: Source, conformance vectors and documentation.
   vulnerability-reporting:
     reports-accepted: true
     bug-bounty-available: false
-    policy: https://github.com/kanywst/visado/blob/main/SECURITY.md
+    policy: https://github.com/dyokto/visado/blob/main/SECURITY.md
 repository:
-  url: https://github.com/kanywst/visado
+  url: https://github.com/dyokto/visado
   status: active
   accepts-change-request: true
   accepts-automated-change-request: true
   no-third-party-packages: false
   documentation:
-    contributing-guide: https://github.com/kanywst/visado/blob/main/CONTRIBUTING.md
-    dependency-management-policy: https://github.com/kanywst/visado/blob/main/docs/dependencies.md
-    governance: https://github.com/kanywst/visado/blob/main/GOVERNANCE.md
-    security-policy: https://github.com/kanywst/visado/blob/main/SECURITY.md
+    contributing-guide: https://github.com/dyokto/visado/blob/main/CONTRIBUTING.md
+    dependency-management-policy: https://github.com/dyokto/visado/blob/main/docs/dependencies.md
+    governance: https://github.com/dyokto/visado/blob/main/GOVERNANCE.md
+    security-policy: https://github.com/dyokto/visado/blob/main/SECURITY.md
   core-team:
     - name: kanywst
       primary: true
   license:
-    url: https://github.com/kanywst/visado/blob/main/LICENSE
+    url: https://github.com/dyokto/visado/blob/main/LICENSE
     expression: Apache-2.0
   security:
     assessments:
       self:
         comment: Assurance case covering what visado protects against, its trust boundaries and the weaknesses it counters. The threat model is in docs/research/05-threats.md.
-        evidence: https://github.com/kanywst/visado/blob/main/docs/assurance-case.md
+        evidence: https://github.com/dyokto/visado/blob/main/docs/assurance-case.md
     tools:
       - name: OpenSSF Scorecard
         type: SCA
@@ -71,8 +71,8 @@ repository:
           release: false
         comment: libFuzzer targets for the credential, Transaction Token, AAT and AuthZEN response parsers; a short run per target on every push and pull request.
   release:
-    changelog: https://github.com/kanywst/visado/blob/main/CHANGELOG.md
+    changelog: https://github.com/dyokto/visado/blob/main/CHANGELOG.md
     automated-pipeline: true
     distribution-points:
-      - uri: https://github.com/kanywst/visado/releases
+      - uri: https://github.com/dyokto/visado/releases
         comment: Binaries with SBOM, cosign bundles and SLSA provenance.
