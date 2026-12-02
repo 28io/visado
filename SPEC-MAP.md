@@ -16,7 +16,7 @@ Pinned revisions and where the code departs from them. Checked 2026-11-22.
 | [RFC 9449](https://www.rfc-editor.org/rfc/rfc9449.html) (DPoP) | RFC | `visado-chain` (`dpop`), `visado-credentials` | Proof checks of §4.3, the §7.1 resource server rules for DPoP-bound access tokens and resource server nonces (§9, with §8 and §8.2); also the asor leaf proof. No authorization server side (§5, §10) |
 | [OpenID AuthZEN Authorization API](https://openid.net/specs/authorization-api-1_0.html) | 1.0 Final | `visado-authzen` | Single evaluation and metadata discovery; the server uses a configured endpoint |
 
-WIMSE credentials (WIT, WPT, HTTP signatures per draft-ietf-wimse-http-signature-08, mTLS per draft-ietf-wimse-mutual-tls) come from [wimsey](https://github.com/kanywst/wimsey) 0.10.1, which keeps its own spec map. draft-ietf-wimse-http-signature-09 (2026-11-20) is a newer revision, not yet tracked (checked 2026-11-22). JWT-SVIDs follow the SPIFFE JWT-SVID and trust bundle specifications.
+WIMSE credentials (WIT, WPT, HTTP signatures per draft-ietf-wimse-http-signature-08, mTLS per draft-ietf-wimse-mutual-tls) come from [wimsey](https://github.com/dyokto/wimsey) 0.10.1, which keeps its own spec map. draft-ietf-wimse-http-signature-09 (2026-11-20) is a newer revision, not yet tracked (checked 2026-11-22). JWT-SVIDs follow the SPIFFE JWT-SVID and trust bundle specifications.
 
 ## Transaction Tokens: known divergences and choices
 

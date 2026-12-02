@@ -22,7 +22,7 @@ Runs of visado against implementations written by other people, run on 2026-11-2
 | WIMSE HTTP signature | Cofide PoC server; yaronf/httpsign | `7984a601`; v0.3.1 | visado -> Cofide | 8; 24 | 7/8 (wimse-7); RFC 9421 and RFC 9530 checks 24/24 |
 | WIMSE WIT + WPT | WG example generator, draft examples | s2s-protocol `ae2acf10`; creds-03, wpt-02 | drafts -> visado | 7 | 6/7 (wimse-8) |
 | WIT-SVID | SPIRE | v1.16.0 | SPIRE -> visado | lab | `deploy/lab`: SPIRE-issued ES256 WIT-SVIDs with WPTs and HTTP signatures |
-| AuthZEN 1.0 | OPA with [opa-authzen-plugin](https://github.com/kanywst/opa-authzen-plugin), Cerbos | 0.12.1, 0.57.0 | visado -> PDP | lab | `deploy/lab`, both PDPs in CI. The OPA plugin has the same author as visado; Cerbos is independent |
+| AuthZEN 1.0 | OPA with [opa-authzen-plugin](https://github.com/dyokto/opa-authzen-plugin), Cerbos | 0.12.1, 0.57.0 | visado -> PDP | lab | `deploy/lab`, both PDPs in CI. The OPA plugin has the same author as visado; Cerbos is independent |
 
 visado changes from these runs: three, all in Transaction Tokens (txn-1: RS256 verification and RS256 minting with an RSA `[signing_key]`; txn-6: `aud` arrays). No AAT, asor or WIMSE bug was found in visado or wimsey.
 

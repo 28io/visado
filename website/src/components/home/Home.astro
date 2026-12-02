@@ -65,7 +65,7 @@ const steps = [
 const specs = [
   { name: 'OAuth Transaction Tokens', href: 'https://datatracker.ietf.org/doc/draft-ietf-oauth-transaction-tokens/11/', rev: 'draft-ietf-oauth-transaction-tokens-11', state: 'done', status: 'Mint, verify, replace, request parsing. 7 valid and 27 negative conformance vectors.' },
   { name: 'OpenID AuthZEN Authorization API', href: 'https://openid.net/specs/authorization-api-1_0.html', rev: '1.0 Final', state: 'done', status: 'Single evaluation and metadata discovery. Batch and search are not used.' },
-  { name: 'WIMSE workload credentials (WIT, WPT)', href: 'https://github.com/kanywst/wimsey', rev: 'pinned in wimsey', state: 'done', status: 'WIT with WPT; HTTP signatures (draft-ietf-wimse-http-signature-08) and mTLS since v0.3.0.' },
+  { name: 'WIMSE workload credentials (WIT, WPT)', href: 'https://github.com/dyokto/wimsey', rev: 'pinned in wimsey', state: 'done', status: 'WIT with WPT; HTTP signatures (draft-ietf-wimse-http-signature-08) and mTLS since v0.3.0.' },
   { name: 'JWT access tokens', href: 'https://www.rfc-editor.org/rfc/rfc9068', rev: 'RFC 9068', state: 'done', status: 'Accepted alone, bound to a WPT or HTTP signature, or DPoP-bound (RFC 9449, since v0.3.0).' },
   { name: 'Envoy external authorization', href: 'https://www.envoyproxy.io/docs/envoy/latest/api-v3/service/auth/v3/external_auth.proto', rev: 'ext_authz v3', state: 'done', status: 'gRPC service. Runs behind Envoy and agentgateway in the lab.' },
   { name: 'Attenuating Agent Tokens (AAT)', href: 'https://datatracker.ietf.org/doc/draft-niyikiza-oauth-attenuating-agent-tokens/02/', rev: 'draft-niyikiza-oauth-attenuating-agent-tokens-02', state: 'done', status: '§8 verification, 229/229 published vectors, enforced by the gate. Since v0.2.0.' },
