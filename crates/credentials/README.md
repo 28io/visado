@@ -1,6 +1,6 @@
 # visado-credentials
 
-Caller authentication for visado, built on [wimsey](https://github.com/kanywst/wimsey):
+Caller authentication for visado, built on [wimsey](https://github.com/dyokto/wimsey):
 
 - a WIMSE Workload Identity Token with a Workload Proof Token, optionally with a user access token bound through the proof's `oth` claim,
 - a WIT with an HTTP message signature (draft-ietf-wimse-http-signature-08),

@@ -38,7 +38,7 @@ visado sits at an enforcement point. For each request it verifies the caller's w
 
 | Project | Relationship |
 | --- | --- |
-| [wimsey](https://github.com/kanywst/wimsey) | Library dependency for WIMSE primitives; WIMSE fixes go there |
+| [wimsey](https://github.com/dyokto/wimsey) | Library dependency for WIMSE primitives; WIMSE fixes go there |
 | SPIFFE/SPIRE | Issues the WIT-SVIDs and X.509-SVIDs visado verifies |
 | tokenetes, kontxt | Other Transaction Token implementations; interop and shared vectors |
 | agentgateway | Hosts visado through ext_authz, later ExtMcp |
