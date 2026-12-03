@@ -207,6 +207,11 @@ fn a_poll_response_is_acknowledged_reported_or_left_for_redelivery() {
         ]
     );
     assert!(store.lookup(alice(), NOW).is_some());
+    // j3 may be a revocation not yet applied: the stream has not shown it
+    // is delivering, even though j1 verified.
+    assert!(receiver.health().is_stale(NOW));
+    receiver.poll_response(br#"{"sets":{}}"#, NOW).unwrap();
+    assert!(!receiver.health().is_stale(NOW));
     // The next request acknowledges and reports them (RFC 8936 §2.4.4).
     let next: Value = serde_json::from_str(&visado_ssf::poll_request(
         &outcome.acks,

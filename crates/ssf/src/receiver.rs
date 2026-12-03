@@ -216,6 +216,12 @@ impl Receiver {
     /// [`SetError::StoreFull`] may have stored some of its revocations
     /// before the store filled, which a redelivery completes.
     pub fn receive(&self, token: &str, now: u64) -> Result<Receipt, SetError> {
+        self.apply_set(token, now, true)
+    }
+
+    /// Verifies and applies one SET; marks the stream healthy on success
+    /// when `mark` is set.
+    fn apply_set(&self, token: &str, now: u64, mark: bool) -> Result<Receipt, SetError> {
         let keys = Arc::clone(&self.keys.read().unwrap_or_else(PoisonError::into_inner));
         let critical = Arc::clone(&self.critical.read().unwrap_or_else(PoisonError::into_inner));
         let set = set::verify(
@@ -296,7 +302,9 @@ impl Receiver {
                 }
             }
         }
-        self.health.mark(now);
+        if mark {
+            self.health.mark(now);
+        }
         Ok(receipt)
     }
 
@@ -349,7 +357,8 @@ impl Receiver {
     }
 
     /// Reads an RFC 8936 poll response body (§2.3) at `now`, verifying and
-    /// applying each SET. A response that parses marks the stream healthy.
+    /// applying each SET. A response that parses marks the stream healthy,
+    /// unless a SET in it is left for a retry.
     ///
     /// # Errors
     ///
@@ -368,7 +377,6 @@ impl Receiver {
             Some(Value::Bool(more)) => *more,
             Some(_) => return Err(malformed),
         };
-        self.health.mark(now);
         let mut outcome = PollOutcome {
             more_available,
             ..PollOutcome::default()
@@ -376,7 +384,7 @@ impl Receiver {
         for (jti, token) in sets {
             let jti: String = jti.chars().take(set::MAX_JTI_LEN).collect();
             let result = match token.as_str() {
-                Some(token) => self.receive(token, now).and_then(|receipt| {
+                Some(token) => self.apply_set(token, now, false).and_then(|receipt| {
                     if receipt.jti == jti {
                         Ok(())
                     } else {
@@ -393,6 +401,11 @@ impl Receiver {
                 }
                 Err(e) => outcome.errors.push((jti, e)),
             }
+        }
+        // A SET left for a retry may be a revocation not yet applied: the
+        // stream has not shown it is delivering until every SET is settled.
+        if outcome.retry.is_empty() {
+            self.health.mark(now);
         }
         Ok(outcome)
     }
