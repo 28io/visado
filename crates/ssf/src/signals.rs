@@ -51,14 +51,17 @@ impl StreamHealth {
         self.last_healthy.load(Ordering::Acquire)
     }
 
-    /// Whether the stream is past its staleness bound at `now`. A stream
-    /// without one is never stale.
+    /// Whether the stream is stale at `now`: paused or disabled by the
+    /// Transmitter, or, with a staleness bound, not yet delivered or past
+    /// the bound. Without a bound, a stream that is not stopped is never
+    /// stale.
     #[must_use]
     pub fn is_stale(&self, now: u64) -> bool {
-        self.max_staleness.is_some_and(|max| {
-            let last = self.last_healthy();
-            self.stopped.load(Ordering::Acquire) || last == 0 || now.saturating_sub(last) > max
-        })
+        self.stopped.load(Ordering::Acquire)
+            || self.max_staleness.is_some_and(|max| {
+                let last = self.last_healthy();
+                last == 0 || now.saturating_sub(last) > max
+            })
     }
 
     /// The token issuers whose tokens this stream's events apply to.
@@ -311,6 +314,20 @@ mod tests {
         let mut other = token(Some(1));
         other.issuer = "https://other.example";
         signals.check(&other, 5000).unwrap();
+    }
+
+    #[test]
+    fn a_paused_stream_refuses_without_a_staleness_bound() {
+        let (signals, health) = signals(None);
+        // No bound: delivery is not watched.
+        signals.check(&token(Some(1)), 1000).unwrap();
+        health.set_stopped(true);
+        assert_eq!(
+            signals.check(&token(Some(1)), 1000).unwrap_err().code,
+            Denial::STREAM_STALE
+        );
+        health.set_stopped(false);
+        signals.check(&token(Some(1)), 1000).unwrap();
     }
 
     #[test]
