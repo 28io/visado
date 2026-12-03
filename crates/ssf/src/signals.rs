@@ -52,16 +52,17 @@ impl StreamHealth {
     }
 
     /// Whether the stream is stale at `now`: paused or disabled by the
-    /// Transmitter, or, with a staleness bound, not yet delivered or past
-    /// the bound. Without a bound, a stream that is not stopped is never
+    /// Transmitter, not yet delivered, or past its staleness bound. Without
+    /// a bound, a stream that has delivered once and is not stopped is not
     /// stale.
     #[must_use]
     pub fn is_stale(&self, now: u64) -> bool {
+        let last = self.last_healthy();
         self.stopped.load(Ordering::Acquire)
-            || self.max_staleness.is_some_and(|max| {
-                let last = self.last_healthy();
-                last == 0 || now.saturating_sub(last) > max
-            })
+            || last == 0
+            || self
+                .max_staleness
+                .is_some_and(|max| now.saturating_sub(last) > max)
     }
 
     /// The token issuers whose tokens this stream's events apply to.
@@ -216,6 +217,10 @@ mod tests {
     fn signals(max_staleness: Option<u64>) -> (Signals, Arc<StreamHealth>) {
         let store = Arc::new(RevocationStore::new(10, 3600));
         let health = Arc::new(StreamHealth::new(vec![IDP.into()], max_staleness));
+        // Without a bound, start from a stream that has delivered.
+        if max_staleness.is_none() {
+            health.mark(1);
+        }
         (Signals::new(store, vec![Arc::clone(&health)]), health)
     }
 
@@ -318,8 +323,13 @@ mod tests {
 
     #[test]
     fn a_paused_stream_refuses_without_a_staleness_bound() {
+        let fresh = Arc::new(StreamHealth::new(vec![IDP.into()], None));
+        // Never delivered: stale even without a bound.
+        assert!(fresh.is_stale(1000));
+        fresh.mark(10);
+        assert!(!fresh.is_stale(1000));
         let (signals, health) = signals(None);
-        // No bound: delivery is not watched.
+        // No bound: once delivered, its age is not watched.
         signals.check(&token(Some(1)), 1000).unwrap();
         health.set_stopped(true);
         assert_eq!(
@@ -334,6 +344,7 @@ mod tests {
     fn a_lost_revocation_refuses_until_its_horizon() {
         let store = Arc::new(RevocationStore::new(1, 100));
         let health = Arc::new(StreamHealth::new(vec![IDP.into()], None));
+        health.mark(1);
         let signals = Signals::new(Arc::clone(&store), vec![health]);
         let key = |s| Key::Subject {
             issuer: IDP,

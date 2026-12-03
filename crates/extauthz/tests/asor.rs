@@ -572,6 +572,8 @@ async fn a_revoked_chain_principal_is_denied() {
         Arc::clone(&store),
     );
     receiver.set_keys(serde_json::from_value(ssf_jwks()).unwrap());
+    // A stream that has never delivered is stale; this one has.
+    receiver.health().mark(NOW);
     let gate = gate().with_signals(Arc::new(Signals::new(store, vec![receiver.health()])));
     let input = call(&narrow(), 2, Some(2), "crm.read", &json!({ "rows": 50 }), 1);
     assert_eq!(denial(&gate.check(&input, NOW, "t1").await).1, "allow");

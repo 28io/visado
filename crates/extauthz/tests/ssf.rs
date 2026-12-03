@@ -73,6 +73,11 @@ fn gate(max_staleness: Option<u64>) -> (Gate<Allow>, Receiver) {
         Arc::clone(&store),
     );
     receiver.set_keys(serde_json::from_value(ssf_jwks()).unwrap());
+    // A stream that has never delivered is stale. Without a bound the tests
+    // start from one that has; with one they start from a fresh stream.
+    if max_staleness.is_none() {
+        receiver.health().mark(NOW - 600);
+    }
     let signals = Arc::new(Signals::new(store, vec![receiver.health()]));
     let gate = Gate::new(config(), authenticator, Allow).with_signals(signals);
     (gate, receiver)
