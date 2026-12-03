@@ -176,7 +176,7 @@ pub struct SsfStreamConfig {
     #[serde(default)]
     pub verify_interval: Option<u64>,
     /// Deny tokens from `subject_issuers` (`ssf.stream_stale`) once the
-    /// stream has not delivered for this many seconds.
+    /// stream has not delivered for this many seconds. Required.
     #[serde(default)]
     pub max_staleness: Option<u64>,
     /// Timeout of one HTTP request to the Transmitter, in milliseconds.
@@ -1407,18 +1407,21 @@ impl SsfStreamConfig {
         {
             return fail("verify_interval must be positive and needs stream_id and bearer_env");
         }
-        if let Some(max) = self.max_staleness {
-            // A quiet stream proves itself only by polls or by verification
-            // events; without either within the bound it is always stale.
-            let proof = match self.delivery {
-                SsfDelivery::Poll => Some(self.poll_interval),
-                SsfDelivery::Push => self.verify_interval,
-            };
-            if proof.is_none_or(|every| every >= max) {
-                return fail(
-                    "max_staleness must exceed poll_interval (poll) or verify_interval (push)",
-                );
-            }
+        // Without a bound, a stream that never delivers would leave every
+        // revocation unenforced and the gate would allow: fail closed.
+        let Some(max) = self.max_staleness else {
+            return fail("max_staleness is required");
+        };
+        // A quiet stream proves itself only by polls or by verification
+        // events; without either within the bound it is always stale.
+        let proof = match self.delivery {
+            SsfDelivery::Poll => Some(self.poll_interval),
+            SsfDelivery::Push => self.verify_interval,
+        };
+        if proof.is_none_or(|every| every >= max) {
+            return fail(
+                "max_staleness must exceed poll_interval (poll) or verify_interval (push)",
+            );
         }
         if self.timeout_ms == 0 || self.key_refresh == 0 {
             return fail("timeout_ms and key_refresh must be positive");
@@ -2547,6 +2550,10 @@ subject_issuers = ["https://idp.example"]
 delivery = "push"
 push_path = "/ssf/events"
 push_authorization_env = "VISADO_SSF_PUSH"
+bearer_env = "VISADO_SSF_TOKEN"
+stream_id = "s0"
+verify_interval = 300
+max_staleness = 900
 "#;
 
     const POLL: &str = r#"
@@ -2599,8 +2606,18 @@ max_staleness = 900
                 PUSH.replace("push_authorization_env = \"VISADO_SSF_PUSH\"\n", ""),
                 "push_authorization_env",
             ),
-            (format!("{PUSH}max_staleness = 60\n"), "max_staleness"),
-            (format!("{PUSH}verify_interval = 60\n"), "verify_interval"),
+            (
+                PUSH.replace("max_staleness = 900", "max_staleness = 60"),
+                "max_staleness",
+            ),
+            (
+                PUSH.replace("max_staleness = 900\n", ""),
+                "max_staleness is required",
+            ),
+            (
+                PUSH.replace("verify_interval = 300\n", ""),
+                "max_staleness must exceed",
+            ),
             (
                 PUSH.replace("delivery = \"push\"", "delivery = \"poll\""),
                 "poll_endpoint",

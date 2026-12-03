@@ -60,4 +60,4 @@ jwks_file = "keys/oauth-jwks.json"
 # bearer_env = "VISADO_SSF_ACCESS_TOKEN"      # poll and verification requests
 # stream_id = "f67e39a0a4d34d56b3aa1bc4cff0069f"
 # verify_interval = 300                       # SSF §8.1.4.2 verification requests
-# max_staleness = 900                         # deny with ssf.stream_stale past this
+# max_staleness = 900                         # required; deny with ssf.stream_stale past this
