@@ -18,12 +18,12 @@ export default defineConfig({
       description:
         'An ext_authz service that verifies WIMSE workload credentials, asks an AuthZEN PDP and mints OAuth Transaction Tokens.',
       logo: {
-        light: './src/assets/brand/lockup-light.svg',
-        dark: './src/assets/brand/lockup-dark.svg',
-        alt: 'visado',
-        replacesTitle: true,
+        light: './src/assets/brand/mark-light.png',
+        dark: './src/assets/brand/mark-dark.png',
+        alt: '',
+        replacesTitle: false,
       },
-      favicon: '/favicon.svg',
+      favicon: '/favicon.png',
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/dyokto/visado' }],
       customCss: [
         '@fontsource-variable/instrument-sans/index.css',
