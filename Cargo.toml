@@ -34,6 +34,7 @@ visado-chain-asor = { path = "crates/chain-asor", version = "0.4.0" }
 visado-chain-act = { path = "crates/chain-act", version = "0.4.0" }
 visado-authzen = { path = "crates/authzen", version = "0.4.0" }
 visado-credentials = { path = "crates/credentials", version = "0.4.0" }
+visado-ssf = { path = "crates/ssf", version = "0.4.0" }
 visado-extauthz = { path = "crates/extauthz", version = "0.4.0" }
 visado-testkit = { path = "crates/testkit" }
 wimsey-wit = "0.10.1"

@@ -2620,6 +2620,7 @@ dependencies = [
  "visado-chain-act",
  "visado-chain-asor",
  "visado-credentials",
+ "visado-ssf",
  "visado-testkit",
  "visado-txn-token",
  "wimsey-identifier",

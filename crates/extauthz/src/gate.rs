@@ -16,6 +16,7 @@ use visado_chain_asor::{Action as AsorAction, HttpRequest};
 use visado_credentials::{
     AccessToken, AuthError, Authenticated, Authenticator, DPOP_ALGS, Method, Nonces, RequestView,
 };
+use visado_ssf::{Denial, Reason, Signals, TokenSubject};
 use visado_txn_token::{
     KeySet, Replacement, Scope, TxnSigningKey, TxnTokenClaims, Validation, VerifiedTxnToken,
     mint_with, replace, verify,
@@ -170,6 +171,8 @@ pub struct Gate<P> {
     /// verifier's.
     nonces: Option<Nonces>,
     log: Option<Arc<RequestLog>>,
+    /// Revocations received over Shared Signals streams.
+    signals: Option<Arc<Signals>>,
     /// Runs on every chain after its format's checks.
     engine: Engine,
     audit: AuditChain,
@@ -218,6 +221,7 @@ impl<P: Pdp> Gate<P> {
             asor_replay: replay_cache(replay_limits),
             nonces,
             log: None,
+            signals: None,
             engine,
             audit: AuditChain::default(),
         }
@@ -239,6 +243,17 @@ impl<P: Pdp> Gate<P> {
     #[must_use]
     pub fn with_request_log(mut self, log: Arc<RequestLog>) -> Self {
         self.log = Some(log);
+        self
+    }
+
+    /// Refuses requests whose user token or chain principal was revoked by
+    /// an event received over a Shared Signals stream (OpenID SSF 1.0, CAEP
+    /// 1.0, RISC 1.0), or whose issuer's stream has gone stale. See
+    /// [`Gate::check`]: the check runs once the caller, its chain and any
+    /// forwarded Transaction Token are verified, before the PDP is asked.
+    #[must_use]
+    pub fn with_signals(mut self, signals: Arc<Signals>) -> Self {
+        self.signals = Some(signals);
         self
     }
 
@@ -387,6 +402,9 @@ impl<P: Pdp> Gate<P> {
         trail.txn = forwarded
             .as_ref()
             .map_or_else(|| txn.to_owned(), |c| c.txn.clone());
+        if let Some(signals) = &self.signals {
+            check_signals(signals, &caller, chain.as_ref(), now, &trail)?;
+        }
 
         let mut request = evaluation_request(input, &caller, &principal, &scope, &trail.txn);
         if let Some(chain) = &chain {
@@ -815,6 +833,76 @@ impl<P: Pdp> Gate<P> {
             },
             None => Ok((caller.caller.clone(), self.config.default_scope.clone())),
         }
+    }
+}
+
+/// Checks the user token and the chain's principal against the received
+/// revocations. A user token is matched by its `iss` and `sub` as signed,
+/// its `sid` and its `email`, against its `iat`; a chain principal by the
+/// chain's issuer and principal subject, against the first hop's `iat`.
+///
+/// A revoked session or changed credential is a 401: signing in again
+/// gives a token issued after the event. A disabled account is a 403. A
+/// stale stream, or a store that had to drop a revocation, is a 503.
+fn check_signals(
+    signals: &Signals,
+    caller: &Authenticated,
+    chain: Option<&NormalizedChain>,
+    now: u64,
+    trail: &Trail,
+) -> Result<(), Denied> {
+    let user = caller.user.as_ref().map(|user| TokenSubject {
+        issuer: &user.issuer,
+        subject: &user.raw_subject,
+        session_id: user.session_id.as_deref(),
+        email: user.email.as_deref(),
+        issued_at: user.issued_at,
+    });
+    let principal = chain.and_then(|chain| match &chain.principal {
+        Principal::Subject { issuer, subject } => Some(TokenSubject {
+            issuer,
+            subject,
+            session_id: None,
+            email: None,
+            issued_at: chain
+                .hops
+                .first()
+                .and_then(|hop| u64::try_from(hop.validity.issued_at).ok()),
+        }),
+        _ => None,
+    });
+    for subject in [user, principal].into_iter().flatten() {
+        signals.check(&subject, now).map_err(|denial| {
+            let status = match denial.revoked {
+                None => 503,
+                Some((Reason::AccountDisabled, _)) => 403,
+                Some(_) => 401,
+            };
+            let mut denied = Denied::new(status, denial.code, trail);
+            denied.detail = Some(signal_detail(&denial, subject.issued_at).into_boxed_str());
+            if status == 401 {
+                denied.challenge = Some(match caller.method {
+                    Method::OAuthDpop => Challenge::Dpop(DpopError::InvalidToken),
+                    Method::WitWpt => Challenge::Wpt,
+                    _ => Challenge::Bearer,
+                });
+            }
+            denied
+        })?;
+    }
+    Ok(())
+}
+
+/// Why a signal refused the request, for the audit record: the event time
+/// and the token's `iat`, no identifier.
+fn signal_detail(denial: &Denial, issued_at: Option<u64>) -> String {
+    let issued = issued_at.map_or_else(|| "no iat".to_owned(), |iat| format!("iat {iat}"));
+    match denial.revoked {
+        Some((_, time)) => format!("revoked by a Shared Signals event at {time}; token {issued}"),
+        None if denial.code == Denial::STORE_FULL => {
+            "the revocation store dropped a revocation that may apply".to_owned()
+        }
+        None => "the Shared Signals stream for the token issuer is stale".to_owned(),
     }
 }
 
