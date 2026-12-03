@@ -251,6 +251,9 @@ A denial answers with the HTTP status below and `{"error": "<code>"}` (an RFC 94
 | 403 | `chain.malformed`, `chain.link_mismatch`, `chain.principal_altered`, `chain.exp_extended`, `chain.depth_exceeded`, `chain.audience_widened`, `chain.token_repeated`, `chain.unverified`, `chain.unknown_authority`, `chain.scope_escalation`, `chain.status_unchecked`, `chain.no_holder_proof`, `chain.action_denied` | The invariant engine |
 | 403 | `txn.untrusted_hop`, and `txn.*` from verifying a forwarded token or minting its replacement | Transaction Tokens |
 | 403 | `chain.principal_mismatch`, `token.no_scope` | Principal and scope |
+| 401 | `ssf.session_revoked`, `ssf.credential_changed` | A Shared Signal revoked the user token's session or credential after it was issued |
+| 403 | `ssf.account_disabled` | A Shared Signal disabled or purged the account |
+| 503 | `ssf.stream_stale`, `ssf.store_full` | A Shared Signals stream for the token's issuer is stale, or the revocation store dropped a revocation |
 | 403 | `pdp.deny`, `pdp.unavailable`, `pdp.status`, `pdp.invalid_response`, `pdp.request_id_mismatch` | The PDP |
 | 500 | `internal.clock`, `internal.act` | visado itself |
 | 401 | `internal` | visado itself: the clock out of range while checking a DPoP proof |

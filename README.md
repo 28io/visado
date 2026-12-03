@@ -27,6 +27,7 @@ It follows the composition in [draft-ietf-wimse-aims](https://datatracker.ietf.o
 | [`visado-txn-token`](crates/txn-token) | draft-ietf-oauth-transaction-tokens-11 | alpha: mint, verify, replace, request parsing, conformance vectors |
 | [`visado-credentials`](crates/credentials) | WIMSE WIT with WPT or HTTP signatures (draft-ietf-wimse-http-signature-08) and mTLS via [wimsey](https://github.com/dyokto/wimsey), SPIFFE JWT-SVIDs, OAuth access tokens (bearer or DPoP, RFC 9449) | alpha |
 | [`visado-authzen`](crates/authzen) | AuthZEN 1.0 | alpha: evaluation and discovery; batch and search not used |
+| [`visado-ssf`](crates/ssf) | OpenID SSF 1.0, CAEP 1.0, RISC 1.0 (RFC 8417, RFC 8935, RFC 8936, RFC 9493) | pre-alpha: Receiver by push or poll, revocations enforced by the gate, 51 own vectors |
 | [`visado-extauthz`](crates/extauthz) | Envoy ext_authz v3 | alpha |
 | [`visado`](crates/server) | | alpha: server binary |
 | [`visado-chain`](crates/chain) | | alpha: normalized chain model and decoder trait |

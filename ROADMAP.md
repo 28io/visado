@@ -55,6 +55,11 @@ Dates target IETF 128 (Kuala Lumpur, 2027-03-06 to 03-12; hackathon dates not ye
 - **Gate:** at least one cross-implementation interop result published.
 - **Status:** in progress; the gate is met. [docs/interop.md](docs/interop.md) publishes runs against independent implementations, reproducible from [interop/](interop/): AAT with tenuo (229/229 vectors, and visado-minted chains 9/9 in tenuo's verifier), asor with attenu-guard (both directions), Transaction Tokens with authgent, atlas-go and kontxt (both directions with kontxt, over RS256), and WIMSE credentials with wit-wpt-go, go-spiffe and the Cofide PoC. The research write-up is [docs/research/08-findings.md](docs/research/08-findings.md). Remaining: the IETF 128 hackathon, Implementation Status entries (each needs the draft's authors), reporting the divergences in docs/interop.md upstream, and the release announcement.
 
+## Revocation signals (outside the phases)
+
+- Receive OpenID Shared Signals (SSF 1.0, CAEP 1.0, RISC 1.0) and deny a token whose subject was revoked after it was issued.
+- **Status:** in progress. `visado-ssf` verifies SETs and applies CAEP `session-revoked` and `credential-change` and RISC `account-disabled`, `account-purged` and `sessions-revoked`, with 51 own vectors in `conformance/ssf/`; the server receives streams by push (RFC 8935) and poll (RFC 8936) and the gate denies with `ssf.*` codes. Not yet: a run against a real Transmitter, stream management (SSF §8.1.1 to §8.1.3), and a store shared across replicas.
+
 ## Phase 7: CNCF Sandbox
 
 - A maintainer from a second organization, adopters listed, OpenSSF Best Practices badge, Security Insights file. Then apply.

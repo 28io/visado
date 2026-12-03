@@ -1,6 +1,6 @@
 # Design (draft)
 
-Status: v0.4.0. Steps 1 to 6 are implemented: caller authentication by WIT with WPT or HTTP signatures, mTLS, JWT-SVID and OAuth access tokens, bearer or DPoP-bound; AAT, asor-03 and RFC 8693 `act` chains (decoders and per-format checks, then the format-neutral invariant engine and an authority algebra per detail type); audit events, OpenTelemetry spans and the chain view. Items marked Open need a decision before the code that depends on them.
+Status: v0.4.0. Steps 1 to 6 are implemented: caller authentication by WIT with WPT or HTTP signatures, mTLS, JWT-SVID and OAuth access tokens, bearer or DPoP-bound; AAT, asor-03 and RFC 8693 `act` chains (decoders and per-format checks, then the format-neutral invariant engine and an authority algebra per detail type); audit events, OpenTelemetry spans and the chain view; revocations received as OpenID Shared Signals. Items marked Open need a decision before the code that depends on them.
 
 ## Request pipeline
 
@@ -11,6 +11,7 @@ inbound request (via Envoy / Istio / agentgateway ext_authz)
   1. sanitize      check the target, ignore forwarding headers (strip them on an allow)
   2. authenticate  Authenticator -> Authenticated (caller id, method, bound user token, proof key)
   3. chain         ChainDecoder plugins -> NormalizedChain -> invariant engine -> authority algebra
+     signals       user token and chain principal against received Shared Signals revocations
   4. authorize     AuthZEN 1.0 evaluation request -> decision (fail closed)
   5. mint          Txn-Token (typ txntoken+jwt) -> ok_response header, credential and chain headers removed
   6. record        audit record + OpenTelemetry span + reason code
@@ -92,6 +93,18 @@ Order of formats:
 3. RFC 8693 `act` adapter: the actors of a verified access token's `act` claim, signed by its issuer. The current actor is `Verified` once it is bound to the authenticated caller; prior actors stay `Declared` and never reach the PDP, as RFC 8693 §4.1 requires. Its actors have no key; the gate reads the chain only from a user token bound to a WIT caller, or from a DPoP-bound access token, so the caller proved possession of a key for the request and `holder_proof` is true there.
 4. Delegate SD-JWT once it has vectors.
 
+### Shared Signals
+
+With `[ssf]` configured, the gate checks the user token and the `sub` principal of a verified chain against revocations received from OpenID Shared Signals Transmitters, after the chain step and before the PDP. `visado-ssf` holds the protocol and the store; the server does the I/O.
+
+- Each `[[ssf.streams]]` names a Transmitter `issuer`. Its keys and verification endpoint come from the Transmitter Configuration Metadata at `/.well-known/ssf-configuration` under the issuer (SSF 1.0 §7.2), whose `issuer` must match. Keys are fetched again every `key_refresh` and, at most every 30 s, when a SET names an unknown key.
+- Delivery is push (RFC 8935: `POST` to `push_path` on the HTTP listener, `application/secevent+jwt`, `Authorization` compared with `push_authorization_env`) or poll (RFC 8936: `poll_endpoint` every `poll_interval`, acknowledging what verified and reporting what did not in the next request).
+- A verified CAEP `session-revoked` or `credential-change`, or RISC `account-disabled`, `account-purged` or `sessions-revoked`, revokes an `iss_sub`, `email` or `opaque` subject for `horizon` seconds after the event. `subject_issuers` lists the token issuers the stream may revoke.
+- A token issued before the event is denied: `ssf.session_revoked` or `ssf.credential_changed` (401 with a challenge, so the caller gets a new token), `ssf.account_disabled` (403).
+- A stream that has not proven itself within `max_staleness` (a successful poll, or any verified SET, including the Verification events visado asks for every `verify_interval`) denies the tokens of its `subject_issuers` with `ssf.stream_stale` (503). A full store that had to drop a revocation denies them with `ssf.store_full` (503) until that event's horizon passes.
+- The lookup hashes the issuer and value with SHA-256 and reads a `HashMap` under a read lock; it allocates nothing, and a token from an issuer no stream covers costs one pass over the streams. `cargo bench -p visado-ssf` times it.
+- The store is in memory and per replica; a restart loses it, and each replica needs its own push or poll. Choices against the specs are in `SPEC-MAP.md`.
+
 ### 4. Authorize
 
 AuthZEN 1.0 `POST /access/v1/evaluation` at the configured `[pdp] endpoint`. `visado_authzen::discover` reads the endpoint from `/.well-known/authzen-configuration`; the server does not use it yet.
@@ -132,7 +145,7 @@ Per draft-ietf-oauth-transaction-tokens-11:
 ### 6. Record
 
 - One audit record per decision on stdout, as a JSON log line under `visado::audit`, the service's own denials (`request.no_http_attributes`, `request.invalid_header`, `internal.clock`) included. Its members and hash are specified in [audit.md](audit.md). No credential is copied into it, JWS-looking text in any member is replaced by `[token]`, and a claim that does not parse is described, not quoted.
-- It has the AIMS §11 minimum: agent, delegated subject and the verified chain, resource and MCP tool, action and decision, time and `txn`, posture inputs (`auth_method`, `sender_constrained`, the chain, `pdp`), and `remediation` with its cause (`reason`, `detail`). The records are hash-chained per process (`seq`, `prev`, `hash`) for tamper evidence. Not yet: remediation events from received signals (SSF, CAEP, RISC).
+- It has the AIMS §11 minimum: agent, delegated subject and the verified chain, resource and MCP tool, action and decision, time and `txn`, posture inputs (`auth_method`, `sender_constrained`, the chain, `pdp`), and `remediation` with its cause (`reason`, `detail`). The records are hash-chained per process (`seq`, `prev`, `hash`) for tamper evidence. A denial from a received Shared Signal is recorded with its `ssf.*` code and, in `detail`, the event time and the token's `iat`.
 - OpenTelemetry: one `visado.authorize {target}` span with `http.request.method`, `url.full`, `visado.txn`, `visado.agent`, `visado.principal`, `visado.decision` and `visado.reason`. Not yet: per-hop span events and GenAI or MCP semantic-convention attributes.
 - Deny reasons are stable, language-neutral codes, listed in [bindings.md](bindings.md#reason-codes). The Transaction Token vectors share the `txn.*` codes. For example:
   - `token.expired`
@@ -183,6 +196,7 @@ crates/
   chain-asor    asor decoder and status lists
   chain-act     RFC 8693 act adapter
   authzen       AuthZEN 1.0 client and the agent profile
+  ssf           Shared Signals receiver: SET validation, push and poll messages, revocation store
   credentials   caller authentication (wraps wimsey)
   extauthz      decision pipeline and Envoy ext_authz server
   server        binary: config, JWKS, chain view, telemetry, status list refresh

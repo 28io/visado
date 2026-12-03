@@ -6,7 +6,14 @@ All notable changes are recorded here. The format follows [Keep a Changelog](htt
 
 ### Added
 
+- `visado-ssf`: an OpenID Shared Signals Receiver (SSF 1.0, CAEP 1.0, RISC 1.0 final). It verifies Security Event Tokens (RFC 8417), reads RFC 9493 and SSF complex subjects, answers RFC 8935 pushes and RFC 8936 poll responses, and keeps revocations from CAEP `session-revoked` and `credential-change` and RISC `account-disabled`, `account-purged` and `sessions-revoked` in a bounded in-memory store with a horizon. `TransmitterMetadata` reads SSF §7.1 metadata. 51 own vectors in `conformance/ssf/`.
+- `[ssf]` in the server file: streams by push (`push_path` on the HTTP listener) or poll, keys from the Transmitter's metadata, verification requests (`verify_interval`) and `max_staleness`. The gate denies a token revoked after its `iat` with `ssf.session_revoked`, `ssf.credential_changed` (401) or `ssf.account_disabled` (403), and with `ssf.stream_stale` or `ssf.store_full` (503) when a stream is stale or a revocation was dropped.
+- Fuzz targets `ssf_set`, `ssf_poll_response` and `ssf_metadata`, seeded from the SSF vectors.
 - `deploy/lab`: Keycloak issues RFC 8693 `act` tokens (preview `token-exchange-delegation`). bob consents to agent-a acting for him, agent-a exchanges his token for one whose `act` names agent-a, and visado's `[act]` binds that actor to the client `keycloak:agent-a`. `demo.sh` checks the `may_act` and `act` claims, an allow, a PDP deny and a delegated bearer token (`chain.unbound_caller`).
+
+### Changed
+
+- `visado-credentials`: `AccessToken` has three new fields, `raw_subject` (`sub` before the issuer's prefix), `session_id` (`sid`) and `email`. Code that builds an `AccessToken` must set them.
 
 ## [0.4.0] - 2026-11-26
 

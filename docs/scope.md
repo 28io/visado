@@ -19,6 +19,7 @@ visado sits at an enforcement point. For each request it verifies the caller's w
 | Authorization | AuthZEN 1.0 evaluation for the leaf agent, the principal and the chain |
 | Transaction Tokens | Mint, verify on internal hops, replace |
 | Audit | Audit events toward the AIMS §11 minimum, OpenTelemetry spans, per-request chain view |
+| Revocation signals | Receiving OpenID Shared Signals (SSF 1.0, CAEP 1.0, RISC 1.0) by push or poll, and denying a token whose subject, session or email was revoked after it was issued |
 | Deployment | Envoy-compatible ext_authz (Envoy, Istio, agentgateway, kgateway), and later a token endpoint |
 
 ## Out of scope
@@ -29,6 +30,7 @@ visado sits at an enforcement point. For each request it verifies the caller's w
 | User login, ID-JAG issuance | Dex, Keycloak, Okta, Entra, Casdoor |
 | OAuth authorization server, agent IdP | Keycloak, zeroid, ToolHive |
 | Policy evaluation | Any AuthZEN 1.0 PDP |
+| Transmitting Shared Signals, managing SSF streams | The identity provider or SSF Transmitter; streams are set up there |
 | Routing, MCP multiplexing, LLM proxying | agentgateway, Envoy, ContextForge |
 | Vaulting SaaS tokens, consent UI | Zalando Agentic Identity Broker, Infisical Agent Vault |
 | Prompt inspection, human approval | Guardrail and approval tools |
