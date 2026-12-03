@@ -50,6 +50,15 @@ pub struct AccessToken {
     pub issuer: String,
     /// `sub`, with the issuer's subject prefix if one is configured.
     pub subject: String,
+    /// `sub` exactly as the issuer signed it, without the prefix: what an
+    /// RFC 9493 `iss_sub` Subject Identifier from that issuer names.
+    pub raw_subject: String,
+    /// `sid` (OpenID Connect Front-Channel Logout 1.0 §3), when present as
+    /// a string: the session a CAEP `session-revoked` event can name.
+    pub session_id: Option<String>,
+    /// `email`, when present as a string: what an RFC 9493 `email` Subject
+    /// Identifier names.
+    pub email: Option<String>,
     /// `client_id`, falling back to `azp`, with the issuer's subject prefix.
     pub client_id: Option<String>,
     /// `scope`, space-delimited.
@@ -89,6 +98,12 @@ struct Claims {
     iat: Option<u64>,
     #[serde(default)]
     jti: Option<String>,
+    /// Kept as any value, so a token whose `sid` or `email` is not a string
+    /// still verifies as before; only a string is used.
+    #[serde(default)]
+    sid: Option<serde_json::Value>,
+    #[serde(default)]
+    email: Option<serde_json::Value>,
     /// `null` is kept as a present claim, so a chain adapter rejects it
     /// rather than reading the token as having no actor.
     #[serde(default, deserialize_with = "present")]
@@ -237,6 +252,9 @@ pub(crate) fn verify_bound(
     let token = AccessToken {
         issuer: claims.iss,
         subject: format!("{prefix}{}", claims.sub),
+        raw_subject: claims.sub,
+        session_id: string_claim(claims.sid),
+        email: string_claim(claims.email),
         client_id: claims
             .client_id
             .or(claims.azp)
@@ -251,6 +269,14 @@ pub(crate) fn verify_bound(
         key_thumbprint,
     };
     Ok((token, binding))
+}
+
+/// A claim's value when it is a string.
+fn string_claim(value: Option<serde_json::Value>) -> Option<String> {
+    match value {
+        Some(serde_json::Value::String(s)) => Some(s),
+        _ => None,
+    }
 }
 
 /// The JOSE `typ` values of AAT tokens and proofs

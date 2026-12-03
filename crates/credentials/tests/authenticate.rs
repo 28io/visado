@@ -323,5 +323,36 @@ fn issuers_need_prefixes_when_several_are_trusted() {
     let at = access_token("alice", "c1", "s", AUDIENCE, NOW + 300);
     let ok = run(&auth, &[("authorization", &format!("Bearer {at}"))]).unwrap();
     assert_eq!(ok.caller, "idp:c1");
-    assert_eq!(ok.user.unwrap().subject, "idp:alice");
+    let user = ok.user.unwrap();
+    assert_eq!(user.subject, "idp:alice");
+    // What a Security Event Token names: the subject as the issuer signed it.
+    assert_eq!(user.raw_subject, "alice");
+    assert_eq!(user.session_id, None);
+    assert_eq!(user.email, None);
+}
+
+#[test]
+fn an_access_token_exposes_its_session_and_email() {
+    let auth = authenticator();
+    let claims = |sid: serde_json::Value, email: serde_json::Value| {
+        visado_testkit::signed_access_token(&serde_json::json!({
+            "iss": OAUTH_ISSUER, "sub": "alice", "aud": AUDIENCE, "client_id": "c1",
+            "scope": "s", "iat": NOW - 5, "exp": NOW + 300, "sid": sid, "email": email,
+        }))
+    };
+    let at = claims("s-1".into(), "alice@example.com".into());
+    let user = run(&auth, &[("authorization", &format!("Bearer {at}"))])
+        .unwrap()
+        .user
+        .unwrap();
+    assert_eq!(user.session_id.as_deref(), Some("s-1"));
+    assert_eq!(user.email.as_deref(), Some("alice@example.com"));
+    // A claim that is not a string is not used, and does not fail the token.
+    let at = claims(serde_json::json!(7), serde_json::json!({"a": 1}));
+    let user = run(&auth, &[("authorization", &format!("Bearer {at}"))])
+        .unwrap()
+        .user
+        .unwrap();
+    assert_eq!(user.session_id, None);
+    assert_eq!(user.email, None);
 }
