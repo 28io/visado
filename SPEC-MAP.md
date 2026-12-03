@@ -204,7 +204,7 @@ Every chain goes through the format-neutral invariant engine after its format's 
 
 ## Shared Signals (SSF, CAEP, RISC): choices
 
-visado is a Receiver only. A revocation it keeps is matched against the OAuth user token and the principal each hop of a verified delegation chain names, against that hop's `iat`. Actors and delegators are workload identities and are not looked up, and a chain without a principal (AAT) is not checked; a token whose issuer no stream covers is not checked.
+visado is a Receiver only. A revocation it keeps is matched against the OAuth user token and the principal each hop of a verified delegation chain names, against that hop's `iat`. Actors and delegators are workload identities and are not looked up, and a chain without a principal (AAT) is not checked. The `sub` of a forwarded Transaction Token is not looked up either: it carries no identity-provider issuer, so the hop that minted it checked the user token, and a later revocation reaches the transaction once the token expires (`txn_lifetime`); a token whose issuer no stream covers is not checked.
 
 | Topic | Spec | visado |
 | --- | --- | --- |

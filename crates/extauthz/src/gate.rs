@@ -251,6 +251,10 @@ impl<P: Pdp> Gate<P> {
     /// 1.0, RISC 1.0), or whose issuer's stream has gone stale. See
     /// [`Gate::check`]: the check runs once the caller, its chain and any
     /// forwarded Transaction Token are verified, before the PDP is asked.
+    /// The `sub` of a forwarded Transaction Token is not looked up: it names
+    /// the subject within the trust domain, not the issuer a Transmitter
+    /// names, so the hop that minted it checked the user token instead, and
+    /// a revocation after that reaches the transaction within `txn_lifetime`.
     #[must_use]
     pub fn with_signals(mut self, signals: Arc<Signals>) -> Self {
         self.signals = Some(signals);
