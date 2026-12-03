@@ -8,6 +8,7 @@ members = [
     "crates/chain-act",
     "crates/authzen",
     "crates/credentials",
+    "crates/ssf",
     "crates/testkit",
     "crates/extauthz",
     "crates/server",

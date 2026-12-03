@@ -736,6 +736,87 @@ pub fn spire_wit_svid(output: &str) -> Result<SpireWitSvid, String> {
     })
 }
 
+/// The Shared Signals Transmitter used across tests: its Issuer Identifier.
+pub const SSF_ISSUER: &str = "https://ssf.idp.example";
+
+/// The audience visado's SSF stream is known by in tests.
+pub const SSF_AUDIENCE: &str = "https://visado.td.example/ssf";
+
+/// The `kid` of the SSF Transmitter's key.
+pub const SSF_KID: &str = "ssf-1";
+
+const SSF_RSA_PUBLIC: &str =
+    include_str!("../../txn-token/tests/fixtures/rsa-2048.public.jwk.json");
+const SSF_RSA_PRIVATE_DER: &str =
+    include_str!("../../txn-token/tests/fixtures/rsa-2048.private.der.b64");
+const SSF_RSA_OTHER_PUBLIC: &str =
+    include_str!("../../txn-token/tests/fixtures/rsa-2048-other.public.jwk.json");
+const RSA_1024_PUBLIC: &str =
+    include_str!("../../txn-token/tests/fixtures/rsa-1024.public.jwk.json");
+
+/// The SSF Transmitter's JWKS: the 2048-bit test RSA key (the
+/// Transaction Token fixture) as `RS256` under [`SSF_KID`].
+#[must_use]
+pub fn ssf_jwks() -> Value {
+    let mut jwk: Value = serde_json::from_str(SSF_RSA_PUBLIC).expect("jwk");
+    jwk["kid"] = json!(SSF_KID);
+    jwk["alg"] = json!("RS256");
+    jwk["use"] = json!("sig");
+    json!({ "keys": [jwk] })
+}
+
+/// Another 2048-bit RSA public key, and a 1024-bit one, under `kid`, for
+/// negative SSF cases.
+#[must_use]
+pub fn ssf_other_jwk(kid: &str, small: bool) -> Value {
+    let mut jwk: Value = serde_json::from_str(if small {
+        RSA_1024_PUBLIC
+    } else {
+        SSF_RSA_OTHER_PUBLIC
+    })
+    .expect("jwk");
+    jwk["kid"] = json!(kid);
+    jwk
+}
+
+/// `claims` under `header`, signed `RS256` by the SSF Transmitter's key.
+/// PKCS#1 v1.5 is deterministic, so the same input gives the same SET.
+#[must_use]
+pub fn ssf_sign(header: &Value, claims: &Value) -> String {
+    use base64::engine::general_purpose::STANDARD;
+    let der = STANDARD.decode(SSF_RSA_PRIVATE_DER.trim()).expect("der");
+    let h = URL_SAFE_NO_PAD.encode(serde_json::to_vec(header).expect("json"));
+    let c = URL_SAFE_NO_PAD.encode(serde_json::to_vec(claims).expect("json"));
+    let input = format!("{h}.{c}");
+    let sig = jsonwebtoken::crypto::sign(
+        input.as_bytes(),
+        &jsonwebtoken::EncodingKey::from_rsa_der(&der),
+        jsonwebtoken::Algorithm::RS256,
+    )
+    .expect("sign");
+    format!("{input}.{sig}")
+}
+
+/// The usual SET header: `typ` `secevent+jwt`, `RS256`, [`SSF_KID`].
+#[must_use]
+pub fn ssf_header() -> Value {
+    json!({ "typ": "secevent+jwt", "alg": "RS256", "kid": SSF_KID })
+}
+
+/// A SET claim set from [`SSF_ISSUER`] to [`SSF_AUDIENCE`] issued at
+/// `iat`, with one event of `event_type` about `sub_id`.
+#[must_use]
+pub fn ssf_claims(jti: &str, iat: u64, sub_id: &Value, event_type: &str, event: &Value) -> Value {
+    json!({
+        "iss": SSF_ISSUER,
+        "jti": jti,
+        "iat": iat,
+        "aud": SSF_AUDIENCE,
+        "sub_id": sub_id,
+        "events": { event_type: event },
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

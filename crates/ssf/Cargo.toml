@@ -1,0 +1,29 @@
+[package]
+name = "visado-ssf"
+description = "Receive OpenID Shared Signals (SSF 1.0, CAEP 1.0, RISC 1.0) Security Event Tokens and keep the revocations they carry."
+readme = "README.md"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[dependencies]
+jsonwebtoken = { workspace = true }
+base64 = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+visado-testkit = { workspace = true }
+
+[[bench]]
+name = "lookup"
+harness = false
+
+[lints]
+workspace = true
