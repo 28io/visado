@@ -115,7 +115,8 @@ jobs:
       - name: fuzz
         run: |
           set -euo pipefail
-          for target in txn_token_verify txn_token_request aat_verify aat_decode authzen_response credentials_authenticate; do
+          for target in txn_token_verify txn_token_request aat_verify aat_decode authzen_response credentials_authenticate \
+            ssf_set ssf_poll_response ssf_metadata; do
             echo "::group::$target"
             cargo +nightly fuzz run "$target" -- -max_total_time=30 -print_final_stats=1
             echo "::endgroup::"
