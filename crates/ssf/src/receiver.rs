@@ -243,17 +243,21 @@ impl Receiver {
             ignored: 0,
             verification: false,
         };
+        // Stream state changes wait until every event of the SET applied:
+        // a SET refused halfway must not lift a pause.
+        let mut stopped = None;
+        let mut answered = Vec::new();
         for event in &set.events {
             match event {
                 Event::Verification { state, .. } => {
                     receipt.verification = true;
                     if let Some(state) = state {
-                        self.forget_state(state);
+                        answered.push(state.as_str());
                     }
-                    self.health.set_stopped(false);
+                    stopped = Some(false);
                 }
                 Event::StreamUpdated { status, .. } => {
-                    self.health.set_stopped(status != "enabled");
+                    stopped = Some(status != "enabled");
                 }
                 Event::Ignored { .. }
                 | Event::CredentialChange {
@@ -301,6 +305,12 @@ impl Receiver {
                     )?;
                 }
             }
+        }
+        for state in answered {
+            self.forget_state(state);
+        }
+        if let Some(stopped) = stopped {
+            self.health.set_stopped(stopped);
         }
         if mark {
             self.health.mark(now);
