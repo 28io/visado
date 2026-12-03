@@ -294,6 +294,14 @@ async fn push(
             tracing::warn!(issuer = stream.issuer(), err = e.code(), error = %e, "SSF push refused");
         }
         (None, Some(receipt)) => {
+            if receipt.uncovered > 0 {
+                tracing::warn!(
+                    issuer = stream.issuer(),
+                    jti = %receipt.jti,
+                    uncovered = receipt.uncovered,
+                    "SSF revocation names an issuer the stream does not cover; check subject_issuers"
+                );
+            }
             tracing::info!(
                 issuer = stream.issuer(),
                 jti = %receipt.jti,
@@ -360,6 +368,13 @@ async fn poll_loop(stream: &Stream, client: &reqwest::Client) {
                         refused = outcome.errors.len(),
                         retry = outcome.retry.len(),
                         "SSF poll"
+                    );
+                }
+                if outcome.uncovered > 0 {
+                    tracing::warn!(
+                        issuer = stream.issuer(),
+                        uncovered = outcome.uncovered,
+                        "SSF revocation names an issuer the stream does not cover; check subject_issuers"
                     );
                 }
                 for (jti, e) in &outcome.errors {

@@ -183,14 +183,38 @@ fn a_poll_response_is_acknowledged_reported_or_left_for_redelivery() {
             "j3": rotated,
             "j4": 5,
             "j5-mismatch": revoke("j5", "carol"),
+            "j6": ssf_sign(
+                &ssf_header(),
+                &ssf_claims(
+                    "j6",
+                    NOW - 5,
+                    &json!({"format": "iss_sub", "iss": "https://other.example", "sub": "dave"}),
+                    event_type::SESSION_REVOKED,
+                    &json!({}),
+                ),
+            ),
         },
         "moreAvailable": true,
     });
     let outcome = receiver
         .poll_response(body.to_string().as_bytes(), NOW)
         .unwrap();
-    assert_eq!(outcome.acks, vec!["j1".to_owned()]);
+    assert_eq!(outcome.acks, vec!["j1".to_owned(), "j6".to_owned()]);
     assert_eq!(outcome.retry, vec!["j3".to_owned()]);
+    // j6 names an issuer the stream does not cover: acknowledged, counted.
+    assert_eq!(outcome.uncovered, 1);
+    // j5's member name is not its jti: refused before it was applied.
+    assert!(
+        store
+            .lookup(
+                Key::Subject {
+                    issuer: OAUTH_ISSUER,
+                    subject: "carol",
+                },
+                NOW,
+            )
+            .is_none()
+    );
     assert!(outcome.refetch_keys);
     assert!(outcome.more_available);
     let errors: Vec<(&str, &str)> = outcome
@@ -219,7 +243,7 @@ fn a_poll_response_is_acknowledged_reported_or_left_for_redelivery() {
         None,
     ))
     .unwrap();
-    assert_eq!(next["ack"], json!(["j1"]));
+    assert_eq!(next["ack"], json!(["j1", "j6"]));
     assert_eq!(next["setErrs"]["j2"]["err"], "invalid_audience");
     assert_eq!(next["returnImmediately"], true);
 }

@@ -44,7 +44,10 @@ pub struct StreamConfig {
     /// How far ahead of the clock a SET's `iat` may be, in seconds.
     pub leeway: u64,
     /// With `Some`, the stream is stale once it has not been healthy for
-    /// this many seconds (see [`StreamHealth`]).
+    /// this many seconds (see [`StreamHealth`]). With `None`, a stream that
+    /// has delivered once is never stale again however long it goes quiet,
+    /// which leaves revocations unenforced if the Transmitter stops: set a
+    /// bound in production. The `visado` server requires one.
     pub max_staleness: Option<u64>,
     /// The `Authorization` header value an RFC 8935 push must carry (SSF
     /// §6.1.1 `authorization_header`). `None` checks none; the server
@@ -63,6 +66,10 @@ pub struct Receipt {
     /// `change_type` `create`, and subjects of issuers this stream does not
     /// cover.
     pub ignored: usize,
+    /// Of those, revocations naming an `iss_sub` issuer this stream does not
+    /// cover: a Transmitter that spells the issuer differently from the
+    /// tokens (a trailing slash, case) shows up here.
+    pub uncovered: usize,
     /// Whether the SET carried a Verification event.
     pub verification: bool,
 }
@@ -98,6 +105,9 @@ pub struct PollOutcome {
     pub refetch_keys: bool,
     /// `moreAvailable` (§2.3).
     pub more_available: bool,
+    /// Revocations in acknowledged SETs that named an issuer this stream
+    /// does not cover (see [`Receipt::uncovered`]).
+    pub uncovered: usize,
 }
 
 /// One stream: its settings, the Transmitter's keys, and where verified
@@ -216,12 +226,19 @@ impl Receiver {
     /// [`SetError::StoreFull`] may have stored some of its revocations
     /// before the store filled, which a redelivery completes.
     pub fn receive(&self, token: &str, now: u64) -> Result<Receipt, SetError> {
-        self.apply_set(token, now, true)
+        self.apply_set(token, now, None, true)
     }
 
     /// Verifies and applies one SET; marks the stream healthy on success
-    /// when `mark` is set.
-    fn apply_set(&self, token: &str, now: u64, mark: bool) -> Result<Receipt, SetError> {
+    /// when `mark` is set. With `jti`, a SET whose `jti` differs is refused
+    /// before anything in it is applied.
+    fn apply_set(
+        &self,
+        token: &str,
+        now: u64,
+        jti: Option<&str>,
+        mark: bool,
+    ) -> Result<Receipt, SetError> {
         let keys = Arc::clone(&self.keys.read().unwrap_or_else(PoisonError::into_inner));
         let critical = Arc::clone(&self.critical.read().unwrap_or_else(PoisonError::into_inner));
         let set = set::verify(
@@ -236,11 +253,15 @@ impl Receiver {
                 horizon: self.store.horizon(),
             },
         )?;
+        if jti.is_some_and(|jti| jti != set.jti) {
+            return Err(SetError::Claim("jti does not match the sets member name"));
+        }
         self.check_stream_events(&set)?;
         let mut receipt = Receipt {
             jti: set.jti.clone(),
             revoked: 0,
             ignored: 0,
+            uncovered: 0,
             verification: false,
         };
         // Stream state changes wait until every event of the SET applied:
@@ -394,13 +415,9 @@ impl Receiver {
         for (jti, token) in sets {
             let jti: String = jti.chars().take(set::MAX_JTI_LEN).collect();
             let result = match token.as_str() {
-                Some(token) => self.apply_set(token, now, false).and_then(|receipt| {
-                    if receipt.jti == jti {
-                        Ok(())
-                    } else {
-                        Err(SetError::Claim("jti does not match the sets member name"))
-                    }
-                }),
+                Some(token) => self
+                    .apply_set(token, now, Some(&jti), false)
+                    .map(|receipt| outcome.uncovered += receipt.uncovered),
                 None => Err(SetError::Malformed("a sets member is not a string")),
             };
             match result {
@@ -479,6 +496,8 @@ impl Receiver {
                         subject: sub,
                     })
                     .map_err(|StoreFull| SetError::StoreFull)?;
+                } else {
+                    receipt.uncovered += 1;
                 }
             }
             Target::AnySubject(sub) => {
