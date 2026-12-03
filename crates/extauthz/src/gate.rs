@@ -836,10 +836,13 @@ impl<P: Pdp> Gate<P> {
     }
 }
 
-/// Checks the user token and the chain's principal against the received
+/// Checks the user token and every hop's principal against the received
 /// revocations. A user token is matched by its `iss` and `sub` as signed,
-/// its `sid` and its `email`, against its `iat`; a chain principal by the
-/// chain's issuer and principal subject, against the first hop's `iat`.
+/// its `sid` and its `email`, against its `iat`; a hop's principal by the
+/// issuer and subject that hop names, against that hop's `iat`, so a
+/// revocation after any hop was issued refuses the chain. Actors and
+/// delegators are workload identities, which no Transmitter names, and are
+/// not looked up.
 ///
 /// A revoked session or changed credential is a 401: signing in again
 /// gives a token issued after the event. A disabled account is a 403. A
@@ -858,20 +861,21 @@ fn check_signals(
         email: user.email.as_deref(),
         issued_at: user.issued_at,
     });
-    let principal = chain.and_then(|chain| match &chain.principal {
-        Principal::Subject { issuer, subject } => Some(TokenSubject {
-            issuer,
-            subject,
-            session_id: None,
-            email: None,
-            issued_at: chain
-                .hops
-                .first()
-                .and_then(|hop| u64::try_from(hop.validity.issued_at).ok()),
-        }),
-        _ => None,
-    });
-    for subject in [user, principal].into_iter().flatten() {
+    let hop_principals =
+        chain
+            .into_iter()
+            .flat_map(|chain| &chain.hops)
+            .filter_map(|hop| match &hop.principal {
+                Principal::Subject { issuer, subject } => Some(TokenSubject {
+                    issuer,
+                    subject,
+                    session_id: None,
+                    email: None,
+                    issued_at: u64::try_from(hop.validity.issued_at).ok(),
+                }),
+                _ => None,
+            });
+    for subject in user.into_iter().chain(hop_principals) {
         signals.check(&subject, now).map_err(|denial| {
             let status = match denial.revoked {
                 None => 503,

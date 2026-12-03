@@ -204,7 +204,7 @@ Every chain goes through the format-neutral invariant engine after its format's 
 
 ## Shared Signals (SSF, CAEP, RISC): choices
 
-visado is a Receiver only. A revocation it keeps is matched against the OAuth user token and the `sub` principal of a verified delegation chain; a token whose issuer no stream covers is not checked.
+visado is a Receiver only. A revocation it keeps is matched against the OAuth user token and the principal each hop of a verified delegation chain names, against that hop's `iat`. Actors and delegators are workload identities and are not looked up, and a chain without a principal (AAT) is not checked; a token whose issuer no stream covers is not checked.
 
 | Topic | Spec | visado |
 | --- | --- | --- |
@@ -217,7 +217,7 @@ visado is a Receiver only. A revocation it keeps is matched against the OAuth us
 | `credential-change` | `change_type` `create`, `revoke`, `update`, `delete` (CAEP §3.3) | `create` revokes nothing; the other three revoke the subject |
 | Event time | `event_timestamp` (CAEP §2), `toe` (RFC 8417 §2.2), `iat` | The earliest of these present, never later than `iat`. A token issued at or after it is not refused |
 | Token without `iat` | | Refused by any matching revocation |
-| Stream health | Not defined | A stream is stale from startup until a poll succeeds or a verified SET arrives, and after `max_staleness` without either. A Stream Updated event with `paused` or `disabled` (§8.1.5) makes it stale until `enabled` or a Verification event. A stale stream denies tokens of the issuers it covers (`ssf.stream_stale`) |
+| Stream health | Not defined | With `max_staleness`, a stream is stale from startup until a poll succeeds or a verified SET arrives, and after `max_staleness` without either; without it, delivery is not watched. A Stream Updated event with `paused` or `disabled` (§8.1.5) makes it stale until `enabled` or a Verification event, with or without `max_staleness`. A stale stream denies tokens of the issuers it covers (`ssf.stream_stale`) |
 | Store | Not defined | In memory, per replica, lost on restart. An entry lasts `horizon` past its event time (the longest token lifetime). When it is full and no entry has expired, the new revocation is refused and every covered token is denied (`ssf.store_full`) until that event's horizon passes |
 | Push authorization | RFC 8935 §4.1 recommends authenticating the Transmitter | `push_authorization_env`: the whole `Authorization` value, compared as SHA-256 digests in constant time. Without it, push is open and only the SET signature protects it |
 | Stream management (SSF §8.1.1 to §8.1.3) | The CAEP Interoperability Profile §2.4.5.2 requires create, read, status and delete | Not implemented. The stream is set up at the Transmitter; visado reads its metadata and keys, and sends verification requests (§8.1.4.2) with `bearer_env` |
