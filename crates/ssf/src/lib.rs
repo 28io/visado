@@ -24,6 +24,9 @@
 //!
 //! The parts:
 //!
+//! - [`TransmitterMetadata`]: the Transmitter Configuration Metadata (SSF
+//!   §7.1) a receiver reads `jwks_uri`, `verification_endpoint` and
+//!   `critical_subject_members` from, at [`metadata_url`].
 //! - [`SubjectId`]: RFC 9493 Subject Identifiers (`iss_sub`, `email`,
 //!   `opaque`) and SSF §3.3 Complex Subjects (`user`, `session`).
 //! - [`Receiver`]: one stream from one Transmitter. It verifies a SET
@@ -45,6 +48,7 @@
 //! §4.2.3 asks of unknown fields.
 
 mod error;
+mod metadata;
 mod receiver;
 mod set;
 mod signals;
@@ -52,6 +56,7 @@ mod store;
 mod subject;
 
 pub use error::SetError;
+pub use metadata::{MetadataError, TransmitterMetadata};
 pub use receiver::{
     MAX_PENDING_STATES, PollOutcome, PushResponse, Receipt, Receiver, StreamConfig, poll_request,
 };

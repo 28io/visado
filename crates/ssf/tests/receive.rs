@@ -352,3 +352,32 @@ fn without_keys_a_set_waits() {
     assert_eq!(r.status, 400);
     assert_eq!(r.error, Some(SetError::NoKeys));
 }
+
+#[test]
+fn the_metadata_can_mark_more_members_critical() {
+    let (receiver, store) = receiver();
+    let set = |jti: &str| {
+        ssf_sign(
+            &ssf_header(),
+            &ssf_claims(
+                jti,
+                NOW - 5,
+                &json!({
+                    "format": "complex",
+                    "user": {"format": "iss_sub", "iss": OAUTH_ISSUER, "sub": "alice"},
+                    "tenant": {"format": "opaque", "id": "t1"},
+                }),
+                event_type::SESSION_REVOKED,
+                &json!({}),
+            ),
+        )
+    };
+    receiver.receive(&set("c1"), NOW).unwrap();
+    store.purge(NOW + 7200);
+    receiver.set_critical_subject_members(&["tenant".to_owned()]);
+    assert_eq!(
+        receiver.receive(&set("c2"), NOW),
+        Err(SetError::CriticalMember("tenant".into()))
+    );
+    assert!(store.is_empty());
+}

@@ -107,6 +107,7 @@ pub struct Receiver {
     config: StreamConfig,
     push_authorization: Option<[u8; 32]>,
     keys: RwLock<Arc<JwkSet>>,
+    critical: RwLock<Arc<[String]>>,
     store: Arc<RevocationStore>,
     health: Arc<StreamHealth>,
     states: Mutex<VecDeque<String>>,
@@ -121,6 +122,7 @@ impl Receiver {
             config.subject_issuers.clone(),
             config.max_staleness,
         ));
+        let critical = RwLock::new(config.critical_subject_members.clone().into());
         Self {
             push_authorization: config
                 .push_authorization
@@ -128,6 +130,7 @@ impl Receiver {
                 .map(|a| Sha256::digest(a.as_bytes()).into()),
             config,
             keys: RwLock::new(Arc::new(JwkSet { keys: Vec::new() })),
+            critical,
             store,
             health,
             states: Mutex::new(VecDeque::new()),
@@ -150,6 +153,24 @@ impl Receiver {
     /// `jwks_uri` (SSF §7.1, CAEP Interoperability Profile §2.4.2).
     pub fn set_keys(&self, keys: JwkSet) {
         *self.keys.write().unwrap_or_else(PoisonError::into_inner) = Arc::new(keys);
+    }
+
+    /// Replaces the Complex Subject members treated as critical: the
+    /// configured ones and the metadata's `critical_subject_members` (SSF
+    /// §7.1).
+    pub fn set_critical_subject_members(&self, metadata: &[String]) {
+        let mut members = self.config.critical_subject_members.clone();
+        members.extend(
+            metadata
+                .iter()
+                .filter(|m| !members.contains(m))
+                .cloned()
+                .collect::<Vec<_>>(),
+        );
+        *self
+            .critical
+            .write()
+            .unwrap_or_else(PoisonError::into_inner) = members.into();
     }
 
     /// Whether any key is held.
@@ -196,13 +217,14 @@ impl Receiver {
     /// before the store filled, which a redelivery completes.
     pub fn receive(&self, token: &str, now: u64) -> Result<Receipt, SetError> {
         let keys = Arc::clone(&self.keys.read().unwrap_or_else(PoisonError::into_inner));
+        let critical = Arc::clone(&self.critical.read().unwrap_or_else(PoisonError::into_inner));
         let set = set::verify(
             token,
             &Expected {
                 issuer: &self.config.issuer,
                 audiences: &self.config.audiences,
                 keys: &keys,
-                critical: &self.config.critical_subject_members,
+                critical: &critical,
                 now,
                 leeway: self.config.leeway,
                 horizon: self.store.horizon(),
