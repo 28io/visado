@@ -10,11 +10,14 @@
 //! record per decision goes to stdout as JSON under the `visado::audit`
 //! target (docs/audit.md). With `[chain_view]`
 //! enabled, the HTTP listener also serves recent decisions at
-//! `/api/requests` and a page that draws them at `/chain`.
+//! `/api/requests` and a page that draws them at `/chain`. With `[ssf]`, it
+//! receives Shared Signals events (pushed to the configured paths on the
+//! HTTP listener, or polled) and denies requests whose subject they revoked.
 
 mod chain_view;
 mod config;
 mod grpc;
+mod ssf;
 mod status;
 
 use std::path::PathBuf;
@@ -163,6 +166,22 @@ async fn serve(loaded: config::Loaded) -> Result<(), String> {
         .map_err(|e| format!("{}: {e}", loaded.grpc_listen))?;
 
     let mut gate = Gate::new(loaded.gate, loaded.authenticator, pdp);
+    if let Some(ssf) = &loaded.ssf {
+        gate = gate.with_signals(ssf.signals());
+        http = http.merge(ssf.router()?);
+        ssf.spawn()?;
+        for stream in &ssf.streams {
+            tracing::info!(
+                issuer = %config::url_origin(&stream.receiver.config().issuer),
+                delivery = match stream.delivery {
+                    ssf::Delivery::Push { .. } => "push",
+                    ssf::Delivery::Poll { .. } => "poll",
+                },
+                max_staleness = stream.receiver.config().max_staleness,
+                "Shared Signals stream configured"
+            );
+        }
+    }
     if let Some(view) = loaded.chain_view {
         let log = Arc::new(RequestLog::new(view.capacity));
         gate = gate.with_request_log(Arc::clone(&log));
