@@ -2,6 +2,7 @@
 
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
+use std::sync::{Mutex, PoisonError};
 
 use crate::store::{Key, Reason, RevocationStore};
 
@@ -15,6 +16,8 @@ use crate::store::{Key, Reason, RevocationStore};
 pub struct StreamHealth {
     last_healthy: AtomicU64,
     stopped: AtomicBool,
+    /// `iat` of the SET that last changed `stopped`.
+    stopped_at: Mutex<u64>,
     max_staleness: Option<u64>,
     subject_issuers: Vec<String>,
 }
@@ -29,6 +32,7 @@ impl StreamHealth {
         Self {
             last_healthy: AtomicU64::new(0),
             stopped: AtomicBool::new(false),
+            stopped_at: Mutex::new(0),
             max_staleness,
             subject_issuers,
         }
@@ -40,9 +44,18 @@ impl StreamHealth {
     }
 
     /// Records that the Transmitter paused or disabled the stream (`true`),
-    /// or enabled it again (`false`).
-    pub fn set_stopped(&self, stopped: bool) {
-        self.stopped.store(stopped, Ordering::Release);
+    /// or enabled it again (`false`), in a SET issued at `iat`. A SET older
+    /// than the one that last changed the state is ignored, so a replayed
+    /// Verification or `enabled` cannot lift a later pause.
+    pub fn set_stopped(&self, stopped: bool, iat: u64) {
+        let mut at = self
+            .stopped_at
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner);
+        if iat >= *at {
+            *at = iat;
+            self.stopped.store(stopped, Ordering::Release);
+        }
     }
 
     /// When the stream last delivered, or 0 if it never has.
@@ -311,9 +324,9 @@ mod tests {
         signals.check(&token(Some(1)), 1050).unwrap();
         assert!(signals.check(&token(Some(1)), 1051).is_err());
         health.mark(1051);
-        health.set_stopped(true);
+        health.set_stopped(true, 1051);
         assert!(signals.check(&token(Some(1)), 1052).is_err());
-        health.set_stopped(false);
+        health.set_stopped(false, 1052);
         signals.check(&token(Some(1)), 1052).unwrap();
         // Another issuer is not this stream's concern.
         let mut other = token(Some(1));
@@ -331,12 +344,15 @@ mod tests {
         let (signals, health) = signals(None);
         // No bound: once delivered, its age is not watched.
         signals.check(&token(Some(1)), 1000).unwrap();
-        health.set_stopped(true);
+        health.set_stopped(true, 500);
         assert_eq!(
             signals.check(&token(Some(1)), 1000).unwrap_err().code,
             Denial::STREAM_STALE
         );
-        health.set_stopped(false);
+        // A replayed older SET cannot lift the pause.
+        health.set_stopped(false, 400);
+        assert!(signals.check(&token(Some(1)), 1000).is_err());
+        health.set_stopped(false, 600);
         signals.check(&token(Some(1)), 1000).unwrap();
     }
 

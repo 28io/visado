@@ -331,10 +331,13 @@ impl Receiver {
             self.forget_state(state);
         }
         if let Some(stopped) = stopped {
-            self.health.set_stopped(stopped);
+            self.health.set_stopped(stopped, set.iat);
         }
+        // A pushed SET shows the stream delivered when the Transmitter
+        // issued it, not when it arrived: a replayed old SET refreshes
+        // nothing.
         if mark {
-            self.health.mark(now);
+            self.health.mark(set.iat.min(now));
         }
         Ok(receipt)
     }
