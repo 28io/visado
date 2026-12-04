@@ -870,6 +870,17 @@ fn check_signals(
             .into_iter()
             .flat_map(|chain| &chain.hops)
             .filter_map(|hop| match &hop.principal {
+                // The user token itself, already checked above by its raw
+                // `sub`: an RFC 8693 `act` chain names it with the
+                // configured subject prefix, which no revocation carries.
+                Principal::Subject { issuer, subject }
+                    if caller
+                        .user
+                        .as_ref()
+                        .is_some_and(|u| &u.issuer == issuer && &u.subject == subject) =>
+                {
+                    None
+                }
                 Principal::Subject { issuer, subject } => Some(TokenSubject {
                     issuer,
                     subject,
