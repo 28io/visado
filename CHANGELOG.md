@@ -4,6 +4,8 @@ All notable changes are recorded here. The format follows [Keep a Changelog](htt
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-04
+
 ### Added
 
 - `visado-ssf`: an OpenID Shared Signals Receiver (SSF 1.0, CAEP 1.0, RISC 1.0 final). It verifies Security Event Tokens (RFC 8417), reads RFC 9493 and SSF complex subjects, answers RFC 8935 pushes and RFC 8936 poll responses, and keeps revocations from CAEP `session-revoked` and `credential-change` and RISC `account-disabled`, `account-purged` and `sessions-revoked` in a bounded in-memory store with a horizon. `TransmitterMetadata` reads SSF §7.1 metadata. 51 own vectors in `conformance/ssf/`.
@@ -185,7 +187,8 @@ First release. Pre-alpha: delegation-chain verification is not implemented yet.
 - OAuth issuers can carry a `subject_prefix`; with more than one issuer, every issuer needs one.
 - Sender-constrained access tokens (`cnf`) are rejected until DPoP and mTLS binding exist. `scp` is read when `scope` is absent, and `nbf` is checked.
 
-[Unreleased]: https://github.com/dyokto/visado/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/dyokto/visado/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/dyokto/visado/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/dyokto/visado/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/dyokto/visado/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/dyokto/visado/compare/v0.1.0...v0.2.0
