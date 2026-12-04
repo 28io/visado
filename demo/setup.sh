@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # Sourced, hidden, at the start of demo/demo.tape. Builds visado and the
 # demo's caller (demo/agent-b), starts a stand-in AuthZEN PDP (demo/pdp.py)
 # on 127.0.0.1:8181 and visado on 127.0.0.1:9191 and :8080. Nothing leaves
