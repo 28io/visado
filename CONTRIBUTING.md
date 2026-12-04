@@ -17,6 +17,8 @@ npx markdownlint-cli2 "**/*.md"
 
 The parsers also have cargo-fuzz targets; `fuzz/README.md` shows how to seed and run them (`cargo +nightly fuzz run <target>`).
 
+The README demo is `demo/demo.tape`. If a change alters what it shows, re-render it with `demo/render.sh` (needs vhs v0.12.1, python3 and curl) and commit `demo/demo-dark.gif` and `demo/demo-light.gif`.
+
 ## Coding style
 
 - Rust follows the [Rust API Guidelines](https://rust-lang.github.io/api-guidelines/) and the [Rust Style Guide](https://doc.rust-lang.org/stable/style-guide/), as `rustfmt` applies it with no configuration. `cargo fmt --check` enforces it in CI.

@@ -8,6 +8,11 @@
 
 visado is an ext_authz service for AI agent traffic that runs behind Envoy, Istio or agentgateway. For each request it verifies the caller's workload credential and the delegation chain behind the request, asks an [AuthZEN](https://openid.net/specs/authorization-api-1_0.html) policy decision point, and passes the verified chain downstream as an [OAuth Transaction Token](https://datatracker.ietf.org/doc/draft-ietf-oauth-transaction-tokens/).
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="demo/demo-dark.gif">
+  <img alt="agent-b calls the read_file MCP tool through visado with an AAT chain in which agent-a hands on exactly what it was granted: allowed, and forwarded with a Transaction Token for agent-b. With a chain in which agent-a delegates read_file on any path and delete_file, reading /etc/passwd and deleting the report are both denied with 403 aat.not_attenuated" src="demo/demo-light.gif" width="800">
+</picture>
+
 > [!IMPORTANT]
 > visado is pre-alpha and implements Internet-Drafts that are still changing. AAT, asor and RFC 8693 `act` are the delegation-chain formats so far. See the [roadmap](ROADMAP.md).
 
