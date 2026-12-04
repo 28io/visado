@@ -1,0 +1,521 @@
+{
+  "cases": [
+    {
+      "expect": "accept",
+      "ignored": 0,
+      "name": "caep-session-revoked-opaque",
+      "revokes": [
+        {
+          "issuer": "https://idp.example",
+          "kind": "session",
+          "reason": "ssf.session_revoked",
+          "time": 1799999900,
+          "value": "dMTlD|1600802906337.16|16008.16"
+        }
+      ],
+      "set": "eyJhbGciOiJSUzI1NiIsImtpZCI6InNzZi0xIiwidHlwIjoic2VjZXZlbnQrand0In0.eyJhdWQiOiJodHRwczovL3Zpc2Fkby50ZC5leGFtcGxlL3NzZiIsImV2ZW50cyI6eyJodHRwczovL3NjaGVtYXMub3BlbmlkLm5ldC9zZWNldmVudC9jYWVwL2V2ZW50LXR5cGUvc2Vzc2lvbi1yZXZva2VkIjp7ImV2ZW50X3RpbWVzdGFtcCI6MTc5OTk5OTkwMH19LCJpYXQiOjE3OTk5OTk5OTAsImlzcyI6Imh0dHBzOi8vc3NmLmlkcC5leGFtcGxlIiwianRpIjoianRpLWFlODE2ZDAxMjBmMyIsInN1Yl9pZCI6eyJmb3JtYXQiOiJvcGFxdWUiLCJpZCI6ImRNVGxEfDE2MDA4MDI5MDYzMzcuMTZ8MTYwMDguMTYifX0.KMdorBw0PwWrlgAq3Wgp23n6BD5XvGneBbtEH27K07eIh7GgA-cafLQCKpSXKC4FdqFgNsZ9JA_GLT7m6dhiF5yDfnPIWBwCdoo9yKvQ2ci0wf_w03CFgqEk_XsleXGbxrddLkGk-J_oijAe3z1qMwsa7nKiEDnY9B74kvLmDhqEk9qW1yu7wtc7SY3o96jDhpWzp1GjcExbSbjEwsxkFTVyB0Zah4Yo2urotXS1BLT4Anvya1CVpPlFy0VCjrARI76nXRyR7X10CMLOwJvr32_7IqQ_pi9Jp5iD5jQjzhJ9gS4brFMnOWm1nAygZwFfZTEqImPL72aTze6NXl8H1A",
+      "source": "CAEP 1.0 §3.1.2 Figure 3 (iss, aud and times changed)"
+    },
+    {
+      "expect": "accept",
+      "ignored": 0,
+      "name": "caep-session-revoked-complex-session-and-user",
+      "revokes": [
+        {
+          "issuer": "https://idp.example",
+          "kind": "session",
+          "reason": "ssf.session_revoked",
+          "time": 1799999900,
+          "value": "dMTlD|1600802906337.16|16008.16"
+        }
+      ],
+      "set": "eyJhbGciOiJSUzI1NiIsImtpZCI6InNzZi0xIiwidHlwIjoic2VjZXZlbnQrand0In0.eyJhdWQiOiJodHRwczovL3Zpc2Fkby50ZC5leGFtcGxlL3NzZiIsImV2ZW50cyI6eyJodHRwczovL3NjaGVtYXMub3BlbmlkLm5ldC9zZWNldmVudC9jYWVwL2V2ZW50LXR5cGUvc2Vzc2lvbi1yZXZva2VkIjp7ImV2ZW50X3RpbWVzdGFtcCI6MTc5OTk5OTkwMCwiaW5pdGlhdGluZ19lbnRpdHkiOiJwb2xpY3kiLCJyZWFzb25fYWRtaW4iOnsiZW4iOiJMYW5kc3BlZWQgUG9saWN5IFZpb2xhdGlvbjogQzA3NkU4MkYifX19LCJpYXQiOjE3OTk5OTk5OTAsImlzcyI6Imh0dHBzOi8vc3NmLmlkcC5leGFtcGxlIiwianRpIjoianRpLWZjYjIxOTMxY2VlNCIsInN1Yl9pZCI6eyJmb3JtYXQiOiJjb21wbGV4Iiwic2Vzc2lvbiI6eyJmb3JtYXQiOiJvcGFxdWUiLCJpZCI6ImRNVGxEfDE2MDA4MDI5MDYzMzcuMTZ8MTYwMDguMTYifSwidGVuYW50Ijp7ImZvcm1hdCI6Im9wYXF1ZSIsImlkIjoiMTIzNDU2Nzg5In0sInVzZXIiOnsiZm9ybWF0IjoiaXNzX3N1YiIsImlzcyI6Imh0dHBzOi8vaWRwLmV4YW1wbGUiLCJzdWIiOiI5OWJlYjI3YyJ9fX0.gNBs3tdTkMX-2x_1pCNwLJIMwiuMypUld_vFvBtihVOkHJyo-wR7ovz2sqqI5rJ7IHIBJ9etGKWhSDrcbvcCyPyS7Xxw_0O1zdLNi1iM5qKbaDAW8cgkECkedZb2vreCeJwId6CSKuvf6C2UwZTUCHNEgPtf2ROLmfB1dvXg4snFua6xyPVkXQrLbogM7VGgu_zdKo6yTzfHMKcqxsWFheKyF9gC4X4SPktJCFri3yGTHnrIjbATV2spnhDoWdQHKxp5_yfMciQS5L7sdfjL4SGphYOnuNHGlMuucAN05I9XTs-GB9-qFVP9xUkW98sI9eBrbExTKHcJ8SvIc9DDNw",
+      "source": "CAEP 1.0 §3.1.2 Figure 4 (iss, aud and times changed): the session is revoked, not the user"
+    },
+    {
+      "expect": "accept",
+      "ignored": 0,
+      "name": "caep-session-revoked-complex-user-and-device",
+      "revokes": [
+        {
+          "issuer": "https://idp.example",
+          "kind": "subject",
+          "reason": "ssf.session_revoked",
+          "time": 1799999900,
+          "value": "jane.smith@example.com"
+        }
+      ],
+      "set": "eyJhbGciOiJSUzI1NiIsImtpZCI6InNzZi0xIiwidHlwIjoic2VjZXZlbnQrand0In0.eyJhdWQiOiJodHRwczovL3Zpc2Fkby50ZC5leGFtcGxlL3NzZiIsImV2ZW50cyI6eyJodHRwczovL3NjaGVtYXMub3BlbmlkLm5ldC9zZWNldmVudC9jYWVwL2V2ZW50LXR5cGUvc2Vzc2lvbi1yZXZva2VkIjp7ImV2ZW50X3RpbWVzdGFtcCI6MTc5OTk5OTkwMH19LCJpYXQiOjE3OTk5OTk5OTAsImlzcyI6Imh0dHBzOi8vc3NmLmlkcC5leGFtcGxlIiwianRpIjoianRpLTVkNmEyYzFlZDgyYyIsInN1Yl9pZCI6eyJmb3JtYXQiOiJjb21wbGV4IiwidGVuYW50Ijp7ImZvcm1hdCI6Im9wYXF1ZSIsImlkIjoiMTIzNDU2Nzg5In0sInVzZXIiOnsiZm9ybWF0IjoiaXNzX3N1YiIsImlzcyI6Imh0dHBzOi8vaWRwLmV4YW1wbGUiLCJzdWIiOiJqYW5lLnNtaXRoQGV4YW1wbGUuY29tIn19fQ.auYx4eB1_6KDhG0qXpgJk6VJexRamr9wNY--l--OUrx6Wc_XX2TZ7JoI4ztSZCdsbODRSRjX3TMlGSpdOYRZeX7ZVe3YHVcVPs9rCLp65afnauqYbeXsyuXPUozT0yPfiiAFPcYT6pC_UG4FAicBxidKCY68YOQ8hBWHDrMbU1Ec9CmATkt_4K6dHrlsnwgkjv_nGAmfYO3LWBjTWFqkP2S8lzimIinejq0REZRVaEOchH59-soA9t9x5isPkY96q-NO_KPW5Oyhll2c6etG947Xe-hFK-kFzaqwWaO0zvdRE9ezgrwFAeOB2Sxq4DZO9woezM-faIZUR_8jCpI8DQ",
+      "source": "CAEP 1.0 §3.1.2 Figure 5: without a session, every session of the user"
+    },
+    {
+      "expect": "accept",
+      "ignored": 0,
+      "name": "caep-session-revoked-iss-sub",
+      "revokes": [
+        {
+          "issuer": "https://idp.example",
+          "kind": "subject",
+          "reason": "ssf.session_revoked",
+          "time": 1799999900,
+          "value": "alice"
+        }
+      ],
+      "set": "eyJhbGciOiJSUzI1NiIsImtpZCI6InNzZi0xIiwidHlwIjoic2VjZXZlbnQrand0In0.eyJhdWQiOiJodHRwczovL3Zpc2Fkby50ZC5leGFtcGxlL3NzZiIsImV2ZW50cyI6eyJodHRwczovL3NjaGVtYXMub3BlbmlkLm5ldC9zZWNldmVudC9jYWVwL2V2ZW50LXR5cGUvc2Vzc2lvbi1yZXZva2VkIjp7ImV2ZW50X3RpbWVzdGFtcCI6MTc5OTk5OTkwMH19LCJpYXQiOjE3OTk5OTk5OTAsImlzcyI6Imh0dHBzOi8vc3NmLmlkcC5leGFtcGxlIiwianRpIjoianRpLTc2MmQxOTRjOGFjNCIsInN1Yl9pZCI6eyJmb3JtYXQiOiJpc3Nfc3ViIiwiaXNzIjoiaHR0cHM6Ly9pZHAuZXhhbXBsZSIsInN1YiI6ImFsaWNlIn19.ihId8_yFNK6Q33HaNp05DXcvEFivIgmUzRtXmBZlOLM2PePxjNYxxuI1MNB17Z4xkBPZCXo3JztPtm5mDQANkew6WfZDH0NFQcPwgAtw3VF8qxo77EpJzaT-Y44SEiTynmU9xoW695vQp5-mWWSY_LktZzjcq5kEYEMt6R1vwrEIbQ9ujSqXP47Kho-S31x4HBtch8ZKNwurqG58_FZiPwOxYyWZ4PX_8sFS8iF4JuN7S_L2UcuoYKq31YQBOvI53juPqH5An2g3-9ZM5Usa1xX8d8pTWTMQxGS40pMkPfX9QrgXrQ5WTPq_cYpyCW_JtMhLSeATFjLKUuSA1MKYAA",
+      "source": "visado"
+    },
+    {
+      "expect": "accept",
+      "ignored": 0,
+      "name": "caep-credential-change-update-email",
+      "revokes": [
+        {
+          "issuer": "https://idp.example",
+          "kind": "email",
+          "reason": "ssf.credential_changed",
+          "time": 1799999900,
+          "value": "alice@example.com"
+        }
+      ],
+      "set": "eyJhbGciOiJSUzI1NiIsImtpZCI6InNzZi0xIiwidHlwIjoic2VjZXZlbnQrand0In0.eyJhdWQiOiJodHRwczovL3Zpc2Fkby50ZC5leGFtcGxlL3NzZiIsImV2ZW50cyI6eyJodHRwczovL3NjaGVtYXMub3BlbmlkLm5ldC9zZWNldmVudC9jYWVwL2V2ZW50LXR5cGUvY3JlZGVudGlhbC1jaGFuZ2UiOnsiY2hhbmdlX3R5cGUiOiJ1cGRhdGUiLCJjcmVkZW50aWFsX3R5cGUiOiJwYXNzd29yZCIsImV2ZW50X3RpbWVzdGFtcCI6MTc5OTk5OTkwMCwicmVhc29uX2FkbWluIjp7ImVuIjoicmVzZXQifX19LCJpYXQiOjE3OTk5OTk5OTAsImlzcyI6Imh0dHBzOi8vc3NmLmlkcC5leGFtcGxlIiwianRpIjoianRpLTI2OWQxNWM4MWJjYSIsInN1Yl9pZCI6eyJlbWFpbCI6IkFsaWNlQEV4YW1wbGUuY29tIiwiZm9ybWF0IjoiZW1haWwifX0.D7NpOzcaUEdNB6iOGVj78LJmh3ACykqcT_1RZswETGg9Ir8dDsA0NSZKe4N9bErS4n7UtbnvdyC0WyQhy0tWcdvzbEux1rl68bxya5m0iBFUZPjZT7wPH011OXgIXKQeHh53LuEUD3nZhWnLyCne1NXIonoYuv1vdSWYT97YdlwL_n5XwmNMY5rdg7d2U5a16BKzLdCmHoApPxBNKbKiroNMWZb1ceVBJfWumhN4LMlzyBDXRTpFSjPZPIKpqBBroXMD-CSD1lDXMFAeeB0smQJ1cQwzf0Qyjj1nuRnwCY_Wtl3YwexzEksV6f_E-wCFUPHm09_EjEe6V8tuijesCA",
+      "source": "CAEP 1.0 §3.3; RFC 9493 §3.2.2 email, compared without ASCII case"
+    },
+    {
+      "expect": "accept",
+      "ignored": 1,
+      "name": "caep-credential-change-create-revokes-nothing",
+      "revokes": [],
+      "set": "eyJhbGciOiJSUzI1NiIsImtpZCI6InNzZi0xIiwidHlwIjoic2VjZXZlbnQrand0In0.eyJhdWQiOiJodHRwczovL3Zpc2Fkby50ZC5leGFtcGxlL3NzZiIsImV2ZW50cyI6eyJodHRwczovL3NjaGVtYXMub3BlbmlkLm5ldC9zZWNldmVudC9jYWVwL2V2ZW50LXR5cGUvY3JlZGVudGlhbC1jaGFuZ2UiOnsiY2hhbmdlX3R5cGUiOiJjcmVhdGUiLCJjcmVkZW50aWFsX3R5cGUiOiJmaWRvMi1yb2FtaW5nIiwiZXZlbnRfdGltZXN0YW1wIjoxNzk5OTk5OTAwLCJmaWRvMl9hYWd1aWQiOiJhY2NjZWQ2YS02M2Y1LTQ5MGEtOWVlYS1lNTliYzE4OTZjZmMifX0sImlhdCI6MTc5OTk5OTk5MCwiaXNzIjoiaHR0cHM6Ly9zc2YuaWRwLmV4YW1wbGUiLCJqdGkiOiJqdGktNzdhOGNiMmI4MjE5Iiwic3ViX2lkIjp7ImZvcm1hdCI6Imlzc19zdWIiLCJpc3MiOiJodHRwczovL2lkcC5leGFtcGxlIiwic3ViIjoiamFuZS5zbWl0aEBleGFtcGxlLmNvbSJ9fQ.iytKdAwn6SOS2VdFbr-KkyCVZL7stpnllDkauSr8F44HGCz9Sl_102TUXiN6PfxOlqkqp4KGib0qEu7nUZGK3XNqyjsczXXMYc7QD8uAx98hUN4UWhuFQylZasrAz8a0Fa3v2QdTnmswimfxH4DzZP_pnoa0N1EU1NSPXLDHIwo3ixsBnz-z6WgT7xtawz-zncb3WyxCSfOB7OUbzA0DC3xN6ex70Ec7ar_fpfw4mxGmXls2cxDBXNyJMxos1Qn49328sAwXsRdmBhwJ6ayPjf-xpgZq2GpiVu1IBb5wdm4ojmR0_1IAw1YjyF3qTbtvQAHgNrKzzSl8ryAwVrSPRA",
+      "source": "CAEP 1.0 §3.3.2 Figure 9 (iss, aud and subject changed): a new credential does not invalidate tokens"
+    },
+    {
+      "expect": "accept",
+      "ignored": 0,
+      "name": "risc-account-disabled-time-is-iat",
+      "revokes": [
+        {
+          "issuer": "https://idp.example",
+          "kind": "subject",
+          "reason": "ssf.account_disabled",
+          "time": 1799999990,
+          "value": "7375626A656374"
+        }
+      ],
+      "set": "eyJhbGciOiJSUzI1NiIsImtpZCI6InNzZi0xIiwidHlwIjoic2VjZXZlbnQrand0In0.eyJhdWQiOiJodHRwczovL3Zpc2Fkby50ZC5leGFtcGxlL3NzZiIsImV2ZW50cyI6eyJodHRwczovL3NjaGVtYXMub3BlbmlkLm5ldC9zZWNldmVudC9yaXNjL2V2ZW50LXR5cGUvYWNjb3VudC1kaXNhYmxlZCI6eyJyZWFzb24iOiJoaWphY2tpbmcifX0sImlhdCI6MTc5OTk5OTk5MCwiaXNzIjoiaHR0cHM6Ly9zc2YuaWRwLmV4YW1wbGUiLCJqdGkiOiJqdGktZGY5NzQxYTQ0YzJjIiwic3ViX2lkIjp7ImZvcm1hdCI6Imlzc19zdWIiLCJpc3MiOiJodHRwczovL2lkcC5leGFtcGxlIiwic3ViIjoiNzM3NTYyNkE2NTYzNzQifX0.V_5MAUkwlm9_0DUnn8urzaesL32izW0m50rPHZf4qM8ftbZ3bEdgPBctOk1jOLQ1QZ_Wix_B7-tq9uLad460JTv8yY6a-xm2yZMROf20ss3HUb786BARt6_NjVfYkr25XFO9zznZX9IqssS3Wh7MRvO1T2ZFrq5vz0p5Ukjr5wwgJpWaaiJSL_jv_M_iMxqyJKe1H2JCAdqFH6sCJ45Xcket7ru9h9gAGQKCDTyKl9Q5nvL7IDkJaQvzu4Qd-Kkfq1iaTgaIGe3xZPQDVFUxqI4XgRPem3j_SYx1l2SztizBz0Y3tXVnrJWIz5-0LqzcQW23-faJ6s7P08FFmnDd3g",
+      "source": "RISC 1.0 §2.3 Figure 2: no event_timestamp, so the SET's iat"
+    },
+    {
+      "expect": "accept",
+      "ignored": 0,
+      "name": "risc-account-purged",
+      "revokes": [
+        {
+          "issuer": "https://idp.example",
+          "kind": "subject",
+          "reason": "ssf.account_disabled",
+          "time": 1799999990,
+          "value": "bob"
+        }
+      ],
+      "set": "eyJhbGciOiJSUzI1NiIsImtpZCI6InNzZi0xIiwidHlwIjoic2VjZXZlbnQrand0In0.eyJhdWQiOiJodHRwczovL3Zpc2Fkby50ZC5leGFtcGxlL3NzZiIsImV2ZW50cyI6eyJodHRwczovL3NjaGVtYXMub3BlbmlkLm5ldC9zZWNldmVudC9yaXNjL2V2ZW50LXR5cGUvYWNjb3VudC1wdXJnZWQiOnt9fSwiaWF0IjoxNzk5OTk5OTkwLCJpc3MiOiJodHRwczovL3NzZi5pZHAuZXhhbXBsZSIsImp0aSI6Imp0aS0wMjIxNjNlNzlhZDUiLCJzdWJfaWQiOnsiZm9ybWF0IjoiaXNzX3N1YiIsImlzcyI6Imh0dHBzOi8vaWRwLmV4YW1wbGUiLCJzdWIiOiJib2IifX0.hu_M_ey9G8pKtUJ76myV0-Uw7cBSVlQrS3pq0a0QnXZwAXp6lZD6wMu9PRqKK8Vp_-tSqA6B4Taz3Amn_Zg54W2uXc1f7anXVFylQKObHDkH-Kbk8Eev3cFygJ3Yi5CHkF4G9STdt15RMoOhNJCTGHaOjG0MX49Jl43ihOzlppNT7BOv_UAKsCRtyHzlMvolWDlxJpza_bsP3m7H2IeH_HKOEwyq5eQJ2xSwnLHYeSUNLPHuoYgtGXwyzzorQpKNtEu0ITwcPEKDZnoixJ_n9XtLAMebFSCM4DRQnTLSdl6ycqGXBaI1sMch1JUHll5jE1h_nLIMxKqiAwOQZd8JLg",
+      "source": "RISC 1.0 §2.2"
+    },
+    {
+      "expect": "accept",
+      "ignored": 0,
+      "name": "risc-sessions-revoked-opaque-is-the-user",
+      "revokes": [
+        {
+          "issuer": "https://idp.example",
+          "kind": "subject",
+          "reason": "ssf.session_revoked",
+          "time": 1799999990,
+          "value": "carol"
+        }
+      ],
+      "set": "eyJhbGciOiJSUzI1NiIsImtpZCI6InNzZi0xIiwidHlwIjoic2VjZXZlbnQrand0In0.eyJhdWQiOiJodHRwczovL3Zpc2Fkby50ZC5leGFtcGxlL3NzZiIsImV2ZW50cyI6eyJodHRwczovL3NjaGVtYXMub3BlbmlkLm5ldC9zZWNldmVudC9yaXNjL2V2ZW50LXR5cGUvc2Vzc2lvbnMtcmV2b2tlZCI6e319LCJpYXQiOjE3OTk5OTk5OTAsImlzcyI6Imh0dHBzOi8vc3NmLmlkcC5leGFtcGxlIiwianRpIjoianRpLWEwOTUwYmNkMzgzNCIsInN1Yl9pZCI6eyJmb3JtYXQiOiJvcGFxdWUiLCJpZCI6ImNhcm9sIn19.d9pjBJNhJdXEi4hCfiKubRW7i3AFkRIkMDrtSCHe9kV_N_rTotua1E4GdurVF-RH63F4Nj3XkkXXnSfcdsulMHIpgv4Z3LCRcdfeT1bGF_20XpXaWnHCUikfqdhuZKhgEC3fiI1qrm42UuNm1xJvlnlOMZEv7pIH5d4uXpa-vrwSdaNJgzJ1FlSKk9lKsGds3UMZlROXYU_CRNXQ525jGX7muqpjJnwbHoCrEPIFRXQCw-wmihkWWvU-ewaWN0Bc4HsRtkqWNA36vji-oGrMbvDqj3RrSQBbK7AKUBrMmtHtMh3OaUXaMXSVzccrHTRW5fA7sOuY1lo7ZHtChhd8Uw",
+      "source": "RISC 1.0 §2.11: every session of the account; an opaque subject is the user's sub"
+    },
+    {
+      "expect": "accept",
+      "ignored": 0,
+      "name": "subject-in-the-event",
+      "revokes": [
+        {
+          "issuer": "https://idp.example",
+          "kind": "subject",
+          "reason": "ssf.account_disabled",
+          "time": 1799999990,
+          "value": "dave"
+        }
+      ],
+      "set": "eyJhbGciOiJSUzI1NiIsImtpZCI6InNzZi0xIiwidHlwIjoic2VjZXZlbnQrand0In0.eyJhdWQiOiJodHRwczovL3Zpc2Fkby50ZC5leGFtcGxlL3NzZiIsImV2ZW50cyI6eyJodHRwczovL3NjaGVtYXMub3BlbmlkLm5ldC9zZWNldmVudC9yaXNjL2V2ZW50LXR5cGUvYWNjb3VudC1kaXNhYmxlZCI6eyJzdWJqZWN0Ijp7ImZvcm1hdCI6Imlzc19zdWIiLCJpc3MiOiJodHRwczovL2lkcC5leGFtcGxlIiwic3ViIjoiZGF2ZSJ9fX0sImlhdCI6MTc5OTk5OTk5MCwiaXNzIjoiaHR0cHM6Ly9zc2YuaWRwLmV4YW1wbGUiLCJqdGkiOiJqdGktNzAyZWI4M2Y1OWI4In0.YdHTZVBzuMT1QZ7nVdmV8QypY7K85g8Lj2xzaihT-XTFB_RmdBkMjNwvfTc_G6kvFOuohdZTgcQX1-Iza_PQRunxage0n_3Lya48SfekcO8zhrk3wjlhFZrKb8laztUd6ulM_WB7GZ6XUhf3xBI8kdhPnzQrSpaY2J7oSkbmmc6CjTgeOjcaPcDWEcdww0NlWrsk2yFyqf15ajGVwlFiIxUk3g3qGXcu-f1guCTgwExuKRQmIS41sEJ3f-qZ2qhtWMwzu_ITpqbWXRB8L9ZsFoggIfvX1kSJpX8i1wfGMbYlDLVWjNfvtwcuafUyJpoG1iD9uHCdy3iWEfzDv93xXQ",
+      "source": "SSF 1.0 §3.1.1: a CAEP or RISC event may carry its subject in the event"
+    },
+    {
+      "expect": "accept",
+      "ignored": 1,
+      "name": "iss-sub-of-an-issuer-not-covered",
+      "revokes": [],
+      "set": "eyJhbGciOiJSUzI1NiIsImtpZCI6InNzZi0xIiwidHlwIjoic2VjZXZlbnQrand0In0.eyJhdWQiOiJodHRwczovL3Zpc2Fkby50ZC5leGFtcGxlL3NzZiIsImV2ZW50cyI6eyJodHRwczovL3NjaGVtYXMub3BlbmlkLm5ldC9zZWNldmVudC9yaXNjL2V2ZW50LXR5cGUvYWNjb3VudC1kaXNhYmxlZCI6e319LCJpYXQiOjE3OTk5OTk5OTAsImlzcyI6Imh0dHBzOi8vc3NmLmlkcC5leGFtcGxlIiwianRpIjoianRpLWE4ZmMxYTRjNTlmOCIsInN1Yl9pZCI6eyJmb3JtYXQiOiJpc3Nfc3ViIiwiaXNzIjoiaHR0cHM6Ly9lbHNld2hlcmUuZXhhbXBsZSIsInN1YiI6ImFsaWNlIn19.MJKzY6MXCAl1bZdJ8tWGCfRKBQ6PKUYxuqK5BYiGvQrKkEYcmrwdDpecKHrmggLxsuqIuiFb9kZI38p3PHadJFJuFYbwFMJlaD2WO6hiJ87UtQqRUHsskW6BUeAp9lMHybrtvLnU40n4pGk7zoPuJLxnkIkM_6zaYo5vUnChXpEdUzDV14kXQFzkauKyDAAy5gXBQw84haqMG1WJMyg6CVxU-KJMEX0Jwwl6EQFJn4moongVvzlpSouexPwnUvXNPsQw4ijVPG8JxSThbf5r02EbJEyAr-JlXk7E_4kYUp5JvJ86OadDEOSiIsdZJwHvR-Q5PR82uPPQ9xi1tRKWmQ",
+      "source": "visado: a Transmitter revokes only tokens from the issuers its stream covers"
+    },
+    {
+      "expect": "accept",
+      "ignored": 0,
+      "name": "event-timestamp-after-iat-is-clamped",
+      "revokes": [
+        {
+          "issuer": "https://idp.example",
+          "kind": "subject",
+          "reason": "ssf.session_revoked",
+          "time": 1799999990,
+          "value": "erin"
+        }
+      ],
+      "set": "eyJhbGciOiJSUzI1NiIsImtpZCI6InNzZi0xIiwidHlwIjoic2VjZXZlbnQrand0In0.eyJhdWQiOiJodHRwczovL3Zpc2Fkby50ZC5leGFtcGxlL3NzZiIsImV2ZW50cyI6eyJodHRwczovL3NjaGVtYXMub3BlbmlkLm5ldC9zZWNldmVudC9jYWVwL2V2ZW50LXR5cGUvc2Vzc2lvbi1yZXZva2VkIjp7ImV2ZW50X3RpbWVzdGFtcCI6MTgwMDAwMzAwMH19LCJpYXQiOjE3OTk5OTk5OTAsImlzcyI6Imh0dHBzOi8vc3NmLmlkcC5leGFtcGxlIiwianRpIjoianRpLTVjMzE3MmJkNjkyNCIsInN1Yl9pZCI6eyJmb3JtYXQiOiJpc3Nfc3ViIiwiaXNzIjoiaHR0cHM6Ly9pZHAuZXhhbXBsZSIsInN1YiI6ImVyaW4ifX0.C8j9o4-7gn75Maz8E-dovgjhyROvLhLAOw_tJAgQ5El574m7KQQS4E99Y5MjahPtbiZoeXmjZ212p5d_Zoz191UYDmcQDnYcQkm5To4VdTGxekiXnDIKCAyLZI9skHK3Fkd4OmLtK2uMat69J2SeOajVpvWudcX-_wzAVc-79EjOu8_cWboBjTopQcaK9T0GnYs0p_H1wmN7JOSfcwIsu6cDD0OrFhphImgR5I1xwAxWWfvbcYeMsLIQQHywIkcacp5cgbUWmpERMWFdOkpKTTSkZPaAMil7UHu_5Rr1qtxsJrJ-AOAyAXioBzllVnRY3qtO8SK7y_lnZiH9APkrpQ",
+      "source": "visado: a revocation never reaches past the SET's iat"
+    },
+    {
+      "expect": "accept",
+      "ignored": 0,
+      "name": "toe-without-event-timestamp",
+      "revokes": [
+        {
+          "issuer": "https://idp.example",
+          "kind": "subject",
+          "reason": "ssf.account_disabled",
+          "time": 1799999500,
+          "value": "frank"
+        }
+      ],
+      "set": "eyJhbGciOiJSUzI1NiIsImtpZCI6InNzZi0xIiwidHlwIjoic2VjZXZlbnQrand0In0.eyJhdWQiOiJodHRwczovL3Zpc2Fkby50ZC5leGFtcGxlL3NzZiIsImV2ZW50cyI6eyJodHRwczovL3NjaGVtYXMub3BlbmlkLm5ldC9zZWNldmVudC9yaXNjL2V2ZW50LXR5cGUvYWNjb3VudC1kaXNhYmxlZCI6e319LCJpYXQiOjE3OTk5OTk5OTAsImlzcyI6Imh0dHBzOi8vc3NmLmlkcC5leGFtcGxlIiwianRpIjoianRpLTZmNWRjMDdkMTVjNCIsInN1Yl9pZCI6eyJmb3JtYXQiOiJpc3Nfc3ViIiwiaXNzIjoiaHR0cHM6Ly9pZHAuZXhhbXBsZSIsInN1YiI6ImZyYW5rIn0sInRvZSI6MTc5OTk5OTUwMH0.BeCk6Cfp57H8SIjbRNeSOMOWGVdOCPjqefFudoGGu1Rdu9HHgPRZv610DRwKyRQLZv4pXJf8fHBE_d4ITpKhS_uxgNh39GCzLkSi8FGLIEqo--OMxzkNH8xUrCTqyYcE2Pp8REN9vs0tZWT3Vi_pqEnWkvmve-StpSuQ5sDguNKX2RiQYgojTW201FlS7mtmOjVmByaFFQ8sVMDwHnQaKKbezxD0B-sn_vx2alUQbR7QV2mWtKeDLl1gIdo_Op4q0UZgA5xKZmJm06h-3mdqNF52AkOL8d5I5hc4XRn0LV1TNiYkBr1CJ7VqopIwHEx-sJhFI7o_WqurDVHiuzopDw",
+      "source": "RFC 8417 §2.2 toe"
+    },
+    {
+      "expect": "accept",
+      "ignored": 1,
+      "name": "unknown-event-type-is-ignored",
+      "revokes": [],
+      "set": "eyJhbGciOiJSUzI1NiIsImtpZCI6InNzZi0xIiwidHlwIjoic2VjZXZlbnQrand0In0.eyJhdWQiOiJodHRwczovL3Zpc2Fkby50ZC5leGFtcGxlL3NzZiIsImV2ZW50cyI6eyJodHRwczovL3NjaGVtYXMub3BlbmlkLm5ldC9zZWNldmVudC9jYWVwL2V2ZW50LXR5cGUvYXNzdXJhbmNlLWxldmVsLWNoYW5nZSI6eyJjaGFuZ2VfZGlyZWN0aW9uIjoiaW5jcmVhc2UiLCJjdXJyZW50X2xldmVsIjoibmlzdC1hYWwyIiwibmFtZXNwYWNlIjoiTklTVC1BQUwifX0sImlhdCI6MTc5OTk5OTk5MCwiaXNzIjoiaHR0cHM6Ly9zc2YuaWRwLmV4YW1wbGUiLCJqdGkiOiJqdGktYTE5ZjhmMDIyYWE2Iiwic3ViX2lkIjp7ImZvcm1hdCI6Imlzc19zdWIiLCJpc3MiOiJodHRwczovL2lkcC5leGFtcGxlIiwic3ViIjoiYWxpY2UifX0.M0qfYj3EymLSB8YcIMrOXZFMbnUwz1_9xhE7Nl7ITc8drsahNh4O898nGr6Njrw9YnPPqBulRp9k2ab1EegdnKFW9W3tD9NUsKWJ-iU1bnunZJR0p8XV7c-6It4lcBbQRXsapbNsiyaVLth5mzqFLJG2pz-ysc1ZGHNkL2XDiN0u9y8jCxpFDkOq6Pfe02DXHXvG79-lK5EKixBUvCzUEgMkYZ_R6Lj36plNx__HBd53bbnVmku6BQwe2dcmncuFLw1w51fHYHttKmcwLxp7EQHo8nqONjeXtae__8_3SRq9qnNp3zuukO_ju9vLmSnM6Hto-hGNcklYqj4qeft2vA",
+      "source": "SSF 1.0 §4.2.3"
+    },
+    {
+      "expect": "accept",
+      "ignored": 0,
+      "name": "aud-array",
+      "revokes": [],
+      "set": "eyJhbGciOiJSUzI1NiIsImtpZCI6InNzZi0xIiwidHlwIjoic2VjZXZlbnQrand0In0.eyJhdWQiOlsiaHR0cHM6Ly9yZWNlaXZlci5leGFtcGxlLmNvbS93ZWIiLCJodHRwczovL3Zpc2Fkby50ZC5leGFtcGxlL3NzZiJdLCJldmVudHMiOnsiaHR0cHM6Ly9zY2hlbWFzLm9wZW5pZC5uZXQvc2VjZXZlbnQvc3NmL2V2ZW50LXR5cGUvdmVyaWZpY2F0aW9uIjp7InN0YXRlIjoiVkdocGN5QnBjeUJoYmlCbGVHRnRjR3hsSUhOMFlYUmxJSFpoYkhWbExnbz0ifX0sImlhdCI6MTc5OTk5OTk5MCwiaXNzIjoiaHR0cHM6Ly9zc2YuaWRwLmV4YW1wbGUiLCJqdGkiOiJqdGktNjMwODBiMjQzOThlIiwic3ViX2lkIjp7ImZvcm1hdCI6Im9wYXF1ZSIsImlkIjoiZjY3ZTM5YTBhNGQzNGQ1NmIzYWExYmM0Y2ZmMDA2OWYifSwidHhuIjoiODY3NTMwOSJ9.i1g-AbeiX-sxw947nqxPirKS2a2w77wL7PXANobiPI6ZuLXpew4uQunsI2q-b2Y5fQA0OoZBLEMKyul17qJ-fHY0fy5Vx0J7bku7zNBnLGTjRUtMNjjVDhl37qHK6M_JVUWnDB8xP7ThVAd5X8dj5_SFBXaFoX-oykKOh1nDDldFffBD-XlOu_9p7h5j_5u2l6JUe10x39MsqzwipJYxSqfHaY8_Qsgq0nxouUI27bUCmVvsR0ZRuOwsqgMjoXByXJOunxk9kZDgDmy-_607HfOSWKHLgzxTSmgSN1tI9BvXG6pBqQNsvhb2KVVAHy8-I4r6UjI13JNGoR4hH9m-9Q",
+      "source": "SSF 1.0 §4.1.8 Figure 7 (iss and aud changed)"
+    },
+    {
+      "expect": "accept",
+      "ignored": 0,
+      "name": "verification-unasked",
+      "revokes": [],
+      "set": "eyJhbGciOiJSUzI1NiIsImtpZCI6InNzZi0xIiwidHlwIjoic2VjZXZlbnQrand0In0.eyJhdWQiOiJodHRwczovL3Zpc2Fkby50ZC5leGFtcGxlL3NzZiIsImV2ZW50cyI6eyJodHRwczovL3NjaGVtYXMub3BlbmlkLm5ldC9zZWNldmVudC9zc2YvZXZlbnQtdHlwZS92ZXJpZmljYXRpb24iOnt9fSwiaWF0IjoxNzk5OTk5OTkwLCJpc3MiOiJodHRwczovL3NzZi5pZHAuZXhhbXBsZSIsImp0aSI6Imp0aS1hZDkyYzhiMjViNmUiLCJzdWJfaWQiOnsiZm9ybWF0Ijoib3BhcXVlIiwiaWQiOiJmNjdlMzlhMGE0ZDM0ZDU2YjNhYTFiYzRjZmYwMDY5ZiJ9fQ.f6UXwIUW9iVUQIUsrfHOguMXCO3x9pfMN8Gc_BbflgM27tkHCRAwYz2Qkk8D-wIMZLRLIjIKlsoPn2ALqjNvPH4ZVO9qph5btdj1wPgQ858RwNofPqQWfaGiSvoEZ3W0TNAJz_TU9lDemt5HKywlQBH_4rVRagasOp6pI5n0-fMhWJq8NtxoBGBkhhsXLfVCJLRSIQRWNrE6mn36dceyLJjrdoH8mYBMrTO6VnYijYiy-OQrNDG6hGFcNrPlbrOws9pyLH9J-gxHXBMCkfoHtpgIaHC_3p_rZZwaRx07C8x0W4gSw_HwMV2p4wEX8gmCGPwn_WRbZprpviaaLYFd1w",
+      "source": "SSF 1.0 §8.1.4.2: a Transmitter-initiated Verification event has no state"
+    },
+    {
+      "expect": "accept",
+      "ignored": 0,
+      "name": "stream-updated-paused",
+      "revokes": [],
+      "set": "eyJhbGciOiJSUzI1NiIsImtpZCI6InNzZi0xIiwidHlwIjoic2VjZXZlbnQrand0In0.eyJhdWQiOiJodHRwczovL3Zpc2Fkby50ZC5leGFtcGxlL3NzZiIsImV2ZW50cyI6eyJodHRwczovL3NjaGVtYXMub3BlbmlkLm5ldC9zZWNldmVudC9zc2YvZXZlbnQtdHlwZS9zdHJlYW0tdXBkYXRlZCI6eyJyZWFzb24iOiJJbnRlcm5hbCBlcnJvciIsInN0YXR1cyI6InBhdXNlZCJ9fSwiaWF0IjoxNzk5OTk5OTkwLCJpc3MiOiJodHRwczovL3NzZi5pZHAuZXhhbXBsZSIsImp0aSI6Imp0aS00M2EwZjRiNWM0OWMiLCJzdWJfaWQiOnsiZm9ybWF0Ijoib3BhcXVlIiwiaWQiOiJmNjdlMzlhMGE0ZDM0ZDU2YjNhYTFiYzRjZmYwMDY5ZiJ9fQ.CjH_smHTXgsYM5qedmWqzypi254EGGfbxrFvQmjVFQjyLQsKxgnHQeCdcUPxqandoAqVM5tj28E5Ll9VRPctafdSGwj-k0iNhsKRmpG9BoObSz3n8H6M15a4PuS-Y2FgZzPysCwJ63TKjJp_562BS4W5ZZaTOV-JYfBuOwVYiPgUyO1KFMyX_C-Zz347hOPliXBxia7pE8S5qkanUHXf_RDfRtDV74pm92thJQ0HQ2XM2t0dqIfrlUOEA_2tAueQWI4xmczXoiQPZRLZb7SJHsbLixdJ4jVWQGvFS1wdQ_QjV5jIu_StYnaBZcSa4bonKtbd8LGa9kcQfqV4Isjz9A",
+      "source": "SSF 1.0 §8.1.5 (iss, aud and times changed)"
+    },
+    {
+      "expect": "accept",
+      "ignored": 0,
+      "name": "typ-with-media-type-prefix",
+      "revokes": [
+        {
+          "issuer": "https://idp.example",
+          "kind": "subject",
+          "reason": "ssf.session_revoked",
+          "time": 1799999900,
+          "value": "grace"
+        }
+      ],
+      "set": "eyJhbGciOiJSUzI1NiIsImtpZCI6InNzZi0xIiwidHlwIjoiQXBwbGljYXRpb24vU0VDRVZFTlQrSldUIn0.eyJhdWQiOiJodHRwczovL3Zpc2Fkby50ZC5leGFtcGxlL3NzZiIsImV2ZW50cyI6eyJodHRwczovL3NjaGVtYXMub3BlbmlkLm5ldC9zZWNldmVudC9jYWVwL2V2ZW50LXR5cGUvc2Vzc2lvbi1yZXZva2VkIjp7ImV2ZW50X3RpbWVzdGFtcCI6MTc5OTk5OTkwMH19LCJpYXQiOjE3OTk5OTk5OTAsImlzcyI6Imh0dHBzOi8vc3NmLmlkcC5leGFtcGxlIiwianRpIjoianRpLTNjZDgwYmFkNzk1ZiIsInN1Yl9pZCI6eyJmb3JtYXQiOiJpc3Nfc3ViIiwiaXNzIjoiaHR0cHM6Ly9pZHAuZXhhbXBsZSIsInN1YiI6ImdyYWNlIn19.EsEOYo8vTP1ETuTHD23P5MkuWLL1Oo3QEqFiod0tpTtW7grpIT870K_yTLd9uDGYhKnEeXOJVWmYxgzbMA-uugVSR5mIpgvNXiksgvCwJ7wriJsMcwBo0sAfggq5pQ0q44fviFqfICwWYsTPMNNheXocUU9IWlsmReYYMALDCBjQ78o2JBq0WZDIC_k808vc3c0S0ofs3MIWHcyOG2d90s1UV4Y6mPfgLzy65U5-xCY4M6Iw2WEMBbxhW6pq4wpqAFaa7f5IJcKUXDDn_SEQgrX-nqhOhU7eed74djTEvOU2v3Tn1csGFLd8xowcLMNX3nB3X766cIN4Ihrn7QYfmg",
+      "source": "RFC 7515 §4.1.9: application/ may be written out; case is ignored"
+    },
+    {
+      "description": "the SET is not a compact JWS with a JSON object payload: not a compact JWS",
+      "expect": "invalid_request",
+      "name": "not-a-jws",
+      "set": "not a token",
+      "source": "RFC 8417 §2"
+    },
+    {
+      "description": "the SET is not a compact JWS with a JSON object payload: not a compact JWS",
+      "expect": "invalid_request",
+      "name": "encrypted",
+      "set": "a.b.c.d.e",
+      "source": "visado: encrypted SETs are not supported"
+    },
+    {
+      "description": "typ is not secevent+jwt",
+      "expect": "invalid_request",
+      "name": "typ-missing",
+      "set": "eyJhbGciOiJSUzI1NiIsImtpZCI6InNzZi0xIn0.eyJhdWQiOiJodHRwczovL3Zpc2Fkby50ZC5leGFtcGxlL3NzZiIsImV2ZW50cyI6eyJodHRwczovL3NjaGVtYXMub3BlbmlkLm5ldC9zZWNldmVudC9jYWVwL2V2ZW50LXR5cGUvc2Vzc2lvbi1yZXZva2VkIjp7ImV2ZW50X3RpbWVzdGFtcCI6MTc5OTk5OTkwMH19LCJpYXQiOjE3OTk5OTk5OTAsImlzcyI6Imh0dHBzOi8vc3NmLmlkcC5leGFtcGxlIiwianRpIjoianRpLTc2MmQxOTRjOGFjNCIsInN1Yl9pZCI6eyJmb3JtYXQiOiJpc3Nfc3ViIiwiaXNzIjoiaHR0cHM6Ly9pZHAuZXhhbXBsZSIsInN1YiI6ImFsaWNlIn19.XTS0HwUPTH1NyRrLUzTuxjalSA935PoaoaE5mkIP_fS_sxgKQlMLZi8R8W4z2shhP_b8ZUbqUlUcUxpu2qMG7XM7tYpEScci_Q7ep3kzv1EXUOJSfcmNkc42Xal1M4oMxvyoia3q4yMdaKvMGNz1Y16tMTU0WDDi8E6h6mCkW9MyUj18CgMD1rfLlOIERKBOIsObE_bxq6Tvgxwy7X2MhWyXoDQ9G4xCSC6w33tJSnJnq6Ge2yIv8GZujiQxzy3SlgLH5HsV5vRsvUjVU_HDkbc041Jux0HuRy9v0gPrpDG4FmGwCVNjevWr3NM6dxOIK5j91rewgTnO8MTuiNWlog",
+      "source": "RFC 8417 §2.3, SSF 1.0 §4.1.1"
+    },
+    {
+      "description": "typ is not secevent+jwt",
+      "expect": "invalid_request",
+      "name": "typ-jwt",
+      "set": "eyJhbGciOiJSUzI1NiIsImtpZCI6InNzZi0xIiwidHlwIjoiSldUIn0.eyJhdWQiOiJodHRwczovL3Zpc2Fkby50ZC5leGFtcGxlL3NzZiIsImV2ZW50cyI6eyJodHRwczovL3NjaGVtYXMub3BlbmlkLm5ldC9zZWNldmVudC9jYWVwL2V2ZW50LXR5cGUvc2Vzc2lvbi1yZXZva2VkIjp7ImV2ZW50X3RpbWVzdGFtcCI6MTc5OTk5OTkwMH19LCJpYXQiOjE3OTk5OTk5OTAsImlzcyI6Imh0dHBzOi8vc3NmLmlkcC5leGFtcGxlIiwianRpIjoianRpLTc2MmQxOTRjOGFjNCIsInN1Yl9pZCI6eyJmb3JtYXQiOiJpc3Nfc3ViIiwiaXNzIjoiaHR0cHM6Ly9pZHAuZXhhbXBsZSIsInN1YiI6ImFsaWNlIn19.f3I6ibAWaUnJ6KEUZ1GvLB2nOI0sQNs6zL7aZBHj1dHv2-46_FkhH4TL0P8HuaPs1WEywAsPqLNZcaSY8rOTAH3Y4xfzwD275C8EJZhOlCTnVKcSv1SgcR66EUbp46o5AskVQsQh3R0PiO6Rz-BQ6Nv8JOFmmFV2bp1TNB7j7uosulTKT9kERfQLtIOSK9ZPXxo2ViPt-WzZm_71dA_hy2xXL2uEcjtQV5e0jiZbI22U_MFrudn7qn0zeK3HJ_o1KauGVH5qCrpsMGecmmiRrySKKg48VBjiPWcm26QE0uPc8TKJI2h7nKgi0CCu-y8JI2Ki7P0hQ1Wujda42p8qvg",
+      "source": "SSF 1.0 §4.1.3"
+    },
+    {
+      "description": "alg is not accepted",
+      "expect": "invalid_key",
+      "name": "alg-none",
+      "set": "eyJhbGciOiJub25lIiwidHlwIjoic2VjZXZlbnQrand0In0.eyJhdWQiOiJodHRwczovL3Zpc2Fkby50ZC5leGFtcGxlL3NzZiIsImV2ZW50cyI6eyJodHRwczovL3NjaGVtYXMub3BlbmlkLm5ldC9zZWNldmVudC9jYWVwL2V2ZW50LXR5cGUvc2Vzc2lvbi1yZXZva2VkIjp7ImV2ZW50X3RpbWVzdGFtcCI6MTc5OTk5OTkwMH19LCJpYXQiOjE3OTk5OTk5OTAsImlzcyI6Imh0dHBzOi8vc3NmLmlkcC5leGFtcGxlIiwianRpIjoianRpLTc2MmQxOTRjOGFjNCIsInN1Yl9pZCI6eyJmb3JtYXQiOiJpc3Nfc3ViIiwiaXNzIjoiaHR0cHM6Ly9pZHAuZXhhbXBsZSIsInN1YiI6ImFsaWNlIn19.",
+      "source": "visado: unsigned SETs are refused"
+    },
+    {
+      "description": "alg is not accepted",
+      "expect": "invalid_key",
+      "name": "alg-hs256",
+      "set": "eyJhbGciOiJIUzI1NiIsImtpZCI6InNzZi0xIiwidHlwIjoic2VjZXZlbnQrand0In0.eyJhdWQiOiJodHRwczovL3Zpc2Fkby50ZC5leGFtcGxlL3NzZiIsImV2ZW50cyI6eyJodHRwczovL3NjaGVtYXMub3BlbmlkLm5ldC9zZWNldmVudC9jYWVwL2V2ZW50LXR5cGUvc2Vzc2lvbi1yZXZva2VkIjp7ImV2ZW50X3RpbWVzdGFtcCI6MTc5OTk5OTkwMH19LCJpYXQiOjE3OTk5OTk5OTAsImlzcyI6Imh0dHBzOi8vc3NmLmlkcC5leGFtcGxlIiwianRpIjoianRpLTc2MmQxOTRjOGFjNCIsInN1Yl9pZCI6eyJmb3JtYXQiOiJpc3Nfc3ViIiwiaXNzIjoiaHR0cHM6Ly9pZHAuZXhhbXBsZSIsInN1YiI6ImFsaWNlIn19.OqT4ERd7G-qCGCrFFiTCkiD6JAHGYiCM1JBiH2WKBehOaATSJDcX3rR2nKdgzHyJgXQ003XYD6leXm5skvQMPL0ddX0Ol8nOSjPNsIh1BCFb-iK8zed42sSBnKc5yY63hnZVnIicK3VbpFVoHFPnYa0v3yWKhDXI57eVlwWKLhKGQD6L-EU6c9J7_rctpuRubRU2fhLzjK4acllQfeeKUXxjN5QH70mWR4ujXOJLMBFKTdxeBQLgxD-axlpOa1B3s27auAmBiQE_pRIXa9FdRLfXJ3Gcy9TMIzCBTc3Y1xpAXJu6VQrfVoB_HtCViz-RxdK7pxaFo7udessZj7zzJw",
+      "source": "visado: a Receiver holds no shared secret"
+    },
+    {
+      "description": "crit names an extension that is not understood",
+      "expect": "invalid_request",
+      "name": "crit",
+      "set": "eyJhbGciOiJSUzI1NiIsImNyaXQiOlsiZXhwIl0sImtpZCI6InNzZi0xIiwidHlwIjoic2VjZXZlbnQrand0In0.eyJhdWQiOiJodHRwczovL3Zpc2Fkby50ZC5leGFtcGxlL3NzZiIsImV2ZW50cyI6eyJodHRwczovL3NjaGVtYXMub3BlbmlkLm5ldC9zZWNldmVudC9jYWVwL2V2ZW50LXR5cGUvc2Vzc2lvbi1yZXZva2VkIjp7ImV2ZW50X3RpbWVzdGFtcCI6MTc5OTk5OTkwMH19LCJpYXQiOjE3OTk5OTk5OTAsImlzcyI6Imh0dHBzOi8vc3NmLmlkcC5leGFtcGxlIiwianRpIjoianRpLTc2MmQxOTRjOGFjNCIsInN1Yl9pZCI6eyJmb3JtYXQiOiJpc3Nfc3ViIiwiaXNzIjoiaHR0cHM6Ly9pZHAuZXhhbXBsZSIsInN1YiI6ImFsaWNlIn19.cEAbhAjBRCY6uTdJSEDD4dDMiAEz_uwj45TcG0r7FZh8zB2m5MCMW0JhFb_Qum4yymel2vFAuIdoeYqA94nfDB7_AXgamcbEA8L5uRCaO_YsiPxAIfN501ymwrKlIwihaOqr6nXdfLD_g8p59jJOql_76LvpOJNN3rUdETr68qpSy0NiYHAeCX3M8HDBhVWCT4W9mjxaYngL236WtRvx15bN7GbmuUGJ6BFEiir1-oh85d_ouLF3HDeR7KsH5P_et9kI7a_2UvkaoW1vXJn_t62oWX2wAs0w9QLuOHsYTht-tp2CJ8bMCjMAcaJvvfELTBJsBGQ8nuxw5QReaDafpQ",
+      "source": "RFC 7515 §4.1.11"
+    },
+    {
+      "description": "no key of the transmitter matches the SET",
+      "expect": "invalid_key",
+      "name": "unknown-kid",
+      "set": "eyJhbGciOiJSUzI1NiIsImtpZCI6InJvdGF0ZWQiLCJ0eXAiOiJzZWNldmVudCtqd3QifQ.eyJhdWQiOiJodHRwczovL3Zpc2Fkby50ZC5leGFtcGxlL3NzZiIsImV2ZW50cyI6eyJodHRwczovL3NjaGVtYXMub3BlbmlkLm5ldC9zZWNldmVudC9jYWVwL2V2ZW50LXR5cGUvc2Vzc2lvbi1yZXZva2VkIjp7ImV2ZW50X3RpbWVzdGFtcCI6MTc5OTk5OTkwMH19LCJpYXQiOjE3OTk5OTk5OTAsImlzcyI6Imh0dHBzOi8vc3NmLmlkcC5leGFtcGxlIiwianRpIjoianRpLTc2MmQxOTRjOGFjNCIsInN1Yl9pZCI6eyJmb3JtYXQiOiJpc3Nfc3ViIiwiaXNzIjoiaHR0cHM6Ly9pZHAuZXhhbXBsZSIsInN1YiI6ImFsaWNlIn19.NG5XxDtvbhN_4vhjXOSEKVOnWU2_nOwKiBPDAruZ5UJFn1ng4entIjXoIKYiazKjtxBGWdm3rDt_WOJTTa2tkiUxVjPENggCpc9HqY-dKJOedStAHY4zKIJ_VJRDRm0re3d1y1enHronWsiKpSYnh5QGP8gSmDCG2L1NtCvFMteojuN8PX24oyO1MarRJWA1BfaORA_03DZEWxdt61gHkxVDqYbi7wyZPFa1XoxXbr_DGJv7LmACl3HLl-5jIplFmEvLQDx6OWBu0lisFcxQj-4Nsxlo-1y3Wfy1Qs5Sdp5yeTk8ey20IKMHhqmy7u1z9ZnWDqxRvtcJN0h4lvdqYA",
+      "source": "SSF 1.0 §4.1.4: keys come from the Transmitter's jwks_uri"
+    },
+    {
+      "description": "no key of the transmitter matches the SET",
+      "expect": "invalid_key",
+      "name": "no-kid-with-several-keys",
+      "set": "eyJhbGciOiJSUzI1NiIsInR5cCI6InNlY2V2ZW50K2p3dCJ9.eyJhdWQiOiJodHRwczovL3Zpc2Fkby50ZC5leGFtcGxlL3NzZiIsImV2ZW50cyI6eyJodHRwczovL3NjaGVtYXMub3BlbmlkLm5ldC9zZWNldmVudC9jYWVwL2V2ZW50LXR5cGUvc2Vzc2lvbi1yZXZva2VkIjp7ImV2ZW50X3RpbWVzdGFtcCI6MTc5OTk5OTkwMH19LCJpYXQiOjE3OTk5OTk5OTAsImlzcyI6Imh0dHBzOi8vc3NmLmlkcC5leGFtcGxlIiwianRpIjoianRpLTc2MmQxOTRjOGFjNCIsInN1Yl9pZCI6eyJmb3JtYXQiOiJpc3Nfc3ViIiwiaXNzIjoiaHR0cHM6Ly9pZHAuZXhhbXBsZSIsInN1YiI6ImFsaWNlIn19.aXlrm7530sWat1JcOkGsLF_edx7xFw3T6bYSPfih74vMPcfJXnVDzHgG2aawvVy4Mnlvf8_VerEKyj9CL0y5LYDvZIX9lgHDtBAJnNYwbGp_te2bFsHPPhh_S8-IBtJiexSdzntd76fzBhH4w3dbAeS9KDLQxUDHmr27ht6ric5vZxBBC7xWrzFDvT86zYREQLHsVDXM5ig-70pwoXAZFoLKv4ANptQW8H7ClJ0g8JssjVzO7JgZZ8tAJCYKPB_ka-4TudohPHB9XEqoik4t4CQ1MiVTS3IrY6oFLviJLaXAK3-H6xLtqIc8Cl6T80IJjB2qtFPkHH3mUeWLGEnmMQ",
+      "source": "visado: without a kid the Transmitter must have exactly one key"
+    },
+    {
+      "description": "no key of the transmitter matches the SET",
+      "expect": "invalid_key",
+      "name": "kid-names-an-rsa-1024-key",
+      "set": "eyJhbGciOiJSUzI1NiIsImtpZCI6InNtYWxsIiwidHlwIjoic2VjZXZlbnQrand0In0.eyJhdWQiOiJodHRwczovL3Zpc2Fkby50ZC5leGFtcGxlL3NzZiIsImV2ZW50cyI6eyJodHRwczovL3NjaGVtYXMub3BlbmlkLm5ldC9zZWNldmVudC9jYWVwL2V2ZW50LXR5cGUvc2Vzc2lvbi1yZXZva2VkIjp7ImV2ZW50X3RpbWVzdGFtcCI6MTc5OTk5OTkwMH19LCJpYXQiOjE3OTk5OTk5OTAsImlzcyI6Imh0dHBzOi8vc3NmLmlkcC5leGFtcGxlIiwianRpIjoianRpLTc2MmQxOTRjOGFjNCIsInN1Yl9pZCI6eyJmb3JtYXQiOiJpc3Nfc3ViIiwiaXNzIjoiaHR0cHM6Ly9pZHAuZXhhbXBsZSIsInN1YiI6ImFsaWNlIn19.BVKKo_GUoLfvWryMOs2LNuoSa2JAN30Nq8gCy_0jIOsPCfnoS6KWyYDOr7L7QFMseX9yfzsoY63JywSgXTgVTMuXNz6KJr4l3VfFhj7J_yqaWiVsFm8d7D7xQJNkd2lbtsNICsUnYAu21nyTv-RjgU0jTnijpxRrrUqDYg4Q4d3ZLpEmHVe0JuF3PVF87RkFwPozuTE53KX6FBqoGqqyQ3EY7KXqLKI0C8psVTwIND1KRc_8v80DsqM_8cOSErEbEUE9QwC3-bxEtiTz1QLaPOTkHgQojXCIa_cDOkclvQdpF289TWBM3-sDaUt4OMa3RA_clFMQQa_frikSfLDvcQ",
+      "source": "CAEP Interoperability Profile draft 01 §2.6: 2048-bit keys at least"
+    },
+    {
+      "description": "the signature does not verify",
+      "expect": "invalid_key",
+      "name": "kid-names-another-key",
+      "set": "eyJhbGciOiJSUzI1NiIsImtpZCI6Im90aGVyIiwidHlwIjoic2VjZXZlbnQrand0In0.eyJhdWQiOiJodHRwczovL3Zpc2Fkby50ZC5leGFtcGxlL3NzZiIsImV2ZW50cyI6eyJodHRwczovL3NjaGVtYXMub3BlbmlkLm5ldC9zZWNldmVudC9jYWVwL2V2ZW50LXR5cGUvc2Vzc2lvbi1yZXZva2VkIjp7ImV2ZW50X3RpbWVzdGFtcCI6MTc5OTk5OTkwMH19LCJpYXQiOjE3OTk5OTk5OTAsImlzcyI6Imh0dHBzOi8vc3NmLmlkcC5leGFtcGxlIiwianRpIjoianRpLTc2MmQxOTRjOGFjNCIsInN1Yl9pZCI6eyJmb3JtYXQiOiJpc3Nfc3ViIiwiaXNzIjoiaHR0cHM6Ly9pZHAuZXhhbXBsZSIsInN1YiI6ImFsaWNlIn19.SJHZnIr2_eXQwvlsLtgdA89cA6LRp15zLzxg5GvaV3R8BsQZjB0rwaYKVSfnLAuaHY3616y3chZa-Adt-HUPHVUqDV5AnvYkb-HGK3nCKJ9_3-Kpq2sdyDRyqsHZFFnWo-UmE1KNkWTfwdtThdyzWpR-nWyEDcm8C30YR6tVGOJwBcKUdPJJASPdFKD1BnluuyoRjrHh9gb-bKIlpXs26PEr7ShDWCZRW1jP6zCS2tuu55nv91s4RTUt2brVtfJT4JUqL6FhVd6Es97ia4FDVZ5pXe4kD36UiJyqv3J3tkOp_XFf1qoWpxvozNC7a_CbijPefhmMlhXdkUTu4KbkrQ",
+      "source": "visado: the signature is checked with the key the kid names"
+    },
+    {
+      "description": "the signature does not verify",
+      "expect": "invalid_key",
+      "name": "payload-altered",
+      "set": "eyJhbGciOiJSUzI1NiIsImtpZCI6InNzZi0xIiwidHlwIjoic2VjZXZlbnQrand0In0.eyJhdWQiOiJodHRwczovL3Zpc2Fkby50ZC5leGFtcGxlL3NzZiIsImV2ZW50cyI6eyJodHRwczovL3NjaGVtYXMub3BlbmlkLm5ldC9zZWNldmVudC9jYWVwL2V2ZW50LXR5cGUvc2Vzc2lvbi1yZXZva2VkIjp7ImV2ZW50X3RpbWVzdGFtcCI6MTc5OTk5OTkwMH19LCJpYXQiOjE3OTk5OTk5OTAsImlzcyI6Imh0dHBzOi8vc3NmLmlkcC5leGFtcGxlIiwianRpIjoianRpLTc2MmQxOTRjOGFjNCIsInN1Yl9pZCI6eyJmb3JtYXQiOiJpc3Nfc3ViIiwiaXNzIjoiaHR0cHM6Ly9pZHAuZXhhbXBsZSIsInN1YiI6Im1hbGxvcnkifX0.ihId8_yFNK6Q33HaNp05DXcvEFivIgmUzRtXmBZlOLM2PePxjNYxxuI1MNB17Z4xkBPZCXo3JztPtm5mDQANkew6WfZDH0NFQcPwgAtw3VF8qxo77EpJzaT-Y44SEiTynmU9xoW695vQp5-mWWSY_LktZzjcq5kEYEMt6R1vwrEIbQ9ujSqXP47Kho-S31x4HBtch8ZKNwurqG58_FZiPwOxYyWZ4PX_8sFS8iF4JuN7S_L2UcuoYKq31YQBOvI53juPqH5An2g3-9ZM5Usa1xX8d8pTWTMQxGS40pMkPfX9QrgXrQ5WTPq_cYpyCW_JtMhLSeATFjLKUuSA1MKYAA",
+      "source": "RFC 8935 §2: the SET is authentic"
+    },
+    {
+      "description": "iss is not the stream's transmitter",
+      "expect": "invalid_issuer",
+      "name": "iss-other",
+      "set": "eyJhbGciOiJSUzI1NiIsImtpZCI6InNzZi0xIiwidHlwIjoic2VjZXZlbnQrand0In0.eyJhdWQiOiJodHRwczovL3Zpc2Fkby50ZC5leGFtcGxlL3NzZiIsImV2ZW50cyI6eyJodHRwczovL3NjaGVtYXMub3BlbmlkLm5ldC9zZWNldmVudC9jYWVwL2V2ZW50LXR5cGUvc2Vzc2lvbi1yZXZva2VkIjp7ImV2ZW50X3RpbWVzdGFtcCI6MTc5OTk5OTkwMH19LCJpYXQiOjE3OTk5OTk5OTAsImlzcyI6Imh0dHBzOi8vb3RoZXIuZXhhbXBsZSIsImp0aSI6Imp0aS03NjJkMTk0YzhhYzQiLCJzdWJfaWQiOnsiZm9ybWF0IjoiaXNzX3N1YiIsImlzcyI6Imh0dHBzOi8vaWRwLmV4YW1wbGUiLCJzdWIiOiJhbGljZSJ9fQ.AUxHSS7HGQCdvQ1BvEELrkAKgyzQWLQH7xxRPcZEcZZXNESv7Sb7UZuejjC0-SSqjJy6hYdkjKEm5RlWIp6gDnGpy4serakCcMn01oJ4aR_ILF0ADjD1ihlX0MCIcQfZ8X9MbkRPtLdOWOnV3o2EvkFs3ntL6UwPT7UR-qr61olN4bVKcnDaGRCA_drvyCgLWELNsXQ9jh-7xzggLz1AS69huU--t2ekrvQmN8fCZ7ULZjrQOQpp23fbAPxNnxMpmzRsfe8_VV9Glw84xvJ9FdLnAhScbDGX3GUUuV_fdAQN5GPeObRAC5NpizN1ALRdTZsa46OPQFt1bQs5VksqvA",
+      "source": "SSF 1.0 §4.1.6"
+    },
+    {
+      "description": "aud does not name this receiver",
+      "expect": "invalid_audience",
+      "name": "aud-other",
+      "set": "eyJhbGciOiJSUzI1NiIsImtpZCI6InNzZi0xIiwidHlwIjoic2VjZXZlbnQrand0In0.eyJhdWQiOiJodHRwczovL290aGVyLmV4YW1wbGUiLCJldmVudHMiOnsiaHR0cHM6Ly9zY2hlbWFzLm9wZW5pZC5uZXQvc2VjZXZlbnQvY2FlcC9ldmVudC10eXBlL3Nlc3Npb24tcmV2b2tlZCI6eyJldmVudF90aW1lc3RhbXAiOjE3OTk5OTk5MDB9fSwiaWF0IjoxNzk5OTk5OTkwLCJpc3MiOiJodHRwczovL3NzZi5pZHAuZXhhbXBsZSIsImp0aSI6Imp0aS03NjJkMTk0YzhhYzQiLCJzdWJfaWQiOnsiZm9ybWF0IjoiaXNzX3N1YiIsImlzcyI6Imh0dHBzOi8vaWRwLmV4YW1wbGUiLCJzdWIiOiJhbGljZSJ9fQ.Z1Se2p_lN_8mSB0qMbP0mWHmx4Eh8CIzLObWfE-AUUwqeRwhSQwjDUoXWmpoLEzkNsxErMgi3quIGhyl2eiZe05x7ekyHTeRtmwlYq14GGdF7km1nt-Ahzm2ddcuiWXZjZsqniZAFf-pMCENRpWyMALcRsE7ZT2vXrVdTZEbgyYAinOv2CIN-KuscnnTbesvbJ2Hy0ipiLOX_2U83TBSatraqWP5mOVzi7i4_eFSPZ5yp_YUgiExuZSMbdWXBxAPNIYUn78sSgi0_KpOncfrCimaRBj1hGaC0zOLGdEO3mmqlnJMROqh2eYKWN803GNQbDKuTjWHODp6Pf8KfpRezw",
+      "source": "SSF 1.0 §4.1.8"
+    },
+    {
+      "description": "aud does not name this receiver",
+      "expect": "invalid_audience",
+      "name": "aud-missing",
+      "set": "eyJhbGciOiJSUzI1NiIsImtpZCI6InNzZi0xIiwidHlwIjoic2VjZXZlbnQrand0In0.eyJldmVudHMiOnsiaHR0cHM6Ly9zY2hlbWFzLm9wZW5pZC5uZXQvc2VjZXZlbnQvY2FlcC9ldmVudC10eXBlL3Nlc3Npb24tcmV2b2tlZCI6eyJldmVudF90aW1lc3RhbXAiOjE3OTk5OTk5MDB9fSwiaWF0IjoxNzk5OTk5OTkwLCJpc3MiOiJodHRwczovL3NzZi5pZHAuZXhhbXBsZSIsImp0aSI6Imp0aS03NjJkMTk0YzhhYzQiLCJzdWJfaWQiOnsiZm9ybWF0IjoiaXNzX3N1YiIsImlzcyI6Imh0dHBzOi8vaWRwLmV4YW1wbGUiLCJzdWIiOiJhbGljZSJ9fQ.K1avCGMWvH4Z3NDu2EiQLF75-ToybdZpyYp4ljK2owwN1ALLIIzikg3ZGHeug_EURRHyemPMYw4w8_Hl6q9dYEPJ6ExB4HZqC1SewSl_85vPKUcbDShFbbtAcThMj5LsIR4WMc7WTVYAtV2fUw5s42wDDV1B_srWLdQ3wiM8cmhhjTsMPzjx-ZO1GzPG2Pfs7zaHJbt8RG75-_mylsrZp5N3D1g9-fXcmFVmO_pknjICS-oT_stvexhEtvL3-FlLqQxvrZLiyBWrHg6rp7_CemvNwSEhXhybNMvT9jmn6PRah5FJxbMdeuHSIK2k6PEyeqbmxQMyXIY4HchK2K7X7Q",
+      "source": "visado: a SET must name this receiver"
+    },
+    {
+      "description": "sub must not be present in an SSF SET",
+      "expect": "invalid_request",
+      "name": "sub-present",
+      "set": "eyJhbGciOiJSUzI1NiIsImtpZCI6InNzZi0xIiwidHlwIjoic2VjZXZlbnQrand0In0.eyJhdWQiOiJodHRwczovL3Zpc2Fkby50ZC5leGFtcGxlL3NzZiIsImV2ZW50cyI6eyJodHRwczovL3NjaGVtYXMub3BlbmlkLm5ldC9zZWNldmVudC9jYWVwL2V2ZW50LXR5cGUvc2Vzc2lvbi1yZXZva2VkIjp7ImV2ZW50X3RpbWVzdGFtcCI6MTc5OTk5OTkwMH19LCJpYXQiOjE3OTk5OTk5OTAsImlzcyI6Imh0dHBzOi8vc3NmLmlkcC5leGFtcGxlIiwianRpIjoianRpLTc2MmQxOTRjOGFjNCIsInN1YiI6ImFsaWNlIiwic3ViX2lkIjp7ImZvcm1hdCI6Imlzc19zdWIiLCJpc3MiOiJodHRwczovL2lkcC5leGFtcGxlIiwic3ViIjoiYWxpY2UifX0.cvj-F1BBER6bDs_MpGygb4ozE9wTkswhubjRGSQlYRRhdTJhqo9S3J1iJ8ByHclM5Co-5PM812Ys0jJDnwyza05SIedhsMF38D7uhMoD5rsK4ZFFqI94HAmOdq0JbNDPJ3qPjEB8i3-aB3EhzWzZWifkaihKe5zrbz3_jF_eq4rB6JqlM9lnYFgr1oOmHiaQtPeXQGBbeLxYKyB9bk2_LXzFHKQLLX09x0_GKD10R63drRvl6H3xYEzyVNuVz5VvqQgnWUBDGnjNyetTTxhFfeui0OOZ5fFGGi64eqTsMct8UVoqdyk-Zb7LmQqhq4QTWkLCWxpF50qnRE3p-_2l0w",
+      "source": "SSF 1.0 §4.1.2"
+    },
+    {
+      "description": "exp must not be present in an SSF SET",
+      "expect": "invalid_request",
+      "name": "exp-present",
+      "set": "eyJhbGciOiJSUzI1NiIsImtpZCI6InNzZi0xIiwidHlwIjoic2VjZXZlbnQrand0In0.eyJhdWQiOiJodHRwczovL3Zpc2Fkby50ZC5leGFtcGxlL3NzZiIsImV2ZW50cyI6eyJodHRwczovL3NjaGVtYXMub3BlbmlkLm5ldC9zZWNldmVudC9jYWVwL2V2ZW50LXR5cGUvc2Vzc2lvbi1yZXZva2VkIjp7ImV2ZW50X3RpbWVzdGFtcCI6MTc5OTk5OTkwMH19LCJleHAiOjE4MDAwMDAwNjAsImlhdCI6MTc5OTk5OTk5MCwiaXNzIjoiaHR0cHM6Ly9zc2YuaWRwLmV4YW1wbGUiLCJqdGkiOiJqdGktNzYyZDE5NGM4YWM0Iiwic3ViX2lkIjp7ImZvcm1hdCI6Imlzc19zdWIiLCJpc3MiOiJodHRwczovL2lkcC5leGFtcGxlIiwic3ViIjoiYWxpY2UifX0.LJ3i1HLIjNDU6os55hUtkBEzCQiadsRwFzkwxLoX0l7dxfKjrROsQl0lKGmOx_eELP2kJZCI4x7go-iiFCD32YdGLZ8NhSODQ_UDdS-eCRVkS9TgcT0PSMxLjdmK_fBv4gB4YfcrfnN4uPO0dlENwnp_VxBFnLONdxmDQASaVuJHTW0xSct8PEipV420GoSevgdHiu_037w_9AR-UT61IzVcXctuksOB6-jIpwb8Fb_3D3PM6yDdPHmJ5UTDwrZhM_3XaQ_jNDpYa4h4TlQNVAcQrvqkoUPEgiZR4L9qPINekzw5BQE7AgIFlr7o9vLtA6q306YTaiXO6yCs4W9lPQ",
+      "source": "SSF 1.0 §4.1.7"
+    },
+    {
+      "description": "jti is missing or invalid",
+      "expect": "invalid_request",
+      "name": "jti-missing",
+      "set": "eyJhbGciOiJSUzI1NiIsImtpZCI6InNzZi0xIiwidHlwIjoic2VjZXZlbnQrand0In0.eyJhdWQiOiJodHRwczovL3Zpc2Fkby50ZC5leGFtcGxlL3NzZiIsImV2ZW50cyI6eyJodHRwczovL3NjaGVtYXMub3BlbmlkLm5ldC9zZWNldmVudC9jYWVwL2V2ZW50LXR5cGUvc2Vzc2lvbi1yZXZva2VkIjp7ImV2ZW50X3RpbWVzdGFtcCI6MTc5OTk5OTkwMH19LCJpYXQiOjE3OTk5OTk5OTAsImlzcyI6Imh0dHBzOi8vc3NmLmlkcC5leGFtcGxlIiwic3ViX2lkIjp7ImZvcm1hdCI6Imlzc19zdWIiLCJpc3MiOiJodHRwczovL2lkcC5leGFtcGxlIiwic3ViIjoiYWxpY2UifX0.Zr77R_8uWuwGmkQTHfgJcypF70Aq4q0NNkQTKlpBDw1s0xCSneH1lPNiBq8yPdBBm2coEOc-K_Tob0Vd838XoZubJ-C8l_HEeA0QjTxHHyiJ2aSygh21FhT24Q5RTPzWNAxOQ1wc7wxWIC4DXwF858OF12PvMY1Dh8oSCpnqUsI699Mugotrz6igj5YZr_KElZGKDpaWlblCItC8S8hs4gtXk4xGCV-rWEk5xPAurturn27XvGafMaIs07Olav4kSyO1lngnoIEI_M4ZczC0pkAkzgrlWneIjQqeKPu5keZ8I_smUYFqdOwRbVCHNlKKwH6ZbZPEkk8ZKZ1RygAiow",
+      "source": "RFC 8417 §2.2"
+    },
+    {
+      "description": "iat is missing or invalid",
+      "expect": "invalid_request",
+      "name": "iat-string",
+      "set": "eyJhbGciOiJSUzI1NiIsImtpZCI6InNzZi0xIiwidHlwIjoic2VjZXZlbnQrand0In0.eyJhdWQiOiJodHRwczovL3Zpc2Fkby50ZC5leGFtcGxlL3NzZiIsImV2ZW50cyI6eyJodHRwczovL3NjaGVtYXMub3BlbmlkLm5ldC9zZWNldmVudC9jYWVwL2V2ZW50LXR5cGUvc2Vzc2lvbi1yZXZva2VkIjp7ImV2ZW50X3RpbWVzdGFtcCI6MTc5OTk5OTkwMH19LCJpYXQiOiJub3ciLCJpc3MiOiJodHRwczovL3NzZi5pZHAuZXhhbXBsZSIsImp0aSI6Imp0aS03NjJkMTk0YzhhYzQiLCJzdWJfaWQiOnsiZm9ybWF0IjoiaXNzX3N1YiIsImlzcyI6Imh0dHBzOi8vaWRwLmV4YW1wbGUiLCJzdWIiOiJhbGljZSJ9fQ.emGR67CFqzOWY42Gul1VaSRR4LjNAqoFn-_Uvpx8eBUWmkOolP4ZD36F74E0ispLB-ute0WVP3UYaJ3FqQoBqHATUKLaayjfYy7CPxce7FHAoc_5YgGbJLn7IWD-J7gjQt_ut4gMlWyzf9mIK84cOVlAQFZb9EX9MG6SL_XUH8SIrMdLDBY9LkwuacBPcjFbR4d8Fv7OaRBwUJ_UpanV0Kd_SNZd13FEuuFx86pm8IR3s2dSqCyQQUrcEONYKF_r51raxuw__Tkk_UixnKiyL6xQADQrhgfXa2JnyVL3fli-p5Gos1p9gSeBTBHBlBQUHKCWd8eL10GhXN3YfotWRw",
+      "source": "RFC 8417 §2.2"
+    },
+    {
+      "description": "iat is in the future",
+      "expect": "invalid_request",
+      "name": "iat-future",
+      "set": "eyJhbGciOiJSUzI1NiIsImtpZCI6InNzZi0xIiwidHlwIjoic2VjZXZlbnQrand0In0.eyJhdWQiOiJodHRwczovL3Zpc2Fkby50ZC5leGFtcGxlL3NzZiIsImV2ZW50cyI6eyJodHRwczovL3NjaGVtYXMub3BlbmlkLm5ldC9zZWNldmVudC9jYWVwL2V2ZW50LXR5cGUvc2Vzc2lvbi1yZXZva2VkIjp7ImV2ZW50X3RpbWVzdGFtcCI6MTc5OTk5OTkwMH19LCJpYXQiOjE4MDAwMDAwMzEsImlzcyI6Imh0dHBzOi8vc3NmLmlkcC5leGFtcGxlIiwianRpIjoianRpLTc2MmQxOTRjOGFjNCIsInN1Yl9pZCI6eyJmb3JtYXQiOiJpc3Nfc3ViIiwiaXNzIjoiaHR0cHM6Ly9pZHAuZXhhbXBsZSIsInN1YiI6ImFsaWNlIn19.Os2JUqa7ZQu_W89QHWwmCijEUUYyYCBzHLGCULeQuQQjAqvLKPrmY7aV8K9TWguQXRwXZ-9vyb75VRshFBzXK3cxB1_kv-orOzICxOU8yhDYaapwyYjmAsKhJMgxk9WlHAr0L_CgzwrPGfM-iliibuOmYT9A7A__U2HugZzPc6HE_Yz8xRdkmUcl_yJi8JkLMuA8uqeVyF0756K9bImOSRlEzu5gzA4GOoERR57L4wrr9GIAmQKEKvcpYnOg1nZklOCz7ZGZbw3gdiBQCFRi9UPZ3ip16ESWz-jiMcIsW9y94vykoDn_hDk56irt7lJynysUIf3fJXCfFcHn3ZAiPw",
+      "source": "visado: iat ahead of the clock"
+    },
+    {
+      "description": "iat is older than the revocation horizon",
+      "expect": "invalid_request",
+      "name": "iat-past-the-horizon",
+      "set": "eyJhbGciOiJSUzI1NiIsImtpZCI6InNzZi0xIiwidHlwIjoic2VjZXZlbnQrand0In0.eyJhdWQiOiJodHRwczovL3Zpc2Fkby50ZC5leGFtcGxlL3NzZiIsImV2ZW50cyI6eyJodHRwczovL3NjaGVtYXMub3BlbmlkLm5ldC9zZWNldmVudC9jYWVwL2V2ZW50LXR5cGUvc2Vzc2lvbi1yZXZva2VkIjp7ImV2ZW50X3RpbWVzdGFtcCI6MTc5OTk5OTkwMH19LCJpYXQiOjE3OTk5OTY0MDAsImlzcyI6Imh0dHBzOi8vc3NmLmlkcC5leGFtcGxlIiwianRpIjoianRpLTc2MmQxOTRjOGFjNCIsInN1Yl9pZCI6eyJmb3JtYXQiOiJpc3Nfc3ViIiwiaXNzIjoiaHR0cHM6Ly9pZHAuZXhhbXBsZSIsInN1YiI6ImFsaWNlIn19.fiXaytNsL4PzyzS93KFw7dVLcLTzwpiq_5YVLWMN5n3awzTQ0WmsgHBEB4Yt1OW1jJOJQhWJ8cSlkeSk9UcIpnHUzsQt8frGw4G4NrZB9zbJ7NtH-W2xN1Ir6UzkROH1c5j93Ojn9u8K6lxDxp1ypfiRPTRNQawrMhElW3V0d4gRCKDvVFTAUDpPUwiIrV2hF5jTzT-NgLVHbRpHleMPPLS6QJAVdJIQ5RaYtA0Em-UBWi4mDx3l-XbviqPurg_dKdfgwmnDv5hTb81FXTn3BSrMyEzsniVo4lbzutZM4xWqoGcLv5cCGfVO3bH911_glZ5ULCtptUcTkQvLBv9q4A",
+      "source": "visado: no token the SET could revoke is still valid"
+    },
+    {
+      "description": "events is missing or invalid",
+      "expect": "invalid_request",
+      "name": "events-empty",
+      "set": "eyJhbGciOiJSUzI1NiIsImtpZCI6InNzZi0xIiwidHlwIjoic2VjZXZlbnQrand0In0.eyJhdWQiOiJodHRwczovL3Zpc2Fkby50ZC5leGFtcGxlL3NzZiIsImV2ZW50cyI6e30sImlhdCI6MTc5OTk5OTk5MCwiaXNzIjoiaHR0cHM6Ly9zc2YuaWRwLmV4YW1wbGUiLCJqdGkiOiJqdGktNzYyZDE5NGM4YWM0Iiwic3ViX2lkIjp7ImZvcm1hdCI6Imlzc19zdWIiLCJpc3MiOiJodHRwczovL2lkcC5leGFtcGxlIiwic3ViIjoiYWxpY2UifX0.VFeUghvstii-EgO0dLPPmtKVZejM5oUN3wTf6QdUGgGLLyfnDw5hAm18hRi-jFttd6QykTzvDSROv5DjP5_H-DBzH_yP3ZXr-BPY3GAQR5YK6-m2vXgU-z47xAK3Qm6VShICLhNK9PEKMRABfMtrG7aS-Slgp6As21yzH597bIRgSvO6YliQ4rqtAC46_FuhYLKV5VQfgzMg3bxrdq3_a3nhAslDt52vFt3O8KF1XcT0r_zF1rXBS2CHHZgnLSAZo2ie8L2yW37PE2s1VhPi9B5LdBH2aoMl1iEXI5rVifCjmJkF8LiUqRLgcwI16zyO-tGUGl0WjdFlZZ0S-vjk9g",
+      "source": "RFC 8417 §2.2"
+    },
+    {
+      "description": "event: an event is not a JSON object",
+      "expect": "invalid_request",
+      "name": "event-not-an-object",
+      "set": "eyJhbGciOiJSUzI1NiIsImtpZCI6InNzZi0xIiwidHlwIjoic2VjZXZlbnQrand0In0.eyJhdWQiOiJodHRwczovL3Zpc2Fkby50ZC5leGFtcGxlL3NzZiIsImV2ZW50cyI6eyJodHRwczovL3NjaGVtYXMub3BlbmlkLm5ldC9zZWNldmVudC9jYWVwL2V2ZW50LXR5cGUvc2Vzc2lvbi1yZXZva2VkIjp0cnVlfSwiaWF0IjoxNzk5OTk5OTkwLCJpc3MiOiJodHRwczovL3NzZi5pZHAuZXhhbXBsZSIsImp0aSI6Imp0aS03NjJkMTk0YzhhYzQiLCJzdWJfaWQiOnsiZm9ybWF0IjoiaXNzX3N1YiIsImlzcyI6Imh0dHBzOi8vaWRwLmV4YW1wbGUiLCJzdWIiOiJhbGljZSJ9fQ.Q704I4qRb02VcYQZ6pDIou3BHmDyQg9n0-sP0qaqOiZYWt2Cn9zukh-HE_Emx0PRrXoOu9qbb7TV0-sBrFn1L6_D8chLTbZ2bia8Oud0LJnfGSshccvLhQSdBnmTsgYVWrHwuc9ebejGgGF5WufwyLYf_BTFVzpfEc850OnePGUBXmxV_uEJHH-7xKX_T8flQriPmO3g4RdDahmQlEN1v5-c4v6_UOGe8Bjt0g3VBrET-ms4EcO8jqyKtwhB1Q0FeO8Owcf5es-4NLUaKKYiLFn00jjXTdaso8rXiEivuOIiHwsMexWQbFtqFjA_U71lLR3otScy88DlXGVmdLz_4w",
+      "source": "RFC 8417 §2.2"
+    },
+    {
+      "description": "subject: format \"phone_number\" is not supported",
+      "expect": "invalid_request",
+      "name": "subject-format-unsupported",
+      "set": "eyJhbGciOiJSUzI1NiIsImtpZCI6InNzZi0xIiwidHlwIjoic2VjZXZlbnQrand0In0.eyJhdWQiOiJodHRwczovL3Zpc2Fkby50ZC5leGFtcGxlL3NzZiIsImV2ZW50cyI6eyJodHRwczovL3NjaGVtYXMub3BlbmlkLm5ldC9zZWNldmVudC9jYWVwL2V2ZW50LXR5cGUvc2Vzc2lvbi1yZXZva2VkIjp7fX0sImlhdCI6MTc5OTk5OTk5MCwiaXNzIjoiaHR0cHM6Ly9zc2YuaWRwLmV4YW1wbGUiLCJqdGkiOiJqdGktOWIzODQ2MTE5ODlhIiwic3ViX2lkIjp7ImZvcm1hdCI6InBob25lX251bWJlciIsInBob25lX251bWJlciI6IisxMjA2NTU1MDEwMCJ9fQ.Rv7PqATZXl2cv22pdcM8LVgxn6qNZkq0T2GhQpevszNFVdy5v_L65o-s5_6ReGiFFqA1PyFeHB7nd8BuaLRLKvuomb-K5nXYlJEcEW0hfhIF3esKxotG_TLgu_QvE4xGsAP9H3fgzQTtOS2PLpuv9O5oHaJKXQtq3K98uPvBJyWw25kLMM139iPYLxdH1FsBQ9O29c0ZJL97utl4GGHhWoFO0P6Dd81PV8nae1ejTipg73RNV-5xBXaba87pZ-sL4eKutzfBI4RbNXumFkWt0p6bI7bPNCyIbGMdc7G1LuBiq4I_2D3XNkYGrVLpm16PkBGw3YE-qXp6ij9QdOceqQ",
+      "source": "RFC 9493 §3.2.5 phone_number is not applied"
+    },
+    {
+      "description": "subject: sub is missing, empty or not a string",
+      "expect": "invalid_request",
+      "name": "subject-iss-sub-empty-sub",
+      "set": "eyJhbGciOiJSUzI1NiIsImtpZCI6InNzZi0xIiwidHlwIjoic2VjZXZlbnQrand0In0.eyJhdWQiOiJodHRwczovL3Zpc2Fkby50ZC5leGFtcGxlL3NzZiIsImV2ZW50cyI6eyJodHRwczovL3NjaGVtYXMub3BlbmlkLm5ldC9zZWNldmVudC9jYWVwL2V2ZW50LXR5cGUvc2Vzc2lvbi1yZXZva2VkIjp7fX0sImlhdCI6MTc5OTk5OTk5MCwiaXNzIjoiaHR0cHM6Ly9zc2YuaWRwLmV4YW1wbGUiLCJqdGkiOiJqdGktY2FhM2JlMjA5YTYwIiwic3ViX2lkIjp7ImZvcm1hdCI6Imlzc19zdWIiLCJpc3MiOiJodHRwczovL2lkcC5leGFtcGxlIiwic3ViIjoiIn19.T80JNuUGDLDIdJXhxIpGTIETjuFLhQTx05fWw05Mu2kveNMa51XSxE5V4lIF-rC0lgE9Q18vImeNrz97Rt2Rfq38NO865T8wfclrWtqWyDvwAcemOHfrCTZgAp80H3AZfce8W0aMi_omvMHBEyXQqvFidy3eZ902H2bjFEfdzQ8JR3rA7E9UyzsQOgZkrn1fIUN9-ahX1uHOl-nVajfASrg9m0QXh7aLXC-51BdvVYWbU1iICKUGOYhxpKHgv-1wpaE9LdW0XF6cSD61RLs5mQbHGXqZm9a24MqIppxV2InIiVktCLmagtXw4bsWfzLcmKR0odaefZmRbrgy6E7tDQ",
+      "source": "RFC 9493 §3.2.3"
+    },
+    {
+      "description": "event: the event has no subject",
+      "expect": "invalid_request",
+      "name": "subject-missing",
+      "set": "eyJhbGciOiJSUzI1NiIsImtpZCI6InNzZi0xIiwidHlwIjoic2VjZXZlbnQrand0In0.eyJhdWQiOiJodHRwczovL3Zpc2Fkby50ZC5leGFtcGxlL3NzZiIsImV2ZW50cyI6eyJodHRwczovL3NjaGVtYXMub3BlbmlkLm5ldC9zZWNldmVudC9jYWVwL2V2ZW50LXR5cGUvc2Vzc2lvbi1yZXZva2VkIjp7fX0sImlhdCI6MTc5OTk5OTk5MCwiaXNzIjoiaHR0cHM6Ly9zc2YuaWRwLmV4YW1wbGUiLCJqdGkiOiJqdGktZGI3NzZmODllMDRjIn0.WJQBt1RlGvpRgmEXJDBgiUTjXz-h4DcmfZh5J0Sox6qD2TCkKGZEOIzwzOIOs_9eiadLb88jcGIHJp2pm7-tzukerPv8yVOxiktFxcBVZ3gIX4ht45o6_88VBJ93As683pmIZw7dB8AjivLVF6dyefr1MTh1j5Z-0FCsGRWNo-k7UkV47NTW-odfVbxyAXsOxJNmd-SjhxsdwpDTu_qUTK8sLb7noPUeKFuapRBT9YV6mQuvuC9sM6KU4QW0hs9R7nyT6cojdwb7zVA4M6MIt8dW97EZvQIaM0BD1MiGdaTKDk9p-pDIz-dml2i8alU8TxbQR0IeWax6LRYM8uUOJQ",
+      "source": "SSF 1.0 §3.1"
+    },
+    {
+      "description": "critical subject member device is not processed",
+      "expect": "invalid_request",
+      "name": "complex-critical-member-not-processed",
+      "set": "eyJhbGciOiJSUzI1NiIsImtpZCI6InNzZi0xIiwidHlwIjoic2VjZXZlbnQrand0In0.eyJhdWQiOiJodHRwczovL3Zpc2Fkby50ZC5leGFtcGxlL3NzZiIsImV2ZW50cyI6eyJodHRwczovL3NjaGVtYXMub3BlbmlkLm5ldC9zZWNldmVudC9jYWVwL2V2ZW50LXR5cGUvc2Vzc2lvbi1yZXZva2VkIjp7fX0sImlhdCI6MTc5OTk5OTk5MCwiaXNzIjoiaHR0cHM6Ly9zc2YuaWRwLmV4YW1wbGUiLCJqdGkiOiJqdGktMmVmMDdkM2IxYzIwIiwic3ViX2lkIjp7ImRldmljZSI6eyJmb3JtYXQiOiJpc3Nfc3ViIiwiaXNzIjoiaHR0cHM6Ly9pZHAuZXhhbXBsZSIsInN1YiI6ImU5Mjk3OTkwIn0sImZvcm1hdCI6ImNvbXBsZXgiLCJ1c2VyIjp7ImZvcm1hdCI6Imlzc19zdWIiLCJpc3MiOiJodHRwczovL2lkcC5leGFtcGxlIiwic3ViIjoiYWxpY2UifX19.ahsSz--MAvJZYjgncGdpi-w2ieXISP9nv25le5zJ7m6-wmARN87beFu9TldVyRt2rY3HmYDGaW81tACu-eK3CzPqu1XePqiavWDPzwrf0iBhdkFr7wNz7-wf5Uf9Uk7x_bHBTcIo7oknAmiizL1VcGhIaDjfHvXR-jAsWMSiIhwgTwduyIiXpu7hXLxTCLkn7RajOFPFLq14a_9Gqz4TZu2EjGhqH1E8_meXZkvUh1VAFOce8MeVVk9EV0KA-5mWjNvxTYm1EKIlv8aKJdgmko5jX8Tq2aTmZi4tX382uysTBQJs5gK8resxIME2-umaEtuFKu8OwLl0YwejbsekNA",
+      "source": "SSF 1.0 §3.6: critical_subject_members names device"
+    },
+    {
+      "description": "event: the subject names neither a user nor a session this receiver can match",
+      "expect": "invalid_request",
+      "name": "complex-without-user-or-session",
+      "set": "eyJhbGciOiJSUzI1NiIsImtpZCI6InNzZi0xIiwidHlwIjoic2VjZXZlbnQrand0In0.eyJhdWQiOiJodHRwczovL3Zpc2Fkby50ZC5leGFtcGxlL3NzZiIsImV2ZW50cyI6eyJodHRwczovL3NjaGVtYXMub3BlbmlkLm5ldC9zZWNldmVudC9yaXNjL2V2ZW50LXR5cGUvYWNjb3VudC1kaXNhYmxlZCI6e319LCJpYXQiOjE3OTk5OTk5OTAsImlzcyI6Imh0dHBzOi8vc3NmLmlkcC5leGFtcGxlIiwianRpIjoianRpLTc0MDBjMDJlMjBhMCIsInN1Yl9pZCI6eyJmb3JtYXQiOiJjb21wbGV4IiwidGVuYW50Ijp7ImZvcm1hdCI6Im9wYXF1ZSIsImlkIjoidCJ9fX0.JSa77CcC1HTr6ZGC3kDymEEle6X5bwr-J_ymkpgM2LuXl5km7tc3zynnHi93mRj0a1ReHPZNhtpca4c4wQwb1ARZbJcNoV-mz_niZqBhlhRyl3NcfVenYzD5cH6xHaTukaeDOX5HUG-diV5zC4pqDKADSQihe5VypVl7m4NZhbhzOMOcSizGqvpxidMJWuo5ki9ZEUorrtyjXf07V9T1-_wE2eay6D7fm_YXWYD3ecDV_T6C_Amv9kPzcejQkBAyI2ztVMKzmbPo-nKsC8uXVC2oR-6X4VsnQGXR39xESIWrM1PIGvapgxeB5ym9jZmYuroN94pZeBXvTZx7AK6yww",
+      "source": "visado: nothing a token carries to match"
+    },
+    {
+      "description": "event: change_type is missing or unknown",
+      "expect": "invalid_request",
+      "name": "credential-change-without-change-type",
+      "set": "eyJhbGciOiJSUzI1NiIsImtpZCI6InNzZi0xIiwidHlwIjoic2VjZXZlbnQrand0In0.eyJhdWQiOiJodHRwczovL3Zpc2Fkby50ZC5leGFtcGxlL3NzZiIsImV2ZW50cyI6eyJodHRwczovL3NjaGVtYXMub3BlbmlkLm5ldC9zZWNldmVudC9jYWVwL2V2ZW50LXR5cGUvY3JlZGVudGlhbC1jaGFuZ2UiOnsiY3JlZGVudGlhbF90eXBlIjoicGFzc3dvcmQifX0sImlhdCI6MTc5OTk5OTk5MCwiaXNzIjoiaHR0cHM6Ly9zc2YuaWRwLmV4YW1wbGUiLCJqdGkiOiJqdGktZTk4NGQ1NzNhMmQ4Iiwic3ViX2lkIjp7ImZvcm1hdCI6Imlzc19zdWIiLCJpc3MiOiJodHRwczovL2lkcC5leGFtcGxlIiwic3ViIjoiYWxpY2UifX0.Mq6dDF182wSWd0NIwIjXUArSM_sKxjEZr2x5-cBwrBVh9EBDSLi1tyo2Qr363AuC_2d7XTuqwi49pFKk72vKoIEsd3TdB408Xd72pih9_bYlHMU6SPmGQuHeSkGhfC8IGhAsCboL0_w45lt_7xg5Y_i7eGMjE4evQcU-TYwmY1rBpnA0-VUF0MXVGJ0i7U8A-ISt20dSQnAJsuQxCNZfHC3iSKQokrN6RSf5gHwwS17Z1IrLnf6xHmgjgna1cNk0oEZgKVKZUQNNrm0w51zD-2y9iSE5fa976gum1F9flDcUJj0ZbS8sftreK-gRlkv1P1wnrvTTfERDJT6irnidpw",
+      "source": "CAEP 1.0 §3.3.1"
+    },
+    {
+      "description": "verification state does not match a request",
+      "expect": "invalid_state",
+      "name": "verification-state-not-asked-for",
+      "set": "eyJhbGciOiJSUzI1NiIsImtpZCI6InNzZi0xIiwidHlwIjoic2VjZXZlbnQrand0In0.eyJhdWQiOiJodHRwczovL3Zpc2Fkby50ZC5leGFtcGxlL3NzZiIsImV2ZW50cyI6eyJodHRwczovL3NjaGVtYXMub3BlbmlkLm5ldC9zZWNldmVudC9zc2YvZXZlbnQtdHlwZS92ZXJpZmljYXRpb24iOnsic3RhdGUiOiJvdGhlciJ9fSwiaWF0IjoxNzk5OTk5OTkwLCJpc3MiOiJodHRwczovL3NzZi5pZHAuZXhhbXBsZSIsImp0aSI6Imp0aS01ZjkzNjM3M2Y4YTEiLCJzdWJfaWQiOnsiZm9ybWF0Ijoib3BhcXVlIiwiaWQiOiJmNjdlMzlhMGE0ZDM0ZDU2YjNhYTFiYzRjZmYwMDY5ZiJ9fQ.BrhNWGfrQ06TkbMYrY3MbvUV84yIQIpUzJrMvxhb_JzVinj7Gip8jnuFYuchlPMLCVxLIA4beMKAvtVXNgKw_ghkpLSCpnZz2j1pMCK_33WliHgAVgY1zOFSQOW2F7h0yjXN5R-BuI7aXFf8mTBs5LTkYvpM124JUPCnXFN445UxB9TP8JZNq_LsuoNEK6dH4iMDshGMW5AgZjBok2vMQK9TBoKmlwwWeLodG7ExnYWiQ6_s3yWPyYEHCBOfletJiRPXYMYnG3Nwjg16EasXLedhnbCQmlO5RBuKPVwwXbwl3v2fkZ1dUnVZuqfdC4yNm0PC-P3QcT-GNX_z92MUdQ",
+      "source": "SSF 1.0 §8.1.4.1"
+    },
+    {
+      "description": "the event names another stream",
+      "expect": "invalid_request",
+      "name": "verification-other-stream",
+      "set": "eyJhbGciOiJSUzI1NiIsImtpZCI6InNzZi0xIiwidHlwIjoic2VjZXZlbnQrand0In0.eyJhdWQiOiJodHRwczovL3Zpc2Fkby50ZC5leGFtcGxlL3NzZiIsImV2ZW50cyI6eyJodHRwczovL3NjaGVtYXMub3BlbmlkLm5ldC9zZWNldmVudC9zc2YvZXZlbnQtdHlwZS92ZXJpZmljYXRpb24iOnsic3RhdGUiOiJWR2hwY3lCcGN5QmhiaUJsZUdGdGNHeGxJSE4wWVhSbElIWmhiSFZsTGdvPSJ9fSwiaWF0IjoxNzk5OTk5OTkwLCJpc3MiOiJodHRwczovL3NzZi5pZHAuZXhhbXBsZSIsImp0aSI6Imp0aS1iMmFkNWE5MDk5ODMiLCJzdWJfaWQiOnsiZm9ybWF0Ijoib3BhcXVlIiwiaWQiOiJhbm90aGVyLXN0cmVhbSJ9fQ.A1fz99IXgUDkIy5CmmBrw87ezedimz248qRkrk0SA74y01DB1QC5ICnvltAz6cXxU6YqPgOepjWwVJ7aY4tscxuRQ3rK5aUoFZhQ0_SEoIf96gFTL9gRJFCWdq20FV9K3SxolpeXJ-XDZWig0Z-vYXsmuQm3Tq-HZ5FqqCob8rGhAHM-yk2NG6woLQ8ANtbV02egE8SLGtSnTNfruil5U2RMpYdM_azBcoVLzXYGXayrhyravFXE25_rPhkTzL0BPF19r1zDaF3Q5wnfcU3i76llThTJNx4_8v0qx-Jsnit_SHXGTum6ZWmPRMejQpnHgoC-RCjTkzHcrCL19ZSXDA",
+      "source": "SSF 1.0 §8.1.4.1"
+    },
+    {
+      "description": "event: sub_id is not an opaque stream id",
+      "expect": "invalid_request",
+      "name": "verification-subject-not-opaque",
+      "set": "eyJhbGciOiJSUzI1NiIsImtpZCI6InNzZi0xIiwidHlwIjoic2VjZXZlbnQrand0In0.eyJhdWQiOiJodHRwczovL3Zpc2Fkby50ZC5leGFtcGxlL3NzZiIsImV2ZW50cyI6eyJodHRwczovL3NjaGVtYXMub3BlbmlkLm5ldC9zZWNldmVudC9zc2YvZXZlbnQtdHlwZS92ZXJpZmljYXRpb24iOnt9fSwiaWF0IjoxNzk5OTk5OTkwLCJpc3MiOiJodHRwczovL3NzZi5pZHAuZXhhbXBsZSIsImp0aSI6Imp0aS1kOWIyMjRkYmM1OWQiLCJzdWJfaWQiOnsiZm9ybWF0IjoiaXNzX3N1YiIsImlzcyI6Imh0dHBzOi8vaWRwLmV4YW1wbGUiLCJzdWIiOiJhbGljZSJ9fQ.C8e-V3kzpxlN2bOITskY4lTBwudPdIqiIsx_R8mShb6iOffB1PJKeqOYfNCA2it-wArocRWe78zU_W5OlWeNQ75xokFLCxnPqNlaA5w8m_WDlFOxxye9r63LBVXtzll73R13CSIsuzBzd4pGT3KRjZH7Yx8gBqo-UjzRsl0TeWHzJ56AdCQf3FKVw-PVHbO9iqZFFND7HSMBCVqizP3s04GgrCrKOBa1UTy4ZJ_dlQJYtyBp2o2PjhE5REZbCu_SLcS7_EvtQs5oxxM2R3Ow_xb9xJ0cAOLu2T8CAprCCrmHT1-Rcix05Wwr6YAdn2k2vqnxaafAKlvd36CkX0eKRg",
+      "source": "SSF 1.0 §8.1.4.1"
+    },
+    {
+      "description": "event: status is missing or unknown",
+      "expect": "invalid_request",
+      "name": "stream-updated-unknown-status",
+      "set": "eyJhbGciOiJSUzI1NiIsImtpZCI6InNzZi0xIiwidHlwIjoic2VjZXZlbnQrand0In0.eyJhdWQiOiJodHRwczovL3Zpc2Fkby50ZC5leGFtcGxlL3NzZiIsImV2ZW50cyI6eyJodHRwczovL3NjaGVtYXMub3BlbmlkLm5ldC9zZWNldmVudC9zc2YvZXZlbnQtdHlwZS9zdHJlYW0tdXBkYXRlZCI6eyJzdGF0dXMiOiJicm9rZW4ifX0sImlhdCI6MTc5OTk5OTk5MCwiaXNzIjoiaHR0cHM6Ly9zc2YuaWRwLmV4YW1wbGUiLCJqdGkiOiJqdGktODdkOTY4NjZiNmY5Iiwic3ViX2lkIjp7ImZvcm1hdCI6Im9wYXF1ZSIsImlkIjoiZjY3ZTM5YTBhNGQzNGQ1NmIzYWExYmM0Y2ZmMDA2OWYifX0.gOypQqR5Q0RDTeff22NSMP7DbXI8swuaLKilwd2QuEO3LWeAcHwOfAP63g9Xl9dwpn-zeLx236qj25-90JNxv9z72zOJsScsMTReWSyjZRT6Ga8ZWteUiJkX-IumNh_7LE8v2s5HKkzcw-kvLZXqFAdqskFOHH0m6kO6JzkEMlhyOgoJkdR5MjNWJxFgr1fj5dLp5cFe6BMhTpE9FqmnTLMnnnTYjXPuXAGaGdww6kuCi8FmkXviaZoo3YFWluUgzbctx_WmiWxOVmlM7zfay0Jl1CvYpQKja5xtfFDE9nR4OC_20Ckg2HVbn5gLj7Gj8ynpKibTS7BVNNtOgjHgmw",
+      "source": "SSF 1.0 §8.1.5"
+    }
+  ],
+  "format": "visado-ssf-vectors/v1",
+  "keys": {
+    "keys": [
+      {
+        "alg": "RS256",
+        "e": "AQAB",
+        "kid": "ssf-1",
+        "kty": "RSA",
+        "n": "jRJcEQVrAtBL71411_2anAcw6aY9tOgl6R610B8DtQMPurpw_e_oCno3zx5FHxVmToWA57iKALw-8ie2YxefwPqPB-BvfNLClvFwRvR37NVJqFQzkuf-XZd6doHT2PytSuhm4fXR0SY2BM1wShQ06s8WkYTwooJf_kzXIulKPHA617JBuxQ1FHeMz1_GsFE7Inc08uYUv9YtN-hSPPGkjjhOLHoBtDpV3OXwvyFemM14ajQu-xJJVetRtHCH0omy_SAoiGEab85fQtOMNek4RsW2fH0g-iC38N3CAFvWNtIDKrOImWlqqOs9xHpRLw3vwl6hh5TZrOGBTM-12hUUiQ",
+        "use": "sig"
+      },
+      {
+        "e": "AQAB",
+        "kid": "small",
+        "kty": "RSA",
+        "n": "q5CYDfXEp2NuGKjqFebbMyY7KnAVkEhv2-12YHBgOHZVzKJb88HSm7VgIK_8ht1fBHgTu2mh31su1uKrfdGZtBl9XnNZ434hlxNhQqz20p83xkKJSwZbNUMlD1z6ViHt19nalC3EXX4sGrhIkgG6wMjJ2Jvp-fBqco0XBaJNRjk"
+      },
+      {
+        "e": "AQAB",
+        "kid": "other",
+        "kty": "RSA",
+        "n": "q4Plq1RpuctbCzGinbuivrDsdDW1mgfIa2zwUGSaziqKbcDSi5EuXGgPKenyCjJjbNdQ-f0_L_tq4th_hkWZPGRfOEda6Lij-lo9dRg4YuiU-xwy9mXCp5_8sslWcARO7i3lnvmVLhHNEwUlO4cOujB_7MHqKsLJOv8jzj6pQ4gtDbbA0HDB6S4mkbr4H0s9rnxW9X2Ms40-rUbZ2XIeyOS2uAz3goK9iXlrD-eSBzu6iIQBWLjQ-B0jCp7wFJGpv02Yf5fKzBqusihtyyNkpSG_2Mk6hBF87TSipG3sgJgwlH23flmKTsX6WMXmDdQGtpA_ghmzZ7m-lVvJsyjQCQ"
+      }
+    ]
+  },
+  "receiver": {
+    "audiences": [
+      "https://visado.td.example/ssf"
+    ],
+    "critical_subject_members": [
+      "device"
+    ],
+    "horizon": 3600,
+    "issuer": "https://ssf.idp.example",
+    "leeway": 30,
+    "now": 1800000000,
+    "pending_states": [
+      "VGhpcyBpcyBhbiBleGFtcGxlIHN0YXRlIHZhbHVlLgo="
+    ],
+    "stream_id": "f67e39a0a4d34d56b3aa1bc4cff0069f",
+    "subject_issuers": [
+      "https://idp.example"
+    ]
+  },
+  "spec": "OpenID SSF 1.0 final, CAEP 1.0 final, RISC 1.0 final, RFC 8417, RFC 9493",
+  "suite": "ssf-receiver"
+}

@@ -13,6 +13,7 @@ use visado_extauthz::GateConfig;
 use visado_txn_token::{Scope, TxnSigningKey};
 use wimsey_jose::{Jwk, PrivateJwk, VerifyingKey};
 
+use crate::ssf::{Delivery, SsfRuntime, Stream};
 use crate::status::{Source, StatusRefresh};
 
 #[derive(Debug, Deserialize)]
@@ -92,7 +93,136 @@ pub struct Config {
     pub act: Option<ActConfig>,
     #[serde(default)]
     pub chain_view: ChainViewConfig,
+    /// Shared Signals streams. Without this section no signal is received
+    /// and nothing is refused for one.
+    #[serde(default)]
+    pub ssf: Option<SsfConfig>,
 }
+
+/// Receiving OpenID Shared Signals (SSF 1.0, CAEP 1.0, RISC 1.0).
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct SsfConfig {
+    /// How long a revocation is kept after its event, in seconds: at least
+    /// the longest lifetime of a token from any covered issuer, or a token
+    /// issued before the event could outlive its revocation.
+    #[serde(default = "default_ssf_horizon")]
+    pub horizon: u64,
+    /// The most revocations held. When it is full of live ones, a new one
+    /// is refused and every covered token is denied (`ssf.store_full`)
+    /// until that revocation's horizon has passed.
+    #[serde(default = "default_ssf_capacity")]
+    pub capacity: usize,
+    /// How far ahead of the clock a SET's `iat` may be, in seconds.
+    #[serde(default = "default_ssf_leeway")]
+    pub leeway: u64,
+    pub streams: Vec<SsfStreamConfig>,
+}
+
+/// How a stream's SETs arrive.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum SsfDelivery {
+    /// RFC 8935: the Transmitter POSTs each SET to `push_path`.
+    Push,
+    /// RFC 8936: visado polls `poll_endpoint`.
+    Poll,
+}
+
+/// One stream from one Transmitter.
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct SsfStreamConfig {
+    /// The Transmitter's Issuer Identifier.
+    pub issuer: String,
+    /// Where its Transmitter Configuration Metadata is. Default: the
+    /// SSF §7.2 well-known URL for `issuer`.
+    #[serde(default)]
+    pub metadata_url: Option<String>,
+    /// The values that name visado in a SET's `aud`.
+    pub audiences: Vec<String>,
+    /// The issuers of the tokens this stream's events apply to.
+    pub subject_issuers: Vec<String>,
+    /// The stream id: required for verification requests.
+    #[serde(default)]
+    pub stream_id: Option<String>,
+    /// Complex Subject members treated as critical, besides the metadata's.
+    #[serde(default)]
+    pub critical_subject_members: Vec<String>,
+    pub delivery: SsfDelivery,
+    /// Push: the path on `http_listen` the Transmitter POSTs to.
+    #[serde(default)]
+    pub push_path: Option<String>,
+    /// Push: the environment variable holding the `Authorization` header
+    /// value the Transmitter must send (SSF §6.1.1
+    /// `authorization_header`).
+    #[serde(default)]
+    pub push_authorization_env: Option<String>,
+    /// Poll: the Transmitter's endpoint (SSF §6.1.2 `endpoint_url`).
+    #[serde(default)]
+    pub poll_endpoint: Option<String>,
+    /// Poll: seconds between polls when nothing more is available.
+    #[serde(default = "default_ssf_poll_interval")]
+    pub poll_interval: u64,
+    /// Poll: `maxEvents` per request.
+    #[serde(default = "default_ssf_max_events")]
+    pub max_events: u32,
+    /// The environment variable holding the OAuth access token for poll and
+    /// verification requests (CAEP Interoperability Profile §2.4.3).
+    #[serde(default)]
+    pub bearer_env: Option<String>,
+    /// Seconds between verification requests (SSF §8.1.4.2). Needs
+    /// `stream_id` and `bearer_env`.
+    #[serde(default)]
+    pub verify_interval: Option<u64>,
+    /// Deny tokens from `subject_issuers` (`ssf.stream_stale`) once the
+    /// stream has not delivered for this many seconds. Required.
+    #[serde(default)]
+    pub max_staleness: Option<u64>,
+    /// Timeout of one HTTP request to the Transmitter, in milliseconds.
+    #[serde(default = "default_ssf_timeout_ms")]
+    pub timeout_ms: u64,
+    /// Seconds between fetches of the metadata and keys.
+    #[serde(default = "default_ssf_key_refresh")]
+    pub key_refresh: u64,
+}
+
+const fn default_ssf_horizon() -> u64 {
+    3600
+}
+
+const fn default_ssf_capacity() -> usize {
+    100_000
+}
+
+const fn default_ssf_leeway() -> u64 {
+    30
+}
+
+const fn default_ssf_poll_interval() -> u64 {
+    30
+}
+
+const fn default_ssf_max_events() -> u32 {
+    100
+}
+
+const fn default_ssf_timeout_ms() -> u64 {
+    5000
+}
+
+const fn default_ssf_key_refresh() -> u64 {
+    300
+}
+
+/// The longest SSF horizon: a week.
+pub const MAX_SSF_HORIZON: u64 = 7 * 86_400;
+
+/// The most revocations the store may be configured to hold.
+pub const MAX_SSF_CAPACITY: usize = 10_000_000;
+
+/// Paths the HTTP listener already serves, which a push path must not take.
+const RESERVED_HTTP_PATHS: [&str; 4] = ["/healthz", "/.well-known/", "/api/", "/chain"];
 
 /// Server-provided DPoP nonces (RFC 9449 §9), for DPoP-bound access tokens
 /// and asor leaf proofs alike.
@@ -524,6 +654,7 @@ pub struct Loaded {
     pub chain_view: Option<ChainView>,
     pub asor_status: Option<StatusRefresh>,
     pub dpop_nonce_keys: Option<NonceKeys>,
+    pub ssf: Option<SsfRuntime>,
 }
 
 impl Config {
@@ -650,6 +781,9 @@ impl Config {
         }
         self.validate_chains()?;
         self.validate_chain_view()?;
+        if let Some(ssf) = &self.ssf {
+            ssf.validate()?;
+        }
         let mut issuers = BTreeSet::new();
         for issuer in &self.oauth_issuers {
             if !issuers.insert(&issuer.issuer) {
@@ -824,6 +958,7 @@ impl Config {
             None => (None, None),
         };
 
+        let ssf = self.ssf.map(SsfConfig::runtime).transpose()?;
         let pdp_bearer = match &self.pdp.bearer_env {
             Some(name) => Some(std::env::var(name).map_err(|_| format!("{name} is not set"))?),
             None => None,
@@ -864,6 +999,7 @@ impl Config {
             }),
             asor_status,
             dpop_nonce_keys,
+            ssf,
         })
     }
 }
@@ -1099,6 +1235,198 @@ impl AsorConfig {
             .with_status_lists(refresh.lists.clone())
             .with_status_max_age(refresh.max_age);
         Ok((verifier, Some(refresh)))
+    }
+}
+
+impl SsfConfig {
+    /// Checked by `Config::validate`, before any environment variable is
+    /// read.
+    fn validate(&self) -> Result<(), String> {
+        if !(1..=MAX_SSF_HORIZON).contains(&self.horizon) {
+            return Err(format!("ssf.horizon must be 1..={MAX_SSF_HORIZON} seconds"));
+        }
+        if !(1..=MAX_SSF_CAPACITY).contains(&self.capacity) {
+            return Err(format!("ssf.capacity must be 1..={MAX_SSF_CAPACITY}"));
+        }
+        if self.leeway > MAX_PROOF_SKEW {
+            return Err(format!("ssf.leeway must be 0..={MAX_PROOF_SKEW} seconds"));
+        }
+        if self.streams.is_empty() {
+            return Err("[ssf] needs at least one [[ssf.streams]]".into());
+        }
+        let mut issuers = BTreeSet::new();
+        let mut paths = BTreeSet::new();
+        for stream in &self.streams {
+            if !issuers.insert(&stream.issuer) {
+                return Err(format!(
+                    "ssf.streams: issuer {} is listed twice",
+                    stream.issuer
+                ));
+            }
+            stream.validate()?;
+            if let Some(path) = &stream.push_path
+                && !paths.insert(path)
+            {
+                return Err(format!("ssf.streams: push_path {path} is listed twice"));
+            }
+        }
+        Ok(())
+    }
+
+    fn runtime(self) -> Result<SsfRuntime, String> {
+        let store = Arc::new(visado_ssf::RevocationStore::new(
+            self.capacity,
+            self.horizon,
+        ));
+        let env = |name: &Option<String>| -> Result<Option<String>, String> {
+            name.as_ref()
+                .map(|n| std::env::var(n).map_err(|_| format!("{n} is not set")))
+                .transpose()
+        };
+        let mut streams = Vec::new();
+        for s in self.streams {
+            let metadata_url = match &s.metadata_url {
+                Some(url) => url.clone(),
+                None => visado_ssf::metadata_url(&s.issuer)
+                    .ok_or_else(|| format!("ssf.streams: issuer {} is not a URL", s.issuer))?,
+            };
+            let push_authorization = env(&s.push_authorization_env)?;
+            if push_authorization
+                .as_deref()
+                .is_some_and(|a| a.trim().is_empty())
+            {
+                return Err("ssf.streams: push_authorization_env is empty".into());
+            }
+            let delivery = match s.delivery {
+                SsfDelivery::Push => Delivery::Push {
+                    path: s.push_path.clone().unwrap_or_default(),
+                },
+                SsfDelivery::Poll => Delivery::Poll {
+                    endpoint: s.poll_endpoint.clone().unwrap_or_default(),
+                    interval: Duration::from_secs(s.poll_interval),
+                    max_events: s.max_events,
+                },
+            };
+            let receiver = visado_ssf::Receiver::new(
+                visado_ssf::StreamConfig {
+                    issuer: s.issuer,
+                    audiences: s.audiences,
+                    subject_issuers: s.subject_issuers,
+                    stream_id: s.stream_id.clone(),
+                    critical_subject_members: s.critical_subject_members,
+                    leeway: self.leeway,
+                    max_staleness: s.max_staleness,
+                    push_authorization,
+                },
+                Arc::clone(&store),
+            );
+            streams.push(Arc::new(Stream::new(
+                receiver,
+                metadata_url,
+                delivery,
+                env(&s.bearer_env)?,
+                s.stream_id,
+                s.verify_interval.map(Duration::from_secs),
+                Duration::from_secs(s.key_refresh),
+                Duration::from_millis(s.timeout_ms),
+            )));
+        }
+        Ok(SsfRuntime { store, streams })
+    }
+}
+
+impl SsfStreamConfig {
+    fn validate(&self) -> Result<(), String> {
+        let issuer = &self.issuer;
+        let fail = |what: &str| Err(format!("ssf.streams {issuer}: {what}"));
+        // SSF §7.1: the issuer is an https URL; a loopback http one is
+        // allowed for a local Transmitter.
+        if !is_https_or_loopback(issuer) || visado_ssf::metadata_url(issuer).is_none() {
+            return fail(
+                "issuer must be an https URL (or loopback http) without query or fragment",
+            );
+        }
+        for (what, url) in [
+            ("metadata_url", self.metadata_url.as_deref()),
+            ("poll_endpoint", self.poll_endpoint.as_deref()),
+        ] {
+            if let Some(url) = url {
+                check_no_userinfo(&format!("ssf.streams {issuer}: {what}"), url)?;
+                if !is_https_or_loopback(url) {
+                    return fail(&format!("{what} needs https (or loopback http)"));
+                }
+            }
+        }
+        if self.audiences.is_empty() || self.audiences.iter().any(|a| a.trim().is_empty()) {
+            return fail("audiences needs at least one non-empty value");
+        }
+        if self.subject_issuers.is_empty()
+            || self.subject_issuers.iter().any(|i| i.trim().is_empty())
+        {
+            return fail("subject_issuers needs at least one non-empty issuer");
+        }
+        match self.delivery {
+            SsfDelivery::Push => {
+                let Some(path) = &self.push_path else {
+                    return fail("push delivery needs push_path");
+                };
+                if !path.starts_with('/')
+                    || path.len() < 2
+                    || path.contains(['?', '#', ' ', '{', '}', '*'])
+                    || RESERVED_HTTP_PATHS
+                        .iter()
+                        .any(|r| path == r.trim_end_matches('/') || path.starts_with(r))
+                {
+                    return fail(
+                        "push_path must be an absolute path the HTTP listener does not already serve",
+                    );
+                }
+                if self.push_authorization_env.is_none() {
+                    return fail(
+                        "push delivery needs push_authorization_env: anyone who can reach the path could otherwise push",
+                    );
+                }
+                if self.poll_endpoint.is_some() {
+                    return fail("poll_endpoint is for poll delivery");
+                }
+            }
+            SsfDelivery::Poll => {
+                if self.poll_endpoint.is_none() {
+                    return fail("poll delivery needs poll_endpoint");
+                }
+                if self.push_path.is_some() || self.push_authorization_env.is_some() {
+                    return fail("push_path and push_authorization_env are for push delivery");
+                }
+                if self.poll_interval == 0 || self.max_events == 0 {
+                    return fail("poll_interval and max_events must be positive");
+                }
+            }
+        }
+        if let Some(interval) = self.verify_interval
+            && (interval == 0 || self.stream_id.is_none() || self.bearer_env.is_none())
+        {
+            return fail("verify_interval must be positive and needs stream_id and bearer_env");
+        }
+        // Without a bound, a stream that never delivers would leave every
+        // revocation unenforced and the gate would allow: fail closed.
+        let Some(max) = self.max_staleness else {
+            return fail("max_staleness is required");
+        };
+        // A quiet stream proves itself only by polls or by verification
+        // events; without either within the bound it is always stale.
+        let proof = match self.delivery {
+            SsfDelivery::Poll => Some(self.poll_interval),
+            SsfDelivery::Push => self.verify_interval,
+        };
+        if proof.is_none_or(|every| every >= max) {
+            return fail(
+                "max_staleness must exceed poll_interval (poll) or verify_interval (push)",
+            );
+        }
+        if self.timeout_ms == 0 || self.key_refresh == 0 {
+            return fail("timeout_ms and key_refresh must be positive");
+        }
+        Ok(())
     }
 }
 
@@ -1348,7 +1676,7 @@ pub fn url_origin(url: &str) -> String {
     }
 }
 
-fn is_https_or_loopback(endpoint: &str) -> bool {
+pub(crate) fn is_https_or_loopback(endpoint: &str) -> bool {
     let Ok(url) = reqwest::Url::parse(endpoint) else {
         return false;
     };
@@ -2211,5 +2539,147 @@ jwks_file = "j"
         assert!(padded.is_some_and(|e| e.contains("base64url")));
         assert!(missing.is_some_and(|e| e.contains("absent.key")));
         assert_eq!(off, Ok(false));
+    }
+
+    const PUSH: &str = r#"
+[ssf]
+[[ssf.streams]]
+issuer = "https://ssf.idp.example"
+audiences = ["https://visado.td.example/ssf"]
+subject_issuers = ["https://idp.example"]
+delivery = "push"
+push_path = "/ssf/events"
+push_authorization_env = "VISADO_SSF_PUSH"
+bearer_env = "VISADO_SSF_TOKEN"
+stream_id = "s0"
+verify_interval = 300
+max_staleness = 900
+"#;
+
+    const POLL: &str = r#"
+[ssf]
+horizon = 7200
+[[ssf.streams]]
+issuer = "https://ssf.idp.example/tenant-1"
+audiences = ["https://visado.td.example/ssf"]
+subject_issuers = ["https://idp.example"]
+delivery = "poll"
+poll_endpoint = "https://ssf.idp.example/poll"
+bearer_env = "VISADO_SSF_TOKEN"
+stream_id = "s1"
+verify_interval = 300
+max_staleness = 900
+"#;
+
+    #[test]
+    fn ssf_streams_are_checked() {
+        parse_tables(PUSH).unwrap();
+        parse_tables(POLL).unwrap();
+        let bad = [
+            (
+                PUSH.replace("https://ssf.idp.example", "http://ssf.idp.example"),
+                "https URL",
+            ),
+            (
+                PUSH.replace(
+                    "\"https://ssf.idp.example\"",
+                    "\"https://ssf.idp.example/?x=1\"",
+                ),
+                "without query",
+            ),
+            (
+                PUSH.replace("[\"https://visado.td.example/ssf\"]", "[]"),
+                "audiences",
+            ),
+            (
+                PUSH.replace("[\"https://idp.example\"]", "[\" \"]"),
+                "subject_issuers",
+            ),
+            (
+                PUSH.replace("push_path = \"/ssf/events\"\n", ""),
+                "needs push_path",
+            ),
+            (PUSH.replace("/ssf/events", "/healthz"), "push_path"),
+            (PUSH.replace("/ssf/events", "/.well-known/x"), "push_path"),
+            (PUSH.replace("/ssf/events", "ssf"), "push_path"),
+            (
+                PUSH.replace("push_authorization_env = \"VISADO_SSF_PUSH\"\n", ""),
+                "push_authorization_env",
+            ),
+            (
+                PUSH.replace("max_staleness = 900", "max_staleness = 60"),
+                "max_staleness",
+            ),
+            (
+                PUSH.replace("max_staleness = 900\n", ""),
+                "max_staleness is required",
+            ),
+            (
+                PUSH.replace("verify_interval = 300\n", ""),
+                "max_staleness must exceed",
+            ),
+            (
+                PUSH.replace("delivery = \"push\"", "delivery = \"poll\""),
+                "poll_endpoint",
+            ),
+            (
+                POLL.replace(
+                    "https://ssf.idp.example/poll",
+                    "http://ssf.idp.example/poll",
+                ),
+                "poll_endpoint needs https",
+            ),
+            (
+                POLL.replace(
+                    "https://ssf.idp.example/poll",
+                    "https://u:p@ssf.idp.example/poll",
+                ),
+                "credentials",
+            ),
+            (
+                POLL.replace("max_staleness = 900", "max_staleness = 10"),
+                "max_staleness",
+            ),
+            (POLL.replace("stream_id = \"s1\"\n", ""), "verify_interval"),
+            (POLL.replace("horizon = 7200", "horizon = 0"), "ssf.horizon"),
+            (
+                POLL.replace("horizon = 7200", "capacity = 0"),
+                "ssf.capacity",
+            ),
+            (POLL.replace("horizon = 7200", "leeway = 600"), "ssf.leeway"),
+            ("[ssf]\nstreams = []\n".to_owned(), "at least one"),
+            (
+                format!("{PUSH}{}", PUSH.replace("[ssf]\n", "")),
+                "listed twice",
+            ),
+        ];
+        for (tables, expected) in bad {
+            let err = parse_tables(&tables).unwrap_err();
+            assert!(err.contains(expected), "{tables}: {err}");
+        }
+        // Two push streams may not share a path.
+        let second = PUSH
+            .replace("[ssf]\n", "")
+            .replace("https://ssf.idp.example", "https://other.idp.example");
+        assert!(
+            parse_tables(&format!("{PUSH}{second}"))
+                .unwrap_err()
+                .contains("push_path")
+        );
+    }
+
+    #[test]
+    fn ssf_secrets_come_from_the_environment() {
+        let config: Config = toml::from_str(&format!(
+            "{BASE}\n{}",
+            PUSH.replace("VISADO_SSF_PUSH", "VISADO_TEST_SURELY_UNSET_7F3A")
+        ))
+        .unwrap();
+        config.validate().unwrap();
+        let err = config.ssf.unwrap().runtime().err().unwrap();
+        assert!(
+            err.contains("VISADO_TEST_SURELY_UNSET_7F3A is not set"),
+            "{err}"
+        );
     }
 }

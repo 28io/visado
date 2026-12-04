@@ -2515,6 +2515,7 @@ dependencies = [
  "visado-chain-asor",
  "visado-credentials",
  "visado-extauthz",
+ "visado-ssf",
  "visado-testkit",
  "visado-txn-token",
  "wimsey-jose",
@@ -2620,6 +2621,7 @@ dependencies = [
  "visado-chain-act",
  "visado-chain-asor",
  "visado-credentials",
+ "visado-ssf",
  "visado-testkit",
  "visado-txn-token",
  "wimsey-identifier",
@@ -2644,6 +2646,18 @@ dependencies = [
  "wimsey-jose",
  "wimsey-wit",
  "wimsey-wpt",
+]
+
+[[package]]
+name = "visado-ssf"
+version = "0.4.0"
+dependencies = [
+ "base64 0.23.1",
+ "jsonwebtoken",
+ "serde_json",
+ "sha2",
+ "thiserror",
+ "visado-testkit",
 ]
 
 [[package]]

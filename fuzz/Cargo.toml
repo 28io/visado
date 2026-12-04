@@ -20,6 +20,7 @@ visado-chain = { path = "../crates/chain" }
 visado-chain-aat = { path = "../crates/chain-aat" }
 visado-authzen = { path = "../crates/authzen" }
 visado-credentials = { path = "../crates/credentials" }
+visado-ssf = { path = "../crates/ssf" }
 visado-testkit = { path = "../crates/testkit" }
 
 [[bin]]
@@ -60,6 +61,27 @@ bench = false
 [[bin]]
 name = "credentials_authenticate"
 path = "fuzz_targets/credentials_authenticate.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "ssf_set"
+path = "fuzz_targets/ssf_set.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "ssf_poll_response"
+path = "fuzz_targets/ssf_poll_response.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "ssf_metadata"
+path = "fuzz_targets/ssf_metadata.rs"
 test = false
 doc = false
 bench = false

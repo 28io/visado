@@ -549,3 +549,50 @@ async fn a_stolen_leaf_proof_does_not_use_up_the_holders_jti() {
         (403, "asor.holder_binding_failed")
     );
 }
+
+#[tokio::test]
+async fn a_revoked_chain_principal_is_denied() {
+    use visado_ssf::{Receiver, RevocationStore, Signals, StreamConfig, event_type};
+    use visado_testkit::{
+        ASOR_PRINCIPAL, SSF_AUDIENCE, SSF_ISSUER, ssf_claims, ssf_header, ssf_jwks, ssf_sign,
+    };
+
+    let store = Arc::new(RevocationStore::new(10, 3600));
+    let receiver = Receiver::new(
+        StreamConfig {
+            issuer: SSF_ISSUER.into(),
+            audiences: vec![SSF_AUDIENCE.into()],
+            subject_issuers: vec![ASOR_ISSUER.into()],
+            stream_id: None,
+            critical_subject_members: Vec::new(),
+            leeway: 30,
+            max_staleness: None,
+            push_authorization: None,
+        },
+        Arc::clone(&store),
+    );
+    receiver.set_keys(serde_json::from_value(ssf_jwks()).unwrap());
+    // A stream that has never delivered is stale; this one has.
+    receiver.health().mark(NOW);
+    let gate = gate().with_signals(Arc::new(Signals::new(store, vec![receiver.health()])));
+    let input = call(&narrow(), 2, Some(2), "crm.read", &json!({ "rows": 50 }), 1);
+    assert_eq!(denial(&gate.check(&input, NOW, "t1").await).1, "allow");
+    // The chain's root was issued at NOW; the principal's account is
+    // disabled in the same second.
+    let set = ssf_sign(
+        &ssf_header(),
+        &ssf_claims(
+            "d1",
+            NOW,
+            &json!({"format": "iss_sub", "iss": ASOR_ISSUER, "sub": ASOR_PRINCIPAL}),
+            event_type::ACCOUNT_DISABLED,
+            &json!({}),
+        ),
+    );
+    receiver.receive(&set, NOW).unwrap();
+    let input = call(&narrow(), 2, Some(2), "crm.read", &json!({ "rows": 50 }), 2);
+    assert_eq!(
+        denial(&gate.check(&input, NOW, "t2").await),
+        (403, "ssf.account_disabled")
+    );
+}

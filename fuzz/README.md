@@ -1,6 +1,6 @@
 # Fuzzing
 
-Everything visado decides on arrives as bytes from somebody else: Transaction Tokens, token requests, AAT chains and PoP JWTs, WIMSE and OAuth credentials, and the PDP's response. All of it is parsed before it is trusted, so a panic there is a denial of service reachable by anyone who can reach the port.
+Everything visado decides on arrives as bytes from somebody else: Transaction Tokens, token requests, AAT chains and PoP JWTs, WIMSE and OAuth credentials, the PDP's response, and Shared Signals SETs, poll responses and Transmitter metadata. All of it is parsed before it is trusted, so a panic there is a denial of service reachable by anyone who can reach the port.
 
 The targets run under [cargo-fuzz](https://rust-fuzz.github.io/book/cargo-fuzz.html), which needs a nightly toolchain for libFuzzer's instrumentation. The workspace itself stays on stable; this directory is excluded from it.
 
@@ -14,6 +14,9 @@ The targets run under [cargo-fuzz](https://rust-fuzz.github.io/book/cargo-fuzz.h
 | `aat_decode` | `ChainDecoder::decode` on a `,`-separated chain |
 | `authzen_response` | `visado_authzen::parse_response` on the input as a response body |
 | `credentials_authenticate` | `Authenticator::authenticate` with the `workload-identity-token`, `authorization`, `x-user-token` and `dpop` values, one per line (empty means absent) |
+| `ssf_set` | `visado_ssf::Receiver::receive` and `Receiver::push` on the input as a SET, with the conformance receiver |
+| `ssf_poll_response` | `Receiver::poll_response` on the input as an RFC 8936 poll response body |
+| `ssf_metadata` | `TransmitterMetadata::from_json` on the input as SSF 1.0 §7.1 metadata |
 
 Keys, anchors and clocks are fixed to the conformance suite's, so seeds from the vectors pass the signature checks and the fuzzer spends its time in what follows. What is tested is that every rejection is a returned error rather than a panic, an overflow or a hang.
 

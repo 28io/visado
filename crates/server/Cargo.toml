@@ -23,6 +23,7 @@ visado-txn-token = { workspace = true }
 visado-chain-aat = { workspace = true }
 visado-chain-asor = { workspace = true }
 visado-chain-act = { workspace = true }
+visado-ssf = { workspace = true }
 wimsey-jose = { workspace = true }
 envoy-types = { workspace = true }
 tonic = { workspace = true, features = ["tls-ring"] }

@@ -37,3 +37,27 @@ jwks_file = "keys/oauth-jwks.json"
 # [chain_view]
 # enabled = true
 # capacity = 256
+
+# Shared Signals (OpenID SSF 1.0, CAEP 1.0, RISC 1.0): deny a token whose
+# session, credential or account a Transmitter revoked after it was issued.
+# The Transmitter's keys come from the jwks_uri in its metadata at
+# /.well-known/ssf-configuration under its issuer. See docs/design.md.
+# [ssf]
+# horizon = 3600       # at least the longest token lifetime of subject_issuers
+# capacity = 100000
+#
+# [[ssf.streams]]
+# issuer = "https://ssf.idp.example"
+# audiences = ["https://visado.td.example/ssf"]
+# subject_issuers = ["https://idp.example"]
+# delivery = "push"                           # RFC 8935, on http_listen
+# push_path = "/ssf/events"
+# push_authorization_env = "VISADO_SSF_PUSH_AUTHORIZATION"  # e.g. "Bearer <secret>"
+# # Or poll (RFC 8936):
+# # delivery = "poll"
+# # poll_endpoint = "https://ssf.idp.example/ssf/poll"
+# # poll_interval = 30
+# bearer_env = "VISADO_SSF_ACCESS_TOKEN"      # poll and verification requests
+# stream_id = "f67e39a0a4d34d56b3aa1bc4cff0069f"
+# verify_interval = 300                       # SSF §8.1.4.2 verification requests
+# max_staleness = 900                         # required; deny with ssf.stream_stale past this

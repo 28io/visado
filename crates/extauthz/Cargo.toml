@@ -19,6 +19,7 @@ visado-chain = { workspace = true }
 visado-chain-aat = { workspace = true }
 visado-chain-asor = { workspace = true }
 visado-chain-act = { workspace = true }
+visado-ssf = { workspace = true }
 serde = { workspace = true }
 wimsey-jose = { workspace = true }
 envoy-types = { workspace = true }
