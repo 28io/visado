@@ -1,0 +1,32 @@
+# visado behind agentgateway. The Transaction Token signing key is the fixed
+# demo key in deploy/local/keys: anyone can sign with it, so use your own
+# anywhere but a laptop.
+trust_domain = "example.org"
+# visado's address on the authz network, which only agentgateway shares
+# (compose.yaml), so agentgateway connects without TLS. Where you cannot
+# close the network like this, set [grpc_tls] with a client_ca_file instead.
+grpc_listen = "172.30.92.10:9191"
+grpc_reachable_only_by_proxy = true
+http_listen = "0.0.0.0:8080"
+txn_lifetime = 60
+default_scope = "tickets.read"
+# The authority clients call agentgateway on.
+allowed_authorities = ["localhost:3000"]
+
+[signing_key]
+kid = "txn-1"
+jwk_file = "keys/txn-signing.private.jwk.json"
+
+[pdp]
+endpoint = "http://pdp:8181/access/v1/evaluation"
+timeout_ms = 500
+# Plain http on the compose network. Point this at an https PDP elsewhere.
+allow_insecure_http = true
+
+# Keycloak issues agent-a's access tokens (client_credentials). The
+# keycloak-jwks job writes the realm's signing keys before visado starts;
+# visado reads them once, so restart it after Keycloak rotates its key.
+[[oauth_issuers]]
+issuer = "http://localhost:8180/realms/agents"
+audience = "http://localhost:3000"
+jwks_file = "keycloak/jwks.json"

@@ -1,0 +1,41 @@
+# agentgateway asks visado over ext_authz (gRPC) before every request.
+# failureMode: deny and packAsBytes: true are required: visado must see the
+# body as raw bytes (for MCP arguments and Content-Digest), and an
+# unreachable visado must not mean "allow". See docs/bindings.md.
+binds:
+- port: 3000
+  listeners:
+  - name: tools
+    protocol: HTTP
+    routes:
+    # An MCP server behind agentgateway's MCP backend.
+    - name: mcp
+      matches:
+      - path:
+          exact: /mcp
+      backends:
+      - mcp:
+          statefulMode: stateless
+          prefixMode: never
+          targets:
+          - name: files
+            mcp:
+              host: http://mcp:8000/mcp
+      policies:
+        extAuthz: &visado
+          # visado's address on the authz network (compose.yaml).
+          host: 172.30.92.10:9191
+          protocol:
+            grpc: {}
+          failureMode: deny
+          includeRequestBody:
+            maxRequestBytes: 65536
+            allowPartialMessage: false
+            packAsBytes: true
+    # A plain HTTP API. The echo server returns the headers it received, so
+    # you can see the Txn-Token visado added and the access token it removed.
+    - name: tickets
+      backends:
+      - host: upstream:8080
+      policies:
+        extAuthz: *visado

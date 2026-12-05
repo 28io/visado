@@ -1,0 +1,84 @@
+# Keycloak issues agent-a an access token; agent-a calls agentgateway;
+# agentgateway asks visado over ext_authz; visado verifies the token, asks
+# OPA over AuthZEN and, on allow, replaces the access token with a
+# Transaction Token signed for this trust domain. See README.md.
+name: visado-agentgateway
+
+services:
+  agentgateway:
+    image: cr.agentgateway.dev/agentgateway:v1.8.1
+    command: ["-f", "/etc/agentgateway/config.yaml"]
+    volumes:
+      - ./agentgateway.yaml:/etc/agentgateway/config.yaml:ro
+    ports:
+      - "127.0.0.1:3000:3000"
+    networks: [default, authz]
+    depends_on:
+      visado: { condition: service_started }
+
+  visado:
+    build:
+      context: ../..
+    volumes:
+      - ./visado.toml:/etc/visado/visado.toml:ro
+      - ../../deploy/local/keys:/etc/visado/keys:ro
+      - keycloak-jwks:/etc/visado/keycloak:ro
+    # JWKS (/.well-known/jwks.json) for whoever verifies the Txn-Tokens.
+    ports:
+      - "127.0.0.1:8080:8080"
+    # visado binds its gRPC port to its address on the authz network, which
+    # only agentgateway shares; the other containers reach the HTTP port alone.
+    networks:
+      default: {}
+      authz: { ipv4_address: 172.30.92.10 }
+    depends_on:
+      pdp: { condition: service_started }
+      keycloak-jwks: { condition: service_completed_successfully }
+
+  pdp:
+    image: ghcr.io/kanywst/opa-authzen-plugin:0.12.1
+    command: [run, --server, --addr=0.0.0.0:8181, --config-file=/config.yaml, /policy/]
+    volumes:
+      - ./pdp.yaml:/config.yaml:ro
+      - ./policy:/policy:ro
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.2
+    command: [start-dev, --import-realm]
+    environment:
+      # Tokens name this issuer whichever address they were requested on.
+      KC_HOSTNAME: http://localhost:8180
+    volumes:
+      - ./realm.json:/opt/keycloak/data/import/realm.json:ro
+    ports:
+      - "127.0.0.1:8180:8080"
+
+  keycloak-jwks:
+    image: alpine:3.22
+    command: ["/jwks.sh"]
+    volumes:
+      - ./jwks.sh:/jwks.sh:ro
+      - keycloak-jwks:/out
+    depends_on:
+      keycloak: { condition: service_started }
+
+  upstream:
+    image: mendhak/http-https-echo:37
+    environment:
+      HTTP_PORT: "8080"
+
+  mcp:
+    image: python:3.13.18-alpine@sha256:9ef1a599f863231c3d91e941389bfdc4a2d6070557243d54df1a4e57015b960e
+    command: ["python", "-u", "/srv/server.py", "8000"]
+    volumes:
+      - ../../deploy/lab/mcp/server.py:/srv/server.py:ro
+
+networks:
+  authz:
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.30.92.0/24
+
+volumes:
+  keycloak-jwks:
