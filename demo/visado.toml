@@ -1,0 +1,25 @@
+# visado's configuration for the README demo: deploy/local plus an [aat]
+# section. The keys are the fixed public demo keys in deploy/local/keys.
+trust_domain = "td.example"
+grpc_listen = "127.0.0.1:9191"
+http_listen = "127.0.0.1:8080"
+txn_lifetime = 60
+default_scope = "tickets.read"
+allowed_authorities = ["tools.td.example"]
+
+[signing_key]
+kid = "txn-1"
+jwk_file = "../deploy/local/keys/txn-signing.private.jwk.json"
+
+[pdp]
+endpoint = "http://127.0.0.1:8181/access/v1/evaluation"
+timeout_ms = 500
+
+[[wit_issuers]]
+trust_domain = "td.example"
+keys = [{ kid = "wit-1", jwk_file = "../deploy/local/keys/wit-issuer.jwk.json" }]
+
+[aat]
+required = true
+audiences = ["http://tools.td.example"]
+trust_anchors = [{ issuer = "https://aat.td.example", jwk_file = "../deploy/local/keys/aat-anchor.jwk.json" }]
