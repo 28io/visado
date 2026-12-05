@@ -88,6 +88,21 @@ jobs:
         if: failure()
         run: docker compose -f deploy/lab/compose.yaml -f deploy/lab/compose.cerbos.yaml logs
 
+  example-agentgateway:
+    name: example (agentgateway, Keycloak, visado, OPA)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: start the example
+        run: docker compose -f examples/agentgateway/compose.yaml up -d --build
+      - name: run the requests
+        run: examples/agentgateway/demo.sh
+      - name: logs
+        if: failure()
+        run: docker compose -f examples/agentgateway/compose.yaml logs
+
   fuzz:
     name: fuzz the parsers
     runs-on: ubuntu-latest
