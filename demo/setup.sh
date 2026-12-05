@@ -3,11 +3,13 @@
 # demo's caller (demo/agent-b), starts a stand-in AuthZEN PDP (demo/pdp.py)
 # on 127.0.0.1:8181 and visado on 127.0.0.1:9191 and :8080. Nothing leaves
 # the machine. Build output goes to a log: cargo's warnings would scroll the
-# marker out of Wait's view.
+# marker out of Wait's view. agent-b is built without --locked: its lock
+# pins the external crates, and cargo only moves the versions of the visado
+# crates it uses by path, which change with every release.
 demo_dir=$(mktemp -d "${TMPDIR:-/tmp}/visado-demo.XXXXXX")
 {
   cargo build -q --locked -p visado &&
-    CARGO_TARGET_DIR=$PWD/target cargo build -q --locked --manifest-path demo/agent-b/Cargo.toml
+    CARGO_TARGET_DIR=$PWD/target cargo build -q --manifest-path demo/agent-b/Cargo.toml
 } >"$demo_dir/build.log" 2>&1 || { tail -20 "$demo_dir/build.log"; return 1; }
 cp target/debug/visado target/debug/agent-b "$demo_dir/" || return 1
 export PATH="$demo_dir:$PATH"
